@@ -1802,6 +1802,8 @@ function interact(tx=null,ty=null){
     }
     if(!target){const d=Math.hypot(tx+.5-player.x,ty+.5-player.y);if(d<3.4&&nodes.has(key(tx,ty)))target={x:tx,y:ty,n:nodes.get(key(tx,ty))}}
   }
+  if(tx!==null&&minePlaced(tx,ty,false))return;
+  if(tx===null){const pt=placementTarget();if(placed.get(key(pt.x,pt.y))==='woodblock'&&minePlaced(pt.x,pt.y,false))return}
   if(!target)target=closestNode();
   if(!target){showToast(t('nothing_to_chop_or_mine_nearby'));return}
   const {x,y,n}=target;
@@ -1817,6 +1819,21 @@ function interact(tx=null,ty=null){
   else if(n.type==='diamondOre'){inv.diamond+=1;showToast(t('you_found_a_diamond'))}
   else if(n.type==='berry'){inv.apple+=2;showToast(t('you_picked_2_apples'))}
   renderInv();persistQuietly();
+}
+const placedHp=new Map();
+function minePlaced(x,y,force){
+  const k=key(x,y),type=placed.get(k);
+  if(!type||(type==='craftingTable'&&!force))return false;
+  if(Math.hypot(x+.5-player.x,y+.5-player.y)>3.4)return false;
+  if(selected!=='axe'){selected='axe'}
+  updateToolUI();
+  const hp=(placedHp.get(k)??(type==='craftingTable'?3:2))-1;
+  spawnFx(x*T+T/2,y*T+T/2,'tree',5);
+  if(hp>0){placedHp.set(k,hp);showToast(t('breaking_placed_block')+hp+t('hits_left'));return true}
+  placedHp.delete(k);placed.delete(k);spawnFx(x*T+T/2,y*T+T/2,'tree',16);
+  if(type==='craftingTable'){inv.craftingTable++;floatText(x*T+T/2,y*T-4,'+1 🧰');showToast(t('picked_up_crafting_table'))}
+  else{inv.block++;floatText(x*T+T/2,y*T-4,'+1 🧱');showToast(t('picked_up_wood_block'))}
+  renderInv();persistQuietly();return true;
 }
 function placementTarget(){let fx=player.faceX,fy=player.faceY;if(!fx&&!fy)fy=-1;return {x:Math.floor(player.x+fx*1.35),y:Math.floor(player.y+fy*1.35)}}
 function canPlaceAt(x,y){const ground=tileAt(x,y);return Math.hypot(x+.5-player.x,y+.5-player.y)<=2&&(ground==='grass'||ground==='desert'||ground==='sand')&&!isPierTile(x,y)&&!nodes.has(key(x,y))&&!placed.has(key(x,y))&&!(Math.floor(player.x)===x&&Math.floor(player.y)===y)}
@@ -1980,6 +1997,7 @@ canvas.addEventListener('pointerdown',e=>{
     return;
   }
   if(zombies.some(z=>Math.hypot(z.x-(tx+.5),z.y-(ty+.5))<.8)){attackZombie();return}
+  if(placed.get(key(tx,ty))==='craftingTable'&&e.shiftKey&&minePlaced(tx,ty,true))return;
   if(placed.get(key(tx,ty))==='craftingTable'){if(isNearCraftingTable())openCrafting();else showToast(t('get_closer_to_the_crafting_table'));return}
   if(isPierTile(tx,ty)){if(isOnFishingPier())fish();else showToast(t('step_onto_the_pier_to_fish'));return}
   interact(tx,ty);
