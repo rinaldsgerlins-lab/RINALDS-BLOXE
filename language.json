@@ -419,8 +419,8 @@
    "en": "You have no sword. Open your bag and check your inventory! ⚔️"
   },
   "press_x_e_or_space_to": {
-   "lv": "! Nospied X, E vai Space, lai uzbruktu. ⚔️",
-   "en": "! Press X, E or Space to attack. ⚔️"
+   "lv": "! Nospied X, vai E / Space tuvu zombijam, lai uzbruktu. ⚔️",
+   "en": "! Press X, or E / Space near a zombie, to attack. ⚔️"
   },
   "nothing_to_chop_or_mine_nearby": {
    "lv": "Tuvumā nav koka vai akmens. Pieej resursam tuvāk!",
@@ -603,8 +603,8 @@
    "en": "Trees need the axe. Stone and coal need the pickaxe. On a phone use “🪓 CHOP” or “⛏️ MINE” separately; on a computer pick the axe with 1 and the pickaxe with 2, or switch with Q."
   },
   "if_you_have_the_wrong_tool": {
-   "lv": "Ja izvēlēts nepareizais darbarīks, spēle parādīs paziņojumu. Koks dod koksni, akmens — akmeņus, ogles — ogles.",
-   "en": "If you have the wrong tool, the game shows a message. Trees give wood, rocks give stone, coal gives coal."
+   "lv": "Spēle pati izvēlas pareizo darbarīku: cirvi kokiem, cirtni akmeņiem un rūdām. Koks dod koksni, akmens — akmeņus, ogles — ogles.",
+   "en": "The game picks the right tool for you: axe for trees, pickaxe for rock and ore. Trees give wood, rocks give stone, coal gives coal."
   },
   "4_build_and_craft": {
    "lv": "4. Būvē un izgatavo priekšmetus",
@@ -755,8 +755,8 @@
    "en": "How to play"
   },
   "the_world_is_big_180_140": {
-   "lv": "Pasaule ir liela — 180 × 140 bloki, ar mežu, tuksnešiem, purvu, sniega laukiem un akmeņu augstienēm. Nospied M, lai atvērtu karti un apskatītu savu atrašanās vietu. Pārvietojies ar WASD vai bultiņām; turi Shift, lai skrietu. R — atver somu, kur redzams tavs inventārs un 2×2 Crafting režģis. C — atver izgatavošanas izvēlni: 2 koksnes dod 1 bloku, 4 koksnes dod darbagaldu, 1 koksne + 1 ogle dod lāpu. Izvēlies bloku vai darbagaldu ātrajā joslā, lai to novietotu sev priekšā. Pie novietota darbagalda nospied E, lai atvērtu izgatavošanu. Pieej pie lādes mājā un nospied E vai 📦 LĀDE, lai pārvietotu mantas starp somu un lādi. Pieej pie gultas un nospied E vai 🛏️ GULĒT naktī, lai pārietu uz rītu. Pie mājas durvīm nospied E vai 🏠 MĀJA, lai ieietu vai izietu. Pie dīķa uzkāp uz koka laipas un nospied G, E vai 🎣 MAKŠĶERĒT, lai noķertu zivis. Telefonā pogas ir spēles augšējā labajā stūrī. Kokus cērt ar cirvi, akmeņus un ogles — ar cirtni. Ar 1/2 izvēlies cirvi vai cirtni, ar 4 izvelc labāko somā esošo zobenu; ar 5/6/7 izvēlies akmens/dzelzs/dimanta zobenu (visi četri zobeni jau ir somā, CRAFT tos nevajag), ar X, E vai Space uzbrūc tuvam zombijam, ar B novieto izgatavotu bloku, ar C atver izgatavošanu, ar V novieto darbagaldu, ar F gatavo lāpu un ar 3 apēd ābolu. Spied Saglabāt, lai saglabātu progresu; spēle veic arī automātisku saglabāšanu ik pēc 12 sekundēm.",
-   "en": "The world is big — 180 × 140 blocks, with forests, deserts, swamps, snowfields and rocky highlands. Press M to open the map and see where you are. Move with WASD or the arrows; hold Shift to run. R opens your bag with your inventory and a 2×2 crafting grid. C opens the crafting menu: 2 wood makes 1 block, 4 wood makes a crafting table, 1 wood + 1 coal makes a torch. Select a block or crafting table in the quick bar to place it in front of you. Next to a placed crafting table press E to open crafting. Walk up to the chest in the house and press E or 📦 CHEST to move items between your bag and the chest. Go to the bed and press E or 🛏️ SLEEP at night to skip to morning. At the front door press E or 🏠 HOUSE to enter or leave. At the pond, step onto the wooden pier and press G, E or 🎣 FISH to catch fish. On a phone the buttons are in the top-right corner of the game. Chop trees with the axe; mine stone and coal with the pickaxe. Use 1/2 to choose the axe or pickaxe and 4 to draw the best sword in your bag; 5/6/7 choose the stone/iron/diamond sword (all four swords are already in your bag, no CRAFT needed), X, E or Space attacks a nearby zombie, B places a crafted block, C opens crafting, V places a crafting table, F crafts a torch and 3 eats an apple. Press Save to save your progress; the game also autosaves every 12 seconds."
+   "lv": "Pasaule ir bezgalīga — ejot tālāk, tā ģenerējas pati: meži, tuksneši, purvi, sniega lauki un akmeņu augstienes. Nospied M, lai atvērtu karti un apskatītu savu atrašanās vietu. Pārvietojies ar WASD vai bultiņām; turi Shift, lai skrietu. R — atver somu, kur redzams tavs inventārs un 2×2 Crafting režģis. C — atver izgatavošanas izvēlni: 2 koksnes dod 1 bloku, 4 koksnes dod darbagaldu, 1 koksne + 1 ogle dod lāpu. Izvēlies bloku vai darbagaldu ātrajā joslā, lai to novietotu sev priekšā. Pie novietota darbagalda nospied E, lai atvērtu izgatavošanu. Pieej pie lādes mājā un nospied E vai 📦 LĀDE, lai pārvietotu mantas starp somu un lādi. Pieej pie gultas un nospied E vai 🛏️ GULĒT naktī, lai pārietu uz rītu. Pie mājas durvīm nospied E vai 🏠 MĀJA, lai ieietu vai izietu. Pie dīķa uzkāp uz koka laipas un nospied G, E vai 🎣 MAKŠĶERĒT, lai noķertu zivis. Telefonā pogas ir spēles augšējā labajā stūrī. Kokus cērt ar cirvi, akmeņus un ogles — ar cirtni. Ar 1/2 izvēlies cirvi vai cirtni, ar 4 izvelc labāko somā esošo zobenu; ar 5/6/7 izvēlies akmens/dzelzs/dimanta zobenu (visi četri zobeni jau ir somā, CRAFT tos nevajag), ar X, E vai Space uzbrūc tuvam zombijam, ar B novieto izgatavotu bloku, ar C atver izgatavošanu, ar V novieto darbagaldu, ar F gatavo lāpu un ar 3 apēd ābolu. Spied Saglabāt, lai saglabātu progresu; spēle veic arī automātisku saglabāšanu ik pēc 12 sekundēm.",
+   "en": "The world is endless — it generates as you walk: forests, deserts, swamps, snowfields and rocky highlands. Press M to open the map and see where you are. Move with WASD or the arrows; hold Shift to run. R opens your bag with your inventory and a 2×2 crafting grid. C opens the crafting menu: 2 wood makes 1 block, 4 wood makes a crafting table, 1 wood + 1 coal makes a torch. Select a block or crafting table in the quick bar to place it in front of you. Next to a placed crafting table press E to open crafting. Walk up to the chest in the house and press E or 📦 CHEST to move items between your bag and the chest. Go to the bed and press E or 🛏️ SLEEP at night to skip to morning. At the front door press E or 🏠 HOUSE to enter or leave. At the pond, step onto the wooden pier and press G, E or 🎣 FISH to catch fish. On a phone the buttons are in the top-right corner of the game. Chop trees with the axe; mine stone and coal with the pickaxe. Use 1/2 to choose the axe or pickaxe and 4 to draw the best sword in your bag; 5/6/7 choose the stone/iron/diamond sword (all four swords are already in your bag, no CRAFT needed), X, E or Space attacks a nearby zombie, B places a crafted block, C opens crafting, V places a crafting table, F crafts a torch and 3 eats an apple. Press Save to save your progress; the game also autosaves every 12 seconds."
   },
   "you_re_the_only_one_in": {
    "lv": "Pagaidām istabā esi tikai tu.",
@@ -1143,8 +1143,8 @@
    "en": "<b>Controls:</b> <span class=\"key\">WASD</span> / arrows — move, <span class=\"key\">Shift</span> — run, <span class=\"key\">R</span> — open bag, <span class=\"key\">E</span> — mine / use, <span class=\"key\">1</span>/<span class=\"key\">2</span> — tool, <span class=\"key\">B</span> — place block, <span class=\"key\">C</span> — crafting, <span class=\"key\">V</span> — place crafting table, <span class=\"key\">F</span> — torch, <span class=\"key\">3</span> — apple, <span class=\"key\">4</span> — draw best sword, <span class=\"key\">5</span>/<span class=\"key\">6</span>/<span class=\"key\">7</span> — choose stone/iron/diamond sword, <span class=\"key\">X</span> — attack with drawn sword, <span class=\"key\">E</span> or <span class=\"key\">Space</span> — attack / use, <span class=\"key\">G</span> — fish (standing on the pier)."
   },
   "explore_a_huge_180_140_block": {
-   "lv": "Izpēti milzīgu 180 × 140 bloku pasauli · atrodi tuksnesi, purvu, sniega laukus un akmeņu augstienes · aizsargājies pret zombijiem · saglabā progresu.",
-   "en": "Explore a huge 180 × 140 block world · find deserts, swamps, snowfields and rocky highlands · defend yourself from zombies · save your progress."
+   "lv": "Izpēti bezgalīgu pasauli · atrodi tuksnesi, purvu, sniega laukus un akmeņu augstienes · aizsargājies pret zombijiem · saglabā progresu.",
+   "en": "Explore an endless world · find deserts, swamps, snowfields and rocky highlands · defend yourself from zombies · save your progress."
   },
   "house_wardrobe": {
    "lv": "MĀJAS SKAPIS",
@@ -1365,6 +1365,114 @@
   "result_word": {
    "lv": "Rezultāts",
    "en": "Result"
+  },
+  "title_tagline": {
+   "lv": "Izpēti, būvē, makšķerē un cīnies — savā bloku pasaulē.",
+   "en": "Explore, build, fish and fight — in your own block world."
+  },
+  "singleplayer": {
+   "lv": "🧍 Viena spēlētāja",
+   "en": "🧍 Singleplayer"
+  },
+  "multiplayer": {
+   "lv": "🌐 Daudzspēlētāju",
+   "en": "🌐 Multiplayer"
+  },
+  "language": {
+   "lv": "Valoda",
+   "en": "Language"
+  },
+  "continue_game": {
+   "lv": "▶ Turpināt",
+   "en": "▶ Continue"
+  },
+  "continue_info": {
+   "lv": "{0}. diena · Sēkla {1}",
+   "en": "Day {0} · Seed {1}"
+  },
+  "world_seed": {
+   "lv": "Pasaules sēkla",
+   "en": "World seed"
+  },
+  "seed_placeholder": {
+   "lv": "Atstāj tukšu nejaušai pasaulei",
+   "en": "Leave empty for a random world"
+  },
+  "random_seed": {
+   "lv": "🎲 Nejauši",
+   "en": "🎲 Random"
+  },
+  "create_world": {
+   "lv": "🌱 Jauna pasaule",
+   "en": "🌱 New world"
+  },
+  "seed_help": {
+   "lv": "Tā pati sēkla = tā pati pasaule. Ievadi jebkuru skaitli vai vārdu. Katrai pasaulei ir sava saglabājuma vieta.",
+   "en": "Same seed = same world. Type any number or word. Every world has its own save slot."
+  },
+  "server_room": {
+   "lv": "Serveris (istabas nosaukums)",
+   "en": "Server (room name)"
+  },
+  "seed_optional_mp": {
+   "lv": "Sēkla (nav obligāta)",
+   "en": "Seed (optional)"
+  },
+  "join_server": {
+   "lv": "Pievienoties serverim",
+   "en": "Join server"
+  },
+  "mp_help": {
+   "lv": "Visi vienā serverī ar to pašu sēklu pēta vienu pasauli un redz cits citu. Ja sēklu neievadi, tā tiek ņemta no servera nosaukuma.",
+   "en": "Everyone on the same server and seed explores the same world and sees each other. If you leave the seed empty it is taken from the server name."
+  },
+  "main_menu": {
+   "lv": "☰ Izvēlne",
+   "en": "☰ Menu"
+  },
+  "seed_label": {
+   "lv": "Sēkla",
+   "en": "Seed"
+  },
+  "saved_worlds": {
+   "lv": "Tavas pasaules",
+   "en": "Your worlds"
+  },
+  "new_world_heading": {
+   "lv": "Jauna pasaule",
+   "en": "New world"
+  },
+  "world_name": {
+   "lv": "Pasaules nosaukums",
+   "en": "World name"
+  },
+  "world_default_name": {
+   "lv": "Pasaule {0}",
+   "en": "World {0}"
+  },
+  "legacy_world": {
+   "lv": "Mana pasaule",
+   "en": "My world"
+  },
+  "world_meta": {
+   "lv": "Sēkla {0} · {1}. diena",
+   "en": "Seed {0} · Day {1}"
+  },
+  "no_worlds": {
+   "lv": "Vēl nav pasauļu — izveido jaunu zemāk.",
+   "en": "No worlds yet — create one below."
+  },
+  "play": {
+   "lv": "▶ Spēlēt",
+   "en": "▶ Play"
+  },
+  "delete_world": {
+   "lv": "Dzēst pasauli",
+   "en": "Delete world"
+  },
+  "delete_world_confirm": {
+   "lv": "Dzēst pasauli “{0}”? To nevar atsaukt.",
+   "en": "Delete world “{0}”? This cannot be undone."
   }
  }
 }
