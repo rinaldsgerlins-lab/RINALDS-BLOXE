@@ -1,6 +1,6 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Bloku pasaule</title>
-<meta name="claude:search" content="Pikseļu bloku izdzīvošanas spēle latviešu valodā, līdzīga Minecraft. Spēlētājs izpēta sniegotu pasauli, cērt kokus, rok rūdu, makšķerē, cīnās ar zombijiem un būvē. Vairāki spēlētāji vienā istabā redz cits citu.">
+<!doctype html><html lang="lv"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Bloku pasaule</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧱%3C/text%3E%3C/svg%3E"><style>select.lang-select{border:1px solid #819da0;background:linear-gradient(180deg,#526b71,#344b50);color:#fff3cb;padding:9px 12px;border-radius:11px;font-weight:750;box-shadow:0 4px 0 #172a21;cursor:pointer;font-size:13px}</style></head><body>
+
+
 <style>
 :root{color-scheme:dark}
 :root{--bg:#16251f;--panel:#23372e;--panel2:#30483b;--line:#496454;--text:#f4f1d8;--muted:#c0ceb8;--gold:#f2d879;--green:#80c76b;--red:#e77b69}
@@ -581,107 +581,129 @@ html:fullscreen .game-viewport canvas,html:-webkit-full-screen .game-viewport ca
 @media(max-width:460px){.wardrobe-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <div class="wrap">
-  <header class="top">
-    <div class="brand"><div class="logo">⛏️</div><div><h1>Bloku pasaule</h1><p>Izpēti lielo pasauli, būvē, makšķerē un cīnies ⚔️ · Online 23.0</p></div></div>
-    <div class="top-actions"><button class="btn gold" id="serversBtn">🌐 Online serveri</button><button class="btn secondary" id="bagBtn">🎒 Soma (R)</button><button class="btn gold" id="tutorialBtn">🎓 Tutorial</button><button class="btn secondary" id="helpBtn">❔ Palīdzība</button><button class="btn gold" id="fullscreenBtn" type="button" aria-label="Ieslēgt pilnekrāna režīmu" aria-pressed="false">⛶ Pilnekrāns</button><button class="btn" id="saveBtn">💾 Saglabāt</button><button class="btn secondary" id="resetBtn">↻ No jauna</button></div>
-  </header>
-  <main class="game-shell">
-    <section class="hud">
-      <div class="hud-card"><div class="hud-title">❤️ Dzīvība &amp; 🍎 Ēdiens</div><div class="bars"><span class="hud-value" id="healthText">1/10</span><div class="bar"><i id="healthBar" style="width: 10%;"></i></div><span class="hud-value" id="foodText">10/10</span><div class="bar food"><i id="foodBar" style="width: 100%;"></i></div></div></div>
-      <div class="hud-card"><div class="hud-title">🌤️ Pasaules laiks</div><div class="hud-value" id="timeText">Diena · 3. diena</div></div>
-      <div class="hud-card"><div class="hud-title">📍 Tavs piedzīvojums</div><div class="hud-value" id="statusText">Mājā 🏠</div></div>
-    </section>
-    <div class="game-area">
-      <div class="game-viewport">
-        <canvas id="game" width="1510" height="906" aria-label="Bloku pasaules spēles lauks"></canvas>
-        <div class="home-controls">
-          <button type="button" class="home-action" id="homeAction" data-action="exit"><kbd aria-hidden="true">E</kbd><span>Iziet no mājas</span></button>
-          <button type="button" class="home-music" id="homeMusicButton" aria-label="Ziemas mūzika" aria-pressed="false" title="Ieslēgt mūziku">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"></path><path class="music-waves" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"></path><path class="music-slash" d="m16 9 5 6m0-6-5 6"></path></svg><span aria-hidden="true">Mūzika</span>
-          </button>
-        </div>
-        <button type="button" class="fullscreen-exit" id="fullscreenExitBtn" aria-label="Iziet no pilnekrāna režīma" title="Iziet no pilnekrāna režīma">✕</button>
-        <div class="mc-top-hud" aria-label="Dzīvība un ēdiens">
-          <div class="mc-meter mc-health" id="mcHearts" aria-label="Dzīvība" data-value="1"><span class="mc-heart full">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span></div>
-          <div class="mc-meter mc-food" id="mcFood" aria-label="Ēdiens" data-value="10"><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span></div>
-        </div>
-        <div class="mc-bottom-row">
-          <div class="mc-hotbar" id="mcHotbar" aria-label="Ātrā inventāra josla"><button type="button" class="mc-hotbar-slot" aria-label="Koks, daudzums 0" title="Koks"><span class="mc-item-icon">🪵</span></button><button type="button" class="mc-hotbar-slot" aria-label="Akmeņi, daudzums 0" title="Akmeņi"><span class="mc-item-icon">🪨</span></button><button type="button" class="mc-hotbar-slot" aria-label="Ogles, daudzums 0" title="Ogles"><span class="mc-item-icon">⚫</span></button><button type="button" class="mc-hotbar-slot" aria-label="Āboli, daudzums 6" title="Āboli × 6"><span class="mc-item-icon">🍎</span><span class="mc-item-count">6</span></button><button type="button" class="mc-hotbar-slot" aria-label="Lāpas, daudzums 0" title="Lāpas"><span class="mc-item-icon">🔥</span></button><button type="button" class="mc-hotbar-slot" aria-label="Bloki, daudzums 1" title="Bloki × 1"><span class="mc-item-icon">🧱</span><span class="mc-item-count">1</span></button><button type="button" class="mc-hotbar-slot" aria-label="Koka zobens, daudzums 1" title="Koka zobens × 1"><span class="mc-item-icon">🗡️</span><span class="mc-item-count">1</span></button><button type="button" class="mc-hotbar-slot" aria-label="Cirvis, daudzums 1" title="Cirvis × 1"><span class="mc-item-icon">🪓</span></button><button type="button" class="mc-hotbar-slot" aria-label="Cirtne, daudzums 1" title="Cirtne × 1"><span class="mc-item-icon">⛏️</span></button></div>
-          <button type="button" class="mc-bag-button" id="hotbarBagBtn" aria-label="Atvērt somu" title="Atvērt somu (R)"><span>🎒</span><small>SOMA</small></button>
-        </div>
-        <button type="button" class="mc-map-toggle" id="mapToggleBtn" aria-expanded="false" aria-controls="miniMapPanel" title="Atvērt pasaules karti (M)">🗺️ <span>KARTE</span></button>
-        <section class="mini-map-panel" id="miniMapPanel" aria-label="Pasaules karte" hidden="">
-          <div class="mini-map-head"><div><strong>🗺️ PASAULE</strong><small id="mapCoords">X 22 · Y 25</small></div><button type="button" id="mapCloseBtn" aria-label="Aizvērt karti">✕</button></div>
-          <canvas id="miniMap" width="360" height="280" aria-label="Visas pasaules karte"></canvas>
-          <div class="mini-map-legend"><span>🏠 Māja</span><span>🎣 Laipa</span><span>● Tu</span></div>
-        </section>
-        <div class="toast" id="toast">Tu iegāji mājā! Skapis ir istabas labajā pusē.</div>
-        <section class="mobile-controls" aria-label="Skārienvadība"><div class="control-group"><div class="control-label">KUSTĪBA</div><div class="pad"><button type="button" data-dir="up" aria-label="Iet uz augšu">▲</button><button type="button" data-dir="left" aria-label="Iet pa kreisi">◀</button><button type="button" data-dir="down" aria-label="Iet uz leju">▼</button><button type="button" data-dir="right" aria-label="Iet pa labi">▶</button></div></div><div class="control-group control-actions"><div class="control-label">RĪKI UN DARBĪBAS</div><button type="button" class="interact" id="touchAxe" aria-label="Izvēlēties cirvi un cirst">🪓 CIRST</button><button type="button" class="interact secondary" id="touchPick" aria-label="Izvēlēties cirtni un rakt">⛏️ RAKT</button><button type="button" class="interact secondary active-tool" id="touchSword" aria-label="Izvilkt zobenu vai uzbrukt zombijam">⚔️ ZOBENS</button><button type="button" class="interact secondary" id="touchHouse" aria-label="Ieiet mājā vai iziet no tās">🏠 MĀJA</button><button type="button" class="interact secondary" id="touchBag" aria-label="Atvērt somu">🎒 SOMA</button><button type="button" class="interact secondary" id="touchChest" aria-label="Atvērt lādi">📦 LĀDE</button><button type="button" class="interact secondary" id="touchSleep" aria-label="Gulēt gultā">🛏️ GULTA</button><button type="button" class="interact secondary" id="touchFish" aria-label="Makšķerēt uz laipas">🎣 MAKŠĶERE</button><button type="button" class="interact secondary" id="touchCraft" aria-label="Atvērt izgatavošanu">🧰 CRAFT</button><button type="button" class="interact secondary" id="touchPlace" aria-label="Novietot bloku">🧱 BLOKS</button><div class="control-note" id="touchToolStatus">Aprīkots: Dimanta zobens ⚔️</div></div></section>
-      </div>
-    </div>
-
-    <section class="bottom">
-      <div class="panel"><h2>🎒 Pilnais inventārs</h2><div class="inventory" id="inventory"><div class="slot"><div class="ico">🪵</div><div class="qty">0</div><div class="name">Koks</div></div><div class="slot"><div class="ico">🪨</div><div class="qty">0</div><div class="name">Akmeņi</div></div><div class="slot"><div class="ico">⛓️</div><div class="qty">0</div><div class="name">Dzelzs rūda</div></div><div class="slot"><div class="ico">💎</div><div class="qty">0</div><div class="name">Dimants</div></div><div class="slot"><div class="ico">⚫</div><div class="qty">0</div><div class="name">Ogles</div></div><div class="slot"><div class="ico">🍎</div><div class="qty">6</div><div class="name">Āboli</div></div><div class="slot"><div class="ico">🔥</div><div class="qty">0</div><div class="name">Lāpas</div></div><div class="slot"><div class="ico">🧱</div><div class="qty">1</div><div class="name">Bloki</div></div><div class="slot"><div class="ico">🧰</div><div class="qty">0</div><div class="name">Darbagalds</div></div><div class="slot"><div class="ico">🐟</div><div class="qty">0</div><div class="name">Zivis</div></div><div class="slot"><div class="ico">🗡️</div><div class="qty">1</div><div class="name">Koka zobens</div></div><div class="slot"><div class="ico">⚔️</div><div class="qty">1</div><div class="name">Akmeņu zobens</div></div><div class="slot"><div class="ico">🗡️</div><div class="qty">1</div><div class="name">Dzelzs zobens</div></div><div class="slot"><div class="ico">💎</div><div class="qty">1</div><div class="name">Dimanta zobens</div></div></div><div class="hint desktop">Ar <span class="key">1</span> izvēlies cirvi, ar <span class="key">2</span> cirtni, ar <span class="key">3</span> apēd ābolu. Ar <span class="key">C</span> atver izgatavošanu, bet pie novietota darbagalda nospied <span class="key">E</span>. Ar peli pieskaries resursam spēlētāja tuvumā.</div></div>
-      <div class="panel"><h2>🧰 Darbības</h2><div class="actions"><button class="btn gold" id="torchBtn">🔥 Izgatavot lāpu</button><button class="btn" id="buildBtn">🧱 Novietot bloku</button><button class="btn gold" id="craftBtn">🧰 Izgatavošana (C)</button><button class="btn secondary" id="eatBtn">🍎 Apēst ābolu</button><button class="btn secondary" id="toolBtn">🪓 Mainīt darbarīku</button><button class="btn gold" id="swordBtn">⚔️ Zobens</button><button class="btn secondary" id="houseBtn">🏠 Iet mājā</button><button class="btn gold" id="chestBtn">📦 Lāde (mājā)</button><button class="btn secondary" id="sleepBtn">🛏️ Gulta (mājā)</button><button class="btn gold" id="fishBtn">🎣 Makšķerēt (uz laipas)</button></div><div class="hint"><b>Vadība:</b> <span class="key">WASD</span> / bultiņas — kustība, <span class="key">Shift</span> — skriet, <span class="key">R</span> — atvērt somu, <span class="key">E</span> — rakt / izmantot, <span class="key">1</span>/<span class="key">2</span> — darbarīks, <span class="key">B</span> — novietot bloku, <span class="key">C</span> — izgatavošana, <span class="key">V</span> — novietot darbagaldu, <span class="key">F</span> — lāpa, <span class="key">3</span> — ābols, <span class="key">4</span> — izvilkt labāko zobenu, <span class="key">5</span>/<span class="key">6</span>/<span class="key">7</span> — izvēlēties akmens/dzelzs/dimanta zobenu, <span class="key">X</span> — uzbrukt ar izvilktu zobenu, <span class="key">E</span> vai <span class="key">Space</span> — uzbrukt / izmantot, <span class="key">G</span> — makšķerēt (stāvot uz laipas).</div></div>
-    </section>
-  </main>
-  <div class="footer">Izpēti milzīgu 180 × 140 bloku pasauli · atrodi tuksnesi, purvu, sniega laukus un akmeņu augstienes · aizsargājies pret zombijiem · saglabā progresu.</div>
+<header class="top">
+<div class="brand"><div class="logo">⛏️</div><div><h1 data-i18n="block_world">Bloku pasaule</h1><p data-i18n="explore_the_big_world_build_fish">Izpēti lielo pasauli, būvē, makšķerē un cīnies ⚔️ · Online 23.0</p></div></div>
+<div class="top-actions"><select aria-label="Language" class="lang-select" id="langSelect"></select><button class="btn gold" data-i18n="online_servers" id="serversBtn">🌐 Online serveri</button><button class="btn secondary" data-i18n="bag_r" id="bagBtn">🎒 Soma (R)</button><button class="btn gold" data-i18n="tutorial" id="tutorialBtn">🎓 Tutorial</button><button class="btn secondary" data-i18n="help" id="helpBtn">❔ Palīdzība</button><button aria-label="Ieslēgt pilnekrāna režīmu" aria-pressed="false" class="btn gold" data-i18n="fullscreen" data-i18n-aria-label="enter_fullscreen_mode" id="fullscreenBtn" type="button">⛶ Pilnekrāns</button><button class="btn" data-i18n="save" id="saveBtn">💾 Saglabāt</button><button class="btn secondary" data-i18n="restart" id="resetBtn">↻ No jauna</button></div>
+</header>
+<main class="game-shell">
+<section class="hud">
+<div class="hud-card"><div class="hud-title" data-i18n="health_food">❤️ Dzīvība &amp; 🍎 Ēdiens</div><div class="bars"><span class="hud-value" id="healthText">1/10</span><div class="bar"><i id="healthBar" style="width: 10%;"></i></div><span class="hud-value" id="foodText">10/10</span><div class="bar food"><i id="foodBar" style="width: 100%;"></i></div></div></div>
+<div class="hud-card"><div class="hud-title" data-i18n="world_time">🌤️ Pasaules laiks</div><div class="hud-value" id="timeText">Diena · 3. diena</div></div>
+<div class="hud-card"><div class="hud-title" data-i18n="your_adventure">📍 Tavs piedzīvojums</div><div class="hud-value" data-i18n="in_the_house_2" id="statusText">Mājā 🏠</div></div>
+</section>
+<div class="game-area">
+<div class="game-viewport">
+<canvas aria-label="Bloku pasaules spēles lauks" data-i18n-aria-label="block_world_game_area" height="906" id="game" width="1510"></canvas>
+<div class="home-controls">
+<button class="home-action" data-action="exit" id="homeAction" type="button"><kbd aria-hidden="true">E</kbd><span data-i18n="leave_house">Iziet no mājas</span></button>
+<button aria-label="Ziemas mūzika" aria-pressed="false" class="home-music" data-i18n-aria-label="winter_music" data-i18n-title="turn_music_on" id="homeMusicButton" title="Ieslēgt mūziku" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"></path><path class="music-waves" d="M16 9a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"></path><path class="music-slash" d="m16 9 5 6m0-6-5 6"></path></svg><span aria-hidden="true" data-i18n="music">Mūzika</span>
+</button>
 </div>
-<dialog class="wardrobe-dialog" id="wardrobeDialog" aria-labelledby="wardrobeTitle" aria-describedby="wardrobeHelp">
-  <div class="wardrobe-head">
-    <div><div class="wardrobe-label">MĀJAS SKAPIS</div><h2 id="wardrobeTitle">Drēbju skapis</h2><p id="wardrobeHelp">Izvēlies tērpu, un tavs tēls uzreiz pārģērbsies.</p></div>
-    <button type="button" class="storage-close wardrobe-close" id="wardrobeClose" aria-label="Aizvērt drēbju skapi">✕</button>
-  </div>
-  <div class="wardrobe-grid" id="wardrobeOptions" role="group" aria-label="Tērpi"><button type="button" class="outfit-option" aria-pressed="false"><canvas width="52" height="64" aria-hidden="true"></canvas><strong>Ziemas tērps</strong><small aria-hidden="true">Uzvilkts</small></button><button type="button" class="outfit-option" aria-pressed="false"><canvas width="52" height="64" aria-hidden="true"></canvas><strong>Meža tērps</strong><small aria-hidden="true">Uzvilkts</small></button><button type="button" class="outfit-option" aria-pressed="true"><canvas width="52" height="64" aria-hidden="true"></canvas><strong>Kalnrača tērps</strong><small aria-hidden="true">Uzvilkts</small></button><button type="button" class="outfit-option" aria-pressed="false"><canvas width="52" height="64" aria-hidden="true"></canvas><strong>Zvejnieka tērps</strong><small aria-hidden="true">Uzvilkts</small></button><button type="button" class="outfit-option" aria-pressed="false"><canvas width="52" height="64" aria-hidden="true"></canvas><strong>Pidžama</strong><small aria-hidden="true">Uzvilkts</small></button></div>
+<button aria-label="Iziet no pilnekrāna režīma" class="fullscreen-exit" data-i18n-aria-label="exit_fullscreen_mode" data-i18n-title="exit_fullscreen_mode" id="fullscreenExitBtn" title="Iziet no pilnekrāna režīma" type="button">✕</button>
+<div aria-label="Dzīvība un ēdiens" class="mc-top-hud" data-i18n-aria-label="health_and_food">
+<div aria-label="Dzīvība" class="mc-meter mc-health" data-i18n-aria-label="health" data-value="1" id="mcHearts"><span class="mc-heart full">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span><span class="mc-heart empty">♥</span></div>
+<div aria-label="Ēdiens" class="mc-meter mc-food" data-i18n-aria-label="food" data-value="10" id="mcFood"><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span><span class="mc-food full">🍗</span></div>
+</div>
+<div class="mc-bottom-row">
+<div aria-label="Ātrā inventāra josla" class="mc-hotbar" id="mcHotbar"><button aria-label="Koks, daudzums 0" class="mc-hotbar-slot" title="Koks" type="button"><span class="mc-item-icon">🪵</span></button><button aria-label="Akmeņi, daudzums 0" class="mc-hotbar-slot" title="Akmeņi" type="button"><span class="mc-item-icon">🪨</span></button><button aria-label="Ogles, daudzums 0" class="mc-hotbar-slot" title="Ogles" type="button"><span class="mc-item-icon">⚫</span></button><button aria-label="Āboli, daudzums 6" class="mc-hotbar-slot" title="Āboli × 6" type="button"><span class="mc-item-icon">🍎</span><span class="mc-item-count">6</span></button><button aria-label="Lāpas, daudzums 0" class="mc-hotbar-slot" title="Lāpas" type="button"><span class="mc-item-icon">🔥</span></button><button aria-label="Bloki, daudzums 1" class="mc-hotbar-slot" title="Bloki × 1" type="button"><span class="mc-item-icon">🧱</span><span class="mc-item-count">1</span></button><button aria-label="Koka zobens, daudzums 1" class="mc-hotbar-slot" title="Koka zobens × 1" type="button"><span class="mc-item-icon">🗡️</span><span class="mc-item-count">1</span></button><button aria-label="Cirvis, daudzums 1" class="mc-hotbar-slot" title="Cirvis × 1" type="button"><span class="mc-item-icon">🪓</span></button><button aria-label="Cirtne, daudzums 1" class="mc-hotbar-slot" title="Cirtne × 1" type="button"><span class="mc-item-icon">⛏️</span></button></div>
+<button aria-label="Atvērt somu" class="mc-bag-button" data-i18n-aria-label="open_bag" data-i18n-title="open_bag_r" id="hotbarBagBtn" title="Atvērt somu (R)" type="button"><span>🎒</span><small data-i18n="bag_2">SOMA</small></button>
+</div>
+<button aria-controls="miniMapPanel" aria-expanded="false" class="mc-map-toggle" data-i18n-title="open_world_map_m" id="mapToggleBtn" title="Atvērt pasaules karti (M)" type="button">🗺️ <span data-i18n="map">KARTE</span></button>
+<section aria-label="Pasaules karte" class="mini-map-panel" data-i18n-aria-label="world_map" hidden="" id="miniMapPanel">
+<div class="mini-map-head"><div><strong data-i18n="world">🗺️ PASAULE</strong><small id="mapCoords">X 22 · Y 25</small></div><button aria-label="Aizvērt karti" data-i18n-aria-label="close_map" id="mapCloseBtn" type="button">✕</button></div>
+<canvas aria-label="Visas pasaules karte" data-i18n-aria-label="full_world_map" height="280" id="miniMap" width="360"></canvas>
+<div class="mini-map-legend"><span data-i18n="house">🏠 Māja</span><span data-i18n="pier">🎣 Laipa</span><span data-i18n="you">● Tu</span></div>
+</section>
+<div class="toast" id="toast">Tu iegāji mājā! Skapis ir istabas labajā pusē.</div>
+<section aria-label="Skārienvadība" class="mobile-controls" data-i18n-aria-label="touch_controls"><div class="control-group"><div class="control-label" data-i18n="move">KUSTĪBA</div><div class="pad"><button aria-label="Iet uz augšu" data-dir="up" data-i18n-aria-label="move_up" type="button">▲</button><button aria-label="Iet pa kreisi" data-dir="left" data-i18n-aria-label="move_left" type="button">◀</button><button aria-label="Iet uz leju" data-dir="down" data-i18n-aria-label="move_down" type="button">▼</button><button aria-label="Iet pa labi" data-dir="right" data-i18n-aria-label="move_right" type="button">▶</button></div></div><div class="control-group control-actions"><div class="control-label" data-i18n="tools_and_actions">RĪKI UN DARBĪBAS</div><button aria-label="Izvēlēties cirvi un cirst" class="interact" data-i18n="chop" data-i18n-aria-label="select_axe_and_chop" id="touchAxe" type="button">🪓 CIRST</button><button aria-label="Izvēlēties cirtni un rakt" class="interact secondary" data-i18n="mine" data-i18n-aria-label="select_pickaxe_and_mine" id="touchPick" type="button">⛏️ RAKT</button><button aria-label="Izvilkt zobenu vai uzbrukt zombijam" class="interact secondary active-tool" data-i18n="sword" data-i18n-aria-label="draw_sword_or_attack_a_zombie" id="touchSword" type="button">⚔️ ZOBENS</button><button aria-label="Ieiet mājā vai iziet no tās" class="interact secondary" data-i18n="house_2" data-i18n-aria-label="enter_or_leave_the_house" id="touchHouse" type="button">🏠 MĀJA</button><button aria-label="Atvērt somu" class="interact secondary" data-i18n="bag_3" data-i18n-aria-label="open_bag" id="touchBag" type="button">🎒 SOMA</button><button aria-label="Atvērt lādi" class="interact secondary" data-i18n="chest" data-i18n-aria-label="open_chest_3" id="touchChest" type="button">📦 LĀDE</button><button aria-label="Gulēt gultā" class="interact secondary" data-i18n="bed" data-i18n-aria-label="sleep_in_bed_2" id="touchSleep" type="button">🛏️ GULTA</button><button aria-label="Makšķerēt uz laipas" class="interact secondary" data-i18n="rod" data-i18n-aria-label="fish_from_the_pier" id="touchFish" type="button">🎣 MAKŠĶERE</button><button aria-label="Atvērt izgatavošanu" class="interact secondary" data-i18n="craft" data-i18n-aria-label="open_crafting" id="touchCraft" type="button">🧰 CRAFT</button><button aria-label="Novietot bloku" class="interact secondary" data-i18n="block" data-i18n-aria-label="place_block" id="touchPlace" type="button">🧱 BLOKS</button><div class="control-note" id="touchToolStatus">Aprīkots: Dimanta zobens ⚔️</div></div></section>
+</div>
+</div>
+<section class="bottom">
+<div class="panel"><h2 data-i18n="full_inventory">🎒 Pilnais inventārs</h2><div class="inventory" id="inventory"><div class="slot"><div class="ico">🪵</div><div class="qty">0</div><div class="name" data-i18n="wood">Koks</div></div><div class="slot"><div class="ico">🪨</div><div class="qty">0</div><div class="name" data-i18n="stone">Akmeņi</div></div><div class="slot"><div class="ico">⛓️</div><div class="qty">0</div><div class="name" data-i18n="iron_ore">Dzelzs rūda</div></div><div class="slot"><div class="ico">💎</div><div class="qty">0</div><div class="name" data-i18n="diamond">Dimants</div></div><div class="slot"><div class="ico">⚫</div><div class="qty">0</div><div class="name" data-i18n="coal">Ogles</div></div><div class="slot"><div class="ico">🍎</div><div class="qty">6</div><div class="name" data-i18n="apples">Āboli</div></div><div class="slot"><div class="ico">🔥</div><div class="qty">0</div><div class="name" data-i18n="torches">Lāpas</div></div><div class="slot"><div class="ico">🧱</div><div class="qty">1</div><div class="name" data-i18n="blocks">Bloki</div></div><div class="slot"><div class="ico">🧰</div><div class="qty">0</div><div class="name" data-i18n="crafting_table">Darbagalds</div></div><div class="slot"><div class="ico">🐟</div><div class="qty">0</div><div class="name" data-i18n="fish_3">Zivis</div></div><div class="slot"><div class="ico">🗡️</div><div class="qty">1</div><div class="name" data-i18n="wooden_sword">Koka zobens</div></div><div class="slot"><div class="ico">⚔️</div><div class="qty">1</div><div class="name" data-i18n="stone_sword">Akmeņu zobens</div></div><div class="slot"><div class="ico">🗡️</div><div class="qty">1</div><div class="name" data-i18n="iron_sword">Dzelzs zobens</div></div><div class="slot"><div class="ico">💎</div><div class="qty">1</div><div class="name" data-i18n="diamond_sword">Dimanta zobens</div></div></div><div class="hint desktop" data-i18n="press_1_for_the_axe_2">Ar <span class="key">1</span> izvēlies cirvi, ar <span class="key">2</span> cirtni, ar <span class="key">3</span> apēd ābolu. Ar <span class="key">C</span> atver izgatavošanu, bet pie novietota darbagalda nospied <span class="key">E</span>. Ar peli pieskaries resursam spēlētāja tuvumā.</div></div>
+<div class="panel"><h2 data-i18n="actions">🧰 Darbības</h2><div class="actions"><button class="btn gold" data-i18n="craft_torch" id="torchBtn">🔥 Izgatavot lāpu</button><button class="btn" data-i18n="place_block_2" id="buildBtn">🧱 Novietot bloku</button><button class="btn gold" data-i18n="crafting_c" id="craftBtn">🧰 Izgatavošana (C)</button><button class="btn secondary" data-i18n="eat_apple" id="eatBtn">🍎 Apēst ābolu</button><button class="btn secondary" data-i18n="switch_tool" id="toolBtn">🪓 Mainīt darbarīku</button><button class="btn gold" data-i18n="sword_2" id="swordBtn">⚔️ Zobens</button><button class="btn secondary" data-i18n="go_home" id="houseBtn">🏠 Iet mājā</button><button class="btn gold" data-i18n="chest_indoors" id="chestBtn">📦 Lāde (mājā)</button><button class="btn secondary" data-i18n="bed_indoors" id="sleepBtn">🛏️ Gulta (mājā)</button><button class="btn gold" data-i18n="fish_on_the_pier" id="fishBtn">🎣 Makšķerēt (uz laipas)</button></div><div class="hint" data-i18n="controls_wasd_arrows_move_shift_run"><b>Vadība:</b> <span class="key">WASD</span> / bultiņas — kustība, <span class="key">Shift</span> — skriet, <span class="key">R</span> — atvērt somu, <span class="key">E</span> — rakt / izmantot, <span class="key">1</span>/<span class="key">2</span> — darbarīks, <span class="key">B</span> — novietot bloku, <span class="key">C</span> — izgatavošana, <span class="key">V</span> — novietot darbagaldu, <span class="key">F</span> — lāpa, <span class="key">3</span> — ābols, <span class="key">4</span> — izvilkt labāko zobenu, <span class="key">5</span>/<span class="key">6</span>/<span class="key">7</span> — izvēlēties akmens/dzelzs/dimanta zobenu, <span class="key">X</span> — uzbrukt ar izvilktu zobenu, <span class="key">E</span> vai <span class="key">Space</span> — uzbrukt / izmantot, <span class="key">G</span> — makšķerēt (stāvot uz laipas).</div></div>
+</section>
+</main>
+<div class="footer" data-i18n="explore_a_huge_180_140_block">Izpēti milzīgu 180 × 140 bloku pasauli · atrodi tuksnesi, purvu, sniega laukus un akmeņu augstienes · aizsargājies pret zombijiem · saglabā progresu.</div>
+</div>
+<dialog aria-describedby="wardrobeHelp" aria-labelledby="wardrobeTitle" class="wardrobe-dialog" id="wardrobeDialog">
+<div class="wardrobe-head">
+<div><div class="wardrobe-label" data-i18n="house_wardrobe">MĀJAS SKAPIS</div><h2 data-i18n="wardrobe" id="wardrobeTitle">Drēbju skapis</h2><p data-i18n="pick_an_outfit_and_your_character" id="wardrobeHelp">Izvēlies tērpu, un tavs tēls uzreiz pārģērbsies.</p></div>
+<button aria-label="Aizvērt drēbju skapi" class="storage-close wardrobe-close" data-i18n-aria-label="close_wardrobe" id="wardrobeClose" type="button">✕</button>
+</div>
+<div aria-label="Tērpi" class="wardrobe-grid" data-i18n-aria-label="outfits" id="wardrobeOptions" role="group"><button aria-pressed="false" class="outfit-option" type="button"><canvas aria-hidden="true" height="64" width="52"></canvas><strong data-i18n="winter_outfit">Ziemas tērps</strong><small aria-hidden="true" data-i18n="wearing">Uzvilkts</small></button><button aria-pressed="false" class="outfit-option" type="button"><canvas aria-hidden="true" height="64" width="52"></canvas><strong data-i18n="forest_outfit">Meža tērps</strong><small aria-hidden="true" data-i18n="wearing">Uzvilkts</small></button><button aria-pressed="true" class="outfit-option" type="button"><canvas aria-hidden="true" height="64" width="52"></canvas><strong data-i18n="miner_outfit">Kalnrača tērps</strong><small aria-hidden="true" data-i18n="wearing">Uzvilkts</small></button><button aria-pressed="false" class="outfit-option" type="button"><canvas aria-hidden="true" height="64" width="52"></canvas><strong data-i18n="fisher_outfit">Zvejnieka tērps</strong><small aria-hidden="true" data-i18n="wearing">Uzvilkts</small></button><button aria-pressed="false" class="outfit-option" type="button"><canvas aria-hidden="true" height="64" width="52"></canvas><strong data-i18n="pajamas">Pidžama</strong><small aria-hidden="true" data-i18n="wearing">Uzvilkts</small></button></div>
 </dialog>
-<div class="storage-modal" id="craftingModal" aria-modal="true" role="dialog" aria-labelledby="craftingTitle">
-  <div class="storage-box">
-    <div class="storage-head"><div><h2 id="craftingTitle">🧰 Izgatavošanas darbagalds</h2><p id="craftingSubtitle">Izgatavo blokus un savu darbagaldu no savāktajiem resursiem.</p></div><button class="storage-close" id="craftingClose" aria-label="Aizvērt izgatavošanu">✕</button></div>
-    <div class="craft-recipes" id="craftingRecipes"></div>
-  </div>
+<div aria-labelledby="craftingTitle" aria-modal="true" class="storage-modal" id="craftingModal" role="dialog">
+<div class="storage-box">
+<div class="storage-head"><div><h2 data-i18n="crafting_table_2" id="craftingTitle">🧰 Izgatavošanas darbagalds</h2><p data-i18n="craft_blocks_and_your_own_crafting" id="craftingSubtitle">Izgatavo blokus un savu darbagaldu no savāktajiem resursiem.</p></div><button aria-label="Aizvērt izgatavošanu" class="storage-close" data-i18n-aria-label="close_crafting" id="craftingClose">✕</button></div>
+<div class="craft-recipes" id="craftingRecipes"></div>
 </div>
-<div class="storage-modal" id="storageModal" aria-modal="true" role="dialog" aria-labelledby="storageTitle">
-  <div class="storage-box">
-    <div class="storage-head"><div><h2 id="storageTitle">🎒 Tava soma</h2><p id="storageSubtitle">Šeit redzi visu, ko nēsā līdzi.</p></div><button class="storage-close" id="storageClose" aria-label="Aizvērt">✕</button></div>
-    <div class="storage-grid" id="storageGrid"></div>
-    <div class="storage-footer" id="storageFooter"></div>
-  </div>
 </div>
-<div class="storage-modal" id="serversModal" aria-modal="true" role="dialog" aria-labelledby="serversTitle" style="z-index:30">
-  <div class="storage-box" style="max-width:560px"><div class="storage-head"><div><h2 id="serversTitle">🌐 Online serveri</h2><p>Izveido savu istabu vai pievienojies draugam.</p></div><button class="storage-close" id="serversClose" aria-label="Aizvērt">✕</button></div>
-  <div style="display:grid;gap:10px;padding:12px 0"><label>Tavs vārds <input id="mpName" maxlength="16" value="Spēlētājs" style="width:100%;padding:10px;border-radius:8px;margin-top:4px"></label>
-  <label>Brokera adrese (nav obligāta) <input id="mpAddress" placeholder="Atstāj tukšu — izvēlas automātiski" value="" style="width:100%;padding:10px;border-radius:8px;margin-top:4px"></label>
-  <label>Istabas nosaukums <input id="mpRoom" maxlength="24" value="draugi" style="width:100%;padding:10px;border-radius:8px;margin-top:4px"></label>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" id="mpJoin">Pievienoties / izveidot</button><button class="btn secondary" id="mpDisconnect">Atvienoties</button></div>
-  <div id="mpStatus" style="padding:10px;border-radius:8px;background:#14271f">⚪ Nav pievienots. Spied Pievienoties.</div><div><b>Spēlētāji istabā</b><div id="mpPlayers" style="padding:8px 0;color:#d7e5d1">Pagaidām istabā esi tikai tu.</div></div>
-  <div style="font-size:12px;line-height:1.5;color:#e3efdf;background:#172b22;border:1px solid #587b62;padding:10px;border-radius:9px">
-    <b>Ātra palīdzība</b><br>
-    • Nekas nav jāinstalē — spēle izmanto publisku bezservera savienojumu, tāpēc darbojas arī Netlify.<br>
-    • Iedod draugiem šīs lapas saiti un sarunājiet vienu <b>istabas nosaukumu</b>, piemēram, <b>draugi</b>.<br>
-    • Visi, kas ievada to pašu istabas nosaukumu, redz cits citu — arī no citām mājām un telefoniem.<br>
+<div aria-labelledby="storageTitle" aria-modal="true" class="storage-modal" id="storageModal" role="dialog">
+<div class="storage-box">
+<div class="storage-head"><div><h2 data-i18n="your_bag" id="storageTitle">🎒 Tava soma</h2><p data-i18n="everything_you_re_carrying_is_here" id="storageSubtitle">Šeit redzi visu, ko nēsā līdzi.</p></div><button aria-label="Aizvērt" class="storage-close" data-i18n-aria-label="close" id="storageClose">✕</button></div>
+<div class="storage-grid" id="storageGrid"></div>
+<div class="storage-footer" id="storageFooter"></div>
+</div>
+</div>
+<div aria-labelledby="serversTitle" aria-modal="true" class="storage-modal" id="serversModal" role="dialog" style="z-index:30">
+<div class="storage-box" style="max-width:560px"><div class="storage-head"><div><h2 data-i18n="online_servers" id="serversTitle">🌐 Online serveri</h2><p data-i18n="create_your_own_room_or_join">Izveido savu istabu vai pievienojies draugam.</p></div><button aria-label="Aizvērt" class="storage-close" data-i18n-aria-label="close" id="serversClose">✕</button></div>
+<div style="display:grid;gap:10px;padding:12px 0"><label><span data-i18n="your_name">Tavs vārds</span> <input id="mpName" maxlength="16" style="width:100%;padding:10px;border-radius:8px;margin-top:4px" value="Spēlētājs"/></label>
+<label><span data-i18n="broker_address_optional">Brokera adrese (nav obligāta)</span> <input data-i18n-placeholder="leave_empty_chosen_automatically" id="mpAddress" placeholder="Atstāj tukšu — izvēlas automātiski" style="width:100%;padding:10px;border-radius:8px;margin-top:4px" value=""/></label>
+<label><span data-i18n="room_name">Istabas nosaukums</span> <input id="mpRoom" maxlength="24" style="width:100%;padding:10px;border-radius:8px;margin-top:4px" value="draugi"/></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" data-i18n="join_create" id="mpJoin">Pievienoties / izveidot</button><button class="btn secondary" data-i18n="disconnect" id="mpDisconnect">Atvienoties</button></div>
+<div data-i18n="not_connected_press_join" id="mpStatus" style="padding:10px;border-radius:8px;background:#14271f">⚪ Nav pievienots. Spied Pievienoties.</div><div><b data-i18n="players_in_room">Spēlētāji istabā</b><div data-i18n="you_re_the_only_one_in" id="mpPlayers" style="padding:8px 0;color:#d7e5d1">Pagaidām istabā esi tikai tu.</div></div>
+<div data-i18n="quick_help_nothing_to_install_the" style="font-size:12px;line-height:1.5;color:#e3efdf;background:#172b22;border:1px solid #587b62;padding:10px;border-radius:9px">
+<b>Ātra palīdzība</b><br/>
+    • Nekas nav jāinstalē — spēle izmanto publisku bezservera savienojumu, tāpēc darbojas arī Netlify.<br/>
+    • Iedod draugiem šīs lapas saiti un sarunājiet vienu <b>istabas nosaukumu</b>, piemēram, <b>draugi</b>.<br/>
+    • Visi, kas ievada to pašu istabas nosaukumu, redz cits citu — arī no citām mājām un telefoniem.<br/>
     • Ja savienojums pazūd, spēle pati mēģina pieslēgties no jauna (arī ar rezerves brokeri).
   </div>
-  <p style="font-size:12px;line-height:1.45;color:#c5d2c1">Šajā multiplayer versijā koplietojas spēlētāju atrašanās vietas un vārdi. Inventārs, bloki, zombiji un pasaules izmaiņas katram spēlētājam paliek atsevišķi. </p></div></div></div>
-
-<div class="modal" id="modal"><div class="modal-box"><h2 id="modalTitle">Kā spēlēt</h2><p id="modalText"></p><button class="btn" id="closeModal">Sapratu!</button></div></div>
-<div class="tutorial-overlay" id="tutorialOverlay" aria-modal="true" role="dialog" aria-labelledby="tutorialTitle" hidden="">
-  <div class="tutorial-card">
-    <div class="tutorial-topline"><span>🎓 SPĒLES PAMĀCĪBA</span><button class="tutorial-x" id="tutorialClose" aria-label="Aizvērt pamācību">✕</button></div>
-    <div class="tutorial-progress"><i id="tutorialProgress"></i></div>
-    <div class="tutorial-count" id="tutorialCount">1. SOLIS NO 11</div>
-    <div class="tutorial-icon" id="tutorialIcon">🌍</div>
-    <h2 id="tutorialTitle">Laipni lūgts Bloku pasaulē!</h2>
-    <p id="tutorialText">Tavs mērķis ir izpētīt pasauli, vākt resursus un uzlabot savu māju. Pie mājas durvīm nospied E vai “Ieiet mājā”. Tev jau ir māja, darbarīki un daži āboli.</p>
-    <div class="tutorial-tip" id="tutorialTip">Mājā pieej pie skapja istabas labajā pusē un nospied E vai “Pārģērbties”, lai izvēlētos citu tērpu.</div>
-    <div class="tutorial-actions"><button class="btn secondary" id="tutorialBack" disabled="" style="opacity: 0.45;">← Atpakaļ</button><button class="btn" id="tutorialNext">Tālāk →</button></div>
-    <button class="tutorial-skip" id="tutorialSkip">Izlaist pamācību</button>
-  </div>
+<p data-i18n="in_this_multiplayer_version_only_player" style="font-size:12px;line-height:1.45;color:#c5d2c1">Šajā multiplayer versijā koplietojas spēlētāju atrašanās vietas un vārdi. Inventārs, bloki, zombiji un pasaules izmaiņas katram spēlētājam paliek atsevišķi. </p></div></div></div>
+<div class="modal" id="modal"><div class="modal-box"><h2 data-i18n="how_to_play" id="modalTitle">Kā spēlēt</h2><p id="modalText"></p><button class="btn" data-i18n="got_it" id="closeModal">Sapratu!</button></div></div>
+<div aria-labelledby="tutorialTitle" aria-modal="true" class="tutorial-overlay" hidden="" id="tutorialOverlay" role="dialog">
+<div class="tutorial-card">
+<div class="tutorial-topline"><span data-i18n="game_tutorial">🎓 SPĒLES PAMĀCĪBA</span><button aria-label="Aizvērt pamācību" class="tutorial-x" data-i18n-aria-label="close_tutorial" id="tutorialClose">✕</button></div>
+<div class="tutorial-progress"><i id="tutorialProgress"></i></div>
+<div class="tutorial-count" id="tutorialCount">1. SOLIS NO 11</div>
+<div class="tutorial-icon" id="tutorialIcon">🌍</div>
+<h2 id="tutorialTitle">Laipni lūgts Bloku pasaulē!</h2>
+<p id="tutorialText">Tavs mērķis ir izpētīt pasauli, vākt resursus un uzlabot savu māju. Pie mājas durvīm nospied E vai “Ieiet mājā”. Tev jau ir māja, darbarīki un daži āboli.</p>
+<div class="tutorial-tip" id="tutorialTip">Mājā pieej pie skapja istabas labajā pusē un nospied E vai “Pārģērbties”, lai izvēlētos citu tērpu.</div>
+<div class="tutorial-actions"><button class="btn secondary" data-i18n="back" disabled="" id="tutorialBack" style="opacity: 0.45;">← Atpakaļ</button><button class="btn" data-i18n="next" id="tutorialNext">Tālāk →</button></div>
+<button class="tutorial-skip" data-i18n="skip_tutorial" id="tutorialSkip">Izlaist pamācību</button>
 </div>
-<script>
-(()=>{
+</div>
+<style id=polish>html,body{background:#12181d}
+body{padding:clamp(8px,2vw,20px)}
+.top{border-bottom:1px solid #ffffff14;padding:4px 2px 12px;margin-bottom:12px}
+.logo{width:42px;height:42px;border-radius:10px;box-shadow:none;border:1px solid #ffffff30}
+.brand h1{text-shadow:none;letter-spacing:-.02em}
+.brand p{color:#9fb0a8}
+.btn,select.lang-select{background:#232d33;border:1px solid #3a4850;border-radius:8px;box-shadow:none;color:#e8eee9;padding:8px 12px;font-weight:600;font-size:13px}
+.btn:hover,select.lang-select:hover{background:#2d3a42;filter:none;transform:none}
+.btn:active{transform:translateY(1px);box-shadow:none}
+.btn.gold,.btn.secondary{background:#232d33;border-color:#3a4850;color:#e8eee9}
+.game-shell{background:#1a2227;border:1px solid #2f3b43;border-radius:14px;box-shadow:0 12px 40px #0006;padding:10px}
+.hud-card,.panel{background:#1f282e;border:1px solid #2f3b43;border-radius:10px;box-shadow:none}
+.panel h2,.hud-title{color:#c9d6cf}
+.hud-value{text-shadow:none;color:#f1f4ef}
+.slot{background:#161d21;border:1px solid #2f3b43;border-radius:8px;box-shadow:none}
+.slot:hover{border-color:#6f8c7e}
+.game-area{border:1px solid #0d1215;border-radius:10px;box-shadow:none}
+.toast{background:#12181dec;border:1px solid #3a4850;box-shadow:0 4px 16px #0006}
+.modal-box,.storage-box:not(.mc-bag-screen),.tutorial-card{background:#1f282e;border:1px solid #3a4850;border-radius:14px;box-shadow:0 20px 60px #000a}
+.tutorial-card h2,.modal-box h2,.storage-head h2{color:#f1f4ef}
+.tutorial-progress i{background:#7fc27a}
+.tutorial-tip{background:#161d21;border-color:#3a4850;border-left-color:#7fc27a}
+</style><script>
+window.__startGame=()=>{
 'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 let W=canvas.width,H=canvas.height;const T=32,MAPW=180,MAPH=140;
+let hurtFlash=0,fxLast=performance.now();const fx=[],floats=[];
+const FXCOL={tree:['#8f603c','#3f8064','#f4fbff','#2b6650'],rock:['#9aa8b0','#cfd9de','#6f7d86'],coal:['#2a2e33','#59616a','#9aa8b0'],ironOre:['#c9a27a','#e6cfb0','#8e6b4a'],diamondOre:['#6ff0e8','#d8fffb','#23bfc5'],berry:['#d9534f','#f08a7e','#3f8064'],hit:['#8f2f2a','#d85a55','#f0a090']};
 const gameViewport=document.querySelector('.game-viewport');
 function resizeGameCanvas(){
   const rect=gameViewport.getBoundingClientRect();
@@ -718,17 +740,17 @@ const house={x:19,y:20,w:5,h:4};
 const houseDoor={x:house.x+house.w/2,y:house.y+house.h};
 const wardrobe={x:house.x+4.18,y:house.y+2.76,w:32,h:37};
 const outfits={
-  winter:{label:'Ziemas tērps',jacket:'#356eaa',trim:'#5794c8',seam:'#244d78',legs:'#29384a',boots:'#64778a',hat:'#c63f4d',accent:'#f4f4f0'},
-  ranger:{label:'Meža tērps',jacket:'#456748',trim:'#779a5d',seam:'#304733',legs:'#544735',boots:'#966e49',hat:'#3c5840',accent:'#d7b777'},
-  miner:{label:'Kalnrača tērps',jacket:'#6a727e',trim:'#c3c9c4',seam:'#3a4250',legs:'#353e52',boots:'#798390',hat:'#d39a32',accent:'#ffe3a0'},
-  fisher:{label:'Zvejnieka tērps',jacket:'#3f8186',trim:'#75b3aa',seam:'#235b62',legs:'#364767',boots:'#a27755',hat:'#356c76',accent:'#dce1b0'},
-  pajamas:{label:'Pidžama',jacket:'#825b86',trim:'#ba8eb4',seam:'#5e4068',legs:'#79517d',boots:'#d6a1a5',hat:'#825b86',accent:'#f3c8a4'},
+  winter:{label:t('winter_outfit'),jacket:'#356eaa',trim:'#5794c8',seam:'#244d78',legs:'#29384a',boots:'#64778a',hat:'#c63f4d',accent:'#f4f4f0'},
+  ranger:{label:t('forest_outfit'),jacket:'#456748',trim:'#779a5d',seam:'#304733',legs:'#544735',boots:'#966e49',hat:'#3c5840',accent:'#d7b777'},
+  miner:{label:t('miner_outfit'),jacket:'#6a727e',trim:'#c3c9c4',seam:'#3a4250',legs:'#353e52',boots:'#798390',hat:'#d39a32',accent:'#ffe3a0'},
+  fisher:{label:t('fisher_outfit'),jacket:'#3f8186',trim:'#75b3aa',seam:'#235b62',legs:'#364767',boots:'#a27755',hat:'#356c76',accent:'#dce1b0'},
+  pajamas:{label:t('pajamas'),jacket:'#825b86',trim:'#ba8eb4',seam:'#5e4068',legs:'#79517d',boots:'#d6a1a5',hat:'#825b86',accent:'#f3c8a4'},
 };
 let equippedOutfit='winter';
 const wardrobeDialog=document.getElementById('wardrobeDialog');
 const homeActionButton=document.getElementById('homeAction');
 const homeActionLabel=homeActionButton.querySelector('span');
-const homeActionLabels={enter:'Ieiet mājā',exit:'Iziet no mājas',wardrobe:'Pārģērbties'};
+const homeActionLabels={enter:t('enter_house'),exit:t('leave_house'),wardrobe:t('change_clothes')};
 const homeMusicButton=document.getElementById('homeMusicButton');
 let homeMusicEnabled=true;
 try{homeMusicEnabled=localStorage.getItem('blokuPasauleMusic')!=='off'}catch(_){}
@@ -801,11 +823,11 @@ function createWinterMusic(){
     get paused(){return!playing},
     addEventListener(type,fn){if(listeners[type])listeners[type].push(fn)},
     play(){
-      if(!AC)return Promise.reject(new Error('Web Audio nav pieejams'));
+      if(!AC)return Promise.reject(new Error(t('web_audio_is_not_available')));
       try{if(!ac)setup()}catch(e){return Promise.reject(e)}
       wanted=true;
       return Promise.resolve(ac.state==='running'?undefined:ac.resume()).then(()=>{
-        if(ac.state!=='running')throw new Error('Pārlūks bloķēja skaņu');
+        if(ac.state!=='running')throw new Error(t('the_browser_blocked_sound'));
         start();
       });
     },
@@ -827,7 +849,7 @@ function isPierTile(x,y){return (x>=pier.x1&&x<=pier.x2&&y>=pier.y1&&y<=pier.y2)
 function isOnFishingPier(){const x=Math.floor(player.x),y=Math.floor(player.y);return !insideHouse&&((x>=31&&x<=33&&y>=13&&y<=24)||(x>=30&&x<=34&&y>=12&&y<=14))}
 function isInDesert(){const x=Math.floor(player.x),y=Math.floor(player.y);return !insideHouse&&tiles[y]?.[x]==='desert'}
 function biomeAtPlayer(){return insideHouse?'house':(tiles[Math.floor(player.y)]?.[Math.floor(player.x)]||'grass')}
-const itemInfo={wood:['🪵','Koks'],stone:['🪨','Akmeņi'],iron:['⛓️','Dzelzs rūda'],diamond:['💎','Dimants'],coal:['⚫','Ogles'],apple:['🍎','Āboli'],torch:['🔥','Lāpas'],block:['🧱','Bloki'],craftingTable:['🧰','Darbagalds'],axe:['🪓','Cirvis'],pick:['⛏️','Cirtne'],fish:['🐟','Zivis'],woodSword:['🗡️','Koka zobens'],stoneSword:['⚔️','Akmeņu zobens'],ironSword:['🗡️','Dzelzs zobens'],diamondSword:['💎','Dimanta zobens']};
+const itemInfo={wood:['🪵',t('wood')],stone:['🪨',t('stone')],iron:['⛓️',t('iron_ore')],diamond:['💎',t('diamond')],coal:['⚫',t('coal')],apple:['🍎',t('apples')],torch:['🔥',t('torches')],block:['🧱',t('blocks')],craftingTable:['🧰',t('crafting_table')],axe:['🪓',t('axe_2')],pick:['⛏️',t('pickaxe_2')],fish:['🐟',t('fish_3')],woodSword:['🗡️',t('wooden_sword')],stoneSword:['⚔️',t('stone_sword')],ironSword:['🗡️',t('iron_sword')],diamondSword:['💎',t('diamond_sword')]};
 function randSeed(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 const rnd=randSeed(73421);
 function setNode(x,y,type,hp=1){if(x>2&&y>2&&x<MAPW-2&&y<MAPH-2)nodes.set(key(x,y),{type,hp,max:hp})}
@@ -926,7 +948,7 @@ function renderMiniMap(){
   miniMapCtx.fillStyle='#fff';miniMapCtx.beginPath();miniMapCtx.arc(player.x*2,player.y*2,5,0,Math.PI*2);miniMapCtx.fill();
   miniMapCtx.strokeStyle='#14251b';miniMapCtx.lineWidth=2;miniMapCtx.stroke();
   const mx=Math.floor(player.x),my=Math.floor(player.y);
-  const biome=insideHouse?'Mājā':({desert:'Sniega kāpas',snow:'Sniega lauki',stoneground:'Sarmotā augstiene',swamp:'Aizsalušais purvs',water:'Ledains ūdens',sand:'Aizsalis krasts'}[tiles[my]?.[mx]]||'Ziemas mežs');
+  const biome=insideHouse?t('in_the_house'):({desert:t('snow_dunes'),snow:t('snowfields'),stoneground:t('frosted_highlands'),swamp:t('frozen_swamp'),water:t('icy_water'),sand:t('frozen_shore')}[tiles[my]?.[mx]]||t('winter_forest'));
   document.getElementById('mapCoords').textContent=`X ${mx} · Y ${my} · ${biome}`;
 }
 function toggleMiniMap(force){
@@ -970,30 +992,30 @@ function spawnInitialZombies(){
 }
 spawnInitialZombies();
 function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');toastTimer=2.2}
-function updateHud(){renderMinecraftMeters();document.getElementById('healthText').textContent=player.hp+'/10';document.getElementById('foodText').textContent=player.food+'/10';document.getElementById('healthBar').style.width=(player.hp*10)+'%';document.getElementById('foodBar').style.width=(player.food*10)+'%';let night=(dayTicks%1000)>700;document.getElementById('timeText').textContent=(night?'Nakts':'Diena')+' · '+day+'. diena';let dist=Math.hypot(player.x-21.5,player.y-24.5),biome=biomeAtPlayer();document.getElementById('statusText').textContent=insideHouse?'Mājā 🏠':isOnFishingPier()?'Uz makšķerēšanas laipas 🎣':biome==='desert'?'Sniega kāpās 🏔️':biome==='snow'?'Sniega laukos ❄️':biome==='stoneground'?'Akmeņu augstienēs ⛰️':biome==='swamp'?'Aizsalušajā purvā 🧊':dist<9?'Pie savas mājas':dist<22?'Ziemas meža takās ❄️':'Tālā pasaulē';const ready=isNearChest(),bedReady=isNearBed(),fishingReady=isOnFishingPier();const tb=document.getElementById('touchChest'),db=document.getElementById('chestBtn'),ts=document.getElementById('touchSleep'),ds=document.getElementById('sleepBtn');if(tb){tb.classList.toggle('ready',ready);tb.textContent=ready?'📦 ATVĒRT LĀDI':'📦 LĀDE'}if(db)db.textContent=ready?'📦 Atvērt lādi':'📦 Lāde (mājā)';if(ts){ts.classList.toggle('ready',bedReady);ts.textContent=bedReady?'🛏️ GULĒT':'🛏️ GULTA'}if(ds)ds.textContent=bedReady?'🛏️ Gulēt gultā':'🛏️ Gulta (mājā)';const tf=document.getElementById('touchFish'),df=document.getElementById('fishBtn');if(tf){tf.classList.toggle('ready',fishingReady);tf.textContent=fishingReady?'🎣 MAKŠĶERĒT':'🎣 MAKŠĶERE'}if(df)df.textContent=fishingReady?'🎣 Makšķerēt':'🎣 Makšķerēt (uz laipas)'}
+function updateHud(){renderMinecraftMeters();document.getElementById('healthText').textContent=player.hp+'/10';document.getElementById('foodText').textContent=player.food+'/10';document.getElementById('healthBar').style.width=(player.hp*10)+'%';document.getElementById('foodBar').style.width=(player.food*10)+'%';let night=(dayTicks%1000)>700;document.getElementById('timeText').textContent=t(night?'time_night':'time_day',[day]);let dist=Math.hypot(player.x-21.5,player.y-24.5),biome=biomeAtPlayer();document.getElementById('statusText').textContent=insideHouse?t('in_the_house_2'):isOnFishingPier()?t('on_the_fishing_pier'):biome==='desert'?t('in_the_snow_dunes'):biome==='snow'?t('in_the_snowfields'):biome==='stoneground'?t('in_the_rocky_highlands'):biome==='swamp'?t('in_the_frozen_swamp'):dist<9?t('near_your_house'):dist<22?t('on_the_winter_forest_trails'):t('far_out_in_the_world');const ready=isNearChest(),bedReady=isNearBed(),fishingReady=isOnFishingPier();const tb=document.getElementById('touchChest'),db=document.getElementById('chestBtn'),ts=document.getElementById('touchSleep'),ds=document.getElementById('sleepBtn');if(tb){tb.classList.toggle('ready',ready);tb.textContent=ready?t('open_chest'):t('chest')}if(db)db.textContent=ready?t('open_chest_2'):t('chest_indoors');if(ts){ts.classList.toggle('ready',bedReady);ts.textContent=bedReady?t('sleep'):t('bed')}if(ds)ds.textContent=bedReady?t('sleep_in_bed'):t('bed_indoors');const tf=document.getElementById('touchFish'),df=document.getElementById('fishBtn');if(tf){tf.classList.toggle('ready',fishingReady);tf.textContent=fishingReady?t('fish'):t('rod')}if(df)df.textContent=fishingReady?t('fish_2'):t('fish_on_the_pier')}
 function renderHotbar(){
   const root=document.getElementById('mcHotbar');if(!root)return;
   root.innerHTML='';
   const hotbarItems=bagSlots.slice(0,9);
   hotbarItems.forEach((id,index)=>{
     const slot=document.createElement('button');slot.type='button';slot.className='mc-hotbar-slot'+(!id?' empty':'');
-    if(!id){slot.disabled=true;slot.setAttribute('aria-label','Tukša vieta');root.appendChild(slot);return;}
+    if(!id){slot.disabled=true;slot.setAttribute('aria-label',t('empty_slot'));root.appendChild(slot);return;}
     const [ico,name]=itemInfo[id];
     const count=id==='axe'||id==='pick'?1:(inv[id]||0);
     const isSelected=(id===selected)||((id==='axe'||id==='pick')&&id===selected);
     if(isSelected)slot.classList.add('selected');
-    slot.setAttribute('aria-label',name+', daudzums '+count);
+    slot.setAttribute('aria-label',name+t('quantity')+count);
     slot.title=name+(count>0?' × '+count:'');
     slot.innerHTML=`<span class="mc-item-icon">${ico}</span>${count>0&&id!=='axe'&&id!=='pick'?`<span class="mc-item-count">${count}</span>`:''}`;
     slot.addEventListener('click',()=>{
       if(id==='axe'||id==='pick'){chooseTool(id);}
       else if(id==='apple'){eatApple();}
-      else if(id==='torch'){if((inv.torch||0)>0)showToast('Lāpa ir tavā somā 🔥');else craftTorch();}
-      else if(id==='block'){if((inv.block||0)>0)placeBlock();else showToast('Tev vēl nav bloku. Atver CRAFT un izgatavo bloku no 2 koksnes! 🧱');}
-      else if(id==='craftingTable'){if((inv.craftingTable||0)>0)placeCraftingTable();else showToast('Tev vēl nav darbagalda. Atver CRAFT un izgatavo to no 4 koksnes! 🧰');}
-      else if(isSwordTool(id)){if(count>0)chooseTool(id);else showToast('Šis zobens nav tavā somā. Pārbaudi inventāru! ⚔️');}
-      else if(count>0){showToast('Izvēlēts: '+name+' × '+count);}
-      else{showToast('Šī vieta pagaidām ir tukša.');}
+      else if(id==='torch'){if((inv.torch||0)>0)showToast(t('a_torch_is_in_your_bag'));else craftTorch();}
+      else if(id==='block'){if((inv.block||0)>0)placeBlock();else showToast(t('you_have_no_blocks_yet_open'));}
+      else if(id==='craftingTable'){if((inv.craftingTable||0)>0)placeCraftingTable();else showToast(t('you_have_no_crafting_table_yet'));}
+      else if(isSwordTool(id)){if(count>0)chooseTool(id);else showToast(t('that_sword_isn_t_in_your'));}
+      else if(count>0){showToast(t('selected')+name+' × '+count);}
+      else{showToast(t('this_slot_is_empty_for_now'));}
     });
     root.appendChild(slot);
   });
@@ -1024,27 +1046,27 @@ function isNearCraftingTable(){return !!nearestCraftingTable()}
 function chestTapTile(tx,ty){return tx>=house.x+3.15&&tx<=house.x+4.75&&ty>=house.y+.3&&ty<=house.y+1.65}
 function bedTapTile(tx,ty){return tx>=house.x&&tx<=house.x+1.7&&ty>=house.y&&ty<=house.y+1.45}
 const craftRecipes={
-  block:{name:'Koka bloks',icon:'🧱',cost:'2 koksnes',needs:{wood:2},gives:{block:1},desc:'Vienu bloku vari novietot pasaulē.'},
-  craftingTable:{name:'Darbagalds',icon:'🧰',cost:'4 koksnes',needs:{wood:4},gives:{craftingTable:1},desc:'Novieto to pasaulē un pieej klāt, lai atvērtu izgatavošanu.'},
-  torch:{name:'Lāpa',icon:'🔥',cost:'1 koksne + 1 ogle',needs:{wood:1,coal:1},gives:{torch:1},desc:'Noderīga, kad iestājas tumsa.'},
+  block:{name:t('wood_block'),icon:'🧱',cost:t('2_wood'),needs:{wood:2},gives:{block:1},desc:t('you_can_place_one_block_in')},
+  craftingTable:{name:t('crafting_table'),icon:'🧰',cost:t('4_wood'),needs:{wood:4},gives:{craftingTable:1},desc:t('place_it_in_the_world_and')},
+  torch:{name:t('torch'),icon:'🔥',cost:t('1_wood_1_coal'),needs:{wood:1,coal:1},gives:{torch:1},desc:t('useful_when_darkness_falls')},
 };
 function craftItem(id){
   const recipe=craftRecipes[id];if(!recipe)return;
   const missing=Object.entries(recipe.needs).filter(([item,amount])=>(inv[item]||0)<amount);
-  if(missing.length){showToast('Nepietiek resursu: '+missing.map(([item,n])=>n+' '+itemInfo[item][1].toLowerCase()).join(', ')+'.');renderCrafting();return}
+  if(missing.length){showToast(t('not_enough_resources')+missing.map(([item,n])=>n+' '+itemInfo[item][1].toLowerCase()).join(', ')+'.');renderCrafting();return}
   for(const [item,amount] of Object.entries(recipe.needs))inv[item]-=amount;
   for(const [item,amount] of Object.entries(recipe.gives))inv[item]=(inv[item]||0)+amount;
-  renderInv();renderCrafting();persistQuietly();showToast('Izgatavots: '+recipe.name+'! '+recipe.icon);
+  renderInv();renderCrafting();persistQuietly();showToast(t('crafted_named',[recipe.name,recipe.icon]));
 }
 function renderCrafting(){
   const root=document.getElementById('craftingRecipes');if(!root)return;root.innerHTML='';
   const nearby=isNearCraftingTable();
-  document.getElementById('craftingSubtitle').textContent=nearby?'Tu izmanto savu novietoto darbagaldu. Izgatavošanas receptes ir pieejamas!':'Ātrā izgatavošana: sagatavo blokus un darbagaldu. Pie novietota darbagalda vari atvērt šo izvēlni ar E.';
+  document.getElementById('craftingSubtitle').textContent=nearby?t('you_are_using_your_placed_crafting'):t('quick_crafting_prepare_blocks_and_a');
   Object.entries(craftRecipes).forEach(([id,r])=>{
     const can=Object.entries(r.needs).every(([item,n])=>(inv[item]||0)>=n);
     const card=document.createElement('div');card.className='craft-recipe';
     const cost=Object.entries(r.needs).map(([item,n])=>itemInfo[item][0]+' '+n).join(' + ');
-    card.innerHTML=`<div class="craft-recipe-top"><div class="craft-recipe-icon">${r.icon}</div><div><div class="craft-recipe-name">${r.name}</div><div class="craft-recipe-cost">Vajag: ${cost}</div></div></div><div class="craft-recipe-cost">${r.desc}</div><button type="button" data-craft="${id}" ${can?'':'disabled'}>Izgatavot ×1</button>`;
+    card.innerHTML=`<div class="craft-recipe-top"><div class="craft-recipe-icon">${r.icon}</div><div><div class="craft-recipe-name">${r.name}</div><div class="craft-recipe-cost">${t('needs')}${cost}</div></div></div><div class="craft-recipe-cost">${r.desc}</div><button type="button" data-craft="${id}" ${can?'':'disabled'}>${t('craft_1')}</button>`;
     root.appendChild(card);
   });
 }
@@ -1053,54 +1075,54 @@ function closeCrafting(){document.getElementById('craftingModal').classList.remo
 function bagCraftRecipe(){
   const counts={};for(const id of bagCraftGrid){if(id)counts[id]=(counts[id]||0)+1;}
   const total=bagCraftGrid.filter(Boolean).length;
-  if(total===2&&counts.wood===2)return {id:'block',icon:'🧱',name:'Koka bloks',needs:{wood:2}};
-  if(total===4&&counts.wood===4)return {id:'craftingTable',icon:'🧰',name:'Darbagalds',needs:{wood:4}};
-  if(total===2&&counts.wood===1&&counts.coal===1)return {id:'torch',icon:'🔥',name:'Lāpa',needs:{wood:1,coal:1}};
+  if(total===2&&counts.wood===2)return {id:'block',icon:'🧱',name:t('wood_block'),needs:{wood:2}};
+  if(total===4&&counts.wood===4)return {id:'craftingTable',icon:'🧰',name:t('crafting_table'),needs:{wood:4}};
+  if(total===2&&counts.wood===1&&counts.coal===1)return {id:'torch',icon:'🔥',name:t('torch'),needs:{wood:1,coal:1}};
   return null;
 }
 function renderBagCraftingScreen(){
   const recipe=bagCraftRecipe();
   const cells=bagCraftGrid.map((id,i)=>{
     const item=id?itemInfo[id][0]:'';
-    return `<button type="button" class="mc-craft-slot" data-bag-craft-slot="${i}" aria-label="Crafting vieta ${i+1}, ${id?itemInfo[id][1]:'tukša'}">${item}${id?'<span class="mc-count">1</span>':''}</button>`;
+    return `<button type="button" class="mc-craft-slot" data-bag-craft-slot="${i}" aria-label="${t('craft_slot_n',[i+1,id?itemInfo[id][1]:t('word_empty')])}">${item}${id?'<span class="mc-count">1</span>':''}</button>`;
   }).join('');
   const inventory=bagSlots.map((id,index)=>{
     const count=id==='axe'||id==='pick'?1:(inv[id]||0);
     const icon=itemInfo[id][0];
-    const addButton=(id==='wood'||id==='coal')&&count>0?`<button type="button" class="mc-bag-add" data-bag-add="${id}" aria-label="Ielikt ${itemInfo[id][1]} crafting režģī" title="Ielikt crafting režģī">＋</button>`:'';
-    return `<div class="mc-bag-item-wrap"><button type="button" class="mc-bag-item${bagSelectedSlot===index?' move-selected':''}" data-bag-slot-index="${index}" draggable="true" aria-label="Vieta ${index+1}: ${itemInfo[id][1]}, daudzums ${count}. Pieskaries, lai pārvietotu."><span>${icon}</span><span class="mc-count">${count||''}</span><span class="mc-item-name">${itemInfo[id][1]}</span></button>${addButton}</div>`;
+    const addButton=(id==='wood'||id==='coal')&&count>0?`<button type="button" class="mc-bag-add" data-bag-add="${id}" aria-label="${t('add_to_grid_named',[itemInfo[id][1]])}" title="${t('add_to_grid')}">＋</button>`:'';
+    return `<div class="mc-bag-item-wrap"><button type="button" class="mc-bag-item${bagSelectedSlot===index?' move-selected':''}" data-bag-slot-index="${index}" draggable="true" aria-label="${t('bag_slot_aria',[index+1,itemInfo[id][1],count])}"><span>${icon}</span><span class="mc-count">${count||''}</span><span class="mc-item-name">${itemInfo[id][1]}</span></button>${addButton}</div>`;
   }).join('');
-  const equippedLabel=selected==='axe'?'🪓 Cirvis':selected==='pick'?'⛏️ Cirtne':isSwordTool()?itemInfo[selected][0]+' '+itemInfo[selected][1]:'🎒 Bez darbarīka';
+  const equippedLabel=selected==='axe'?t('axe'):selected==='pick'?t('pickaxe'):isSwordTool()?itemInfo[selected][0]+' '+itemInfo[selected][1]:t('no_tool');
   return `<div class="mc-bag-top">
-    <div class="mc-player-preview"><div class="mc-player-silhouette">🧍</div><div class="mc-player-caption">SPĒLĒTĀJS</div><div class="mc-equipped">${equippedLabel}</div></div>
-    <section class="mc-crafting-panel" aria-label="Izgatavošana somā"><div class="mc-section-label">Crafting</div>
+    <div class="mc-player-preview"><div class="mc-player-silhouette">🧍</div><div class="mc-player-caption">${t('player_2')}</div><div class="mc-equipped">${equippedLabel}</div></div>
+    <section class="mc-crafting-panel" aria-label="${t('crafting_in_the_bag')}"><div class="mc-section-label">${t('crafting')}</div>
       <div class="mc-crafting-workbench"><div class="mc-craft-grid">${cells}</div><div class="mc-craft-arrow">➜</div>
-      <button type="button" class="mc-craft-output" data-bag-craft-output ${recipe?'':'disabled'} aria-label="${recipe?'Izgatavot '+recipe.name:'Nav derīgas receptes'}">${recipe?recipe.icon:'⚒️'}<small>${recipe?recipe.name:'Rezultāts'}</small></button></div>
-      <div class="mc-craft-help">Ar mazo ＋ pogu pie koksnes vai oglēm ieliec resursu crafting režģī. Pieskaries režģa vietai, lai paņemtu to atpakaļ.</div>
+      <button type="button" class="mc-craft-output" data-bag-craft-output ${recipe?'':'disabled'} aria-label="${recipe?t('craft_named',[recipe.name]):t('no_valid_recipe')}">${recipe?recipe.icon:'⚒️'}<small>${recipe?recipe.name:t('result_word')}</small></button></div>
+      <div class="mc-craft-help">${t('use_the_small_button_next_to')}</div>
     </section>
   </div>
-  <div class="mc-inventory-label">Inventory — pārvieto priekšmetus</div><div class="mc-bag-inventory">${inventory}</div>
-  <div class="mc-bag-help">📱 Telefonā: pieskaries vienam priekšmetam, tad otram, lai samainītu vietām. 💻 Datorā: vari arī vilkt priekšmetu uz citu vietu. Pirmās 9 vietas ir ātrā josla spēles apakšā. Četri zobeni jau ir tavā somā. Pārvieto tos uz ātro joslu vai izvēlies ar taustiņiem 4, 5, 6 un 7.</div>
-  <div class="mc-bag-note">Receptes: 2 🪵 = 1 🧱 bloks · 4 🪵 = 🧰 darbagalds · 1 🪵 + 1 ⚫ = 🔥 lāpa. Četri zobeni jau ir pieejami somā — tos nav jāizgatavo.</div>`;
+  <div class="mc-inventory-label">${t('inventory_move_items')}</div><div class="mc-bag-inventory">${inventory}</div>
+  <div class="mc-bag-help">${t('on_a_phone_tap_one_item')}</div>
+  <div class="mc-bag-note">${t('recipes_2_1_block_4_crafting')}</div>`;
 }
 function handleBagSlotClick(index){
   if(!Number.isInteger(index)||index<0||index>=bagSlots.length)return;
   if(bagSelectedSlot===null){
-    bagSelectedSlot=index;renderStorage();showToast('Izvēlēts: '+itemInfo[bagSlots[index]][1]+'. Tagad izvēlies vietu, uz kuru pārvietot.');return;
+    bagSelectedSlot=index;renderStorage();showToast(t('selected')+itemInfo[bagSlots[index]][1]+t('now_choose_a_slot_to_move'));return;
   }
   if(bagSelectedSlot===index){bagSelectedSlot=null;renderStorage();return;}
   const a=bagSelectedSlot,b=index;[bagSlots[a],bagSlots[b]]=[bagSlots[b],bagSlots[a]];bagSelectedSlot=null;
-  renderInv();renderStorage();persistQuietly();showToast('Priekšmeti samainīti vietām! Ātrā josla arī atjaunota. 🎒');
+  renderInv();renderStorage();persistQuietly();showToast(t('items_swapped_quick_bar_updated_too'));
 }
 function swapBagSlots(from,to){
   if(!Number.isInteger(from)||!Number.isInteger(to)||from<0||to<0||from>=bagSlots.length||to>=bagSlots.length||from===to)return;
   [bagSlots[from],bagSlots[to]]=[bagSlots[to],bagSlots[from]];bagSelectedSlot=null;
-  renderInv();renderStorage();persistQuietly();showToast('Priekšmets pārvietots! 🎒');
+  renderInv();renderStorage();persistQuietly();showToast(t('item_moved'));
 }
 function bagAddCraftIngredient(id){
-  if(!storableItems.includes(id)||!['wood','coal'].includes(id)){showToast('Šo priekšmetu nevar izmantot šajā receptē.');return}
-  if((inv[id]||0)<=0){showToast('Somā vairs nav šī resursa.');return}
-  const slot=bagCraftGrid.findIndex(v=>!v);if(slot<0){showToast('Crafting režģis ir pilns.');return}
+  if(!storableItems.includes(id)||!['wood','coal'].includes(id)){showToast(t('this_item_can_t_be_used'));return}
+  if((inv[id]||0)<=0){showToast(t('no_more_of_that_resource_in'));return}
+  const slot=bagCraftGrid.findIndex(v=>!v);if(slot<0){showToast(t('the_crafting_grid_is_full'));return}
   inv[id]--;bagCraftGrid[slot]=id;renderInv();renderStorage();persistQuietly();
 }
 function bagReturnCraftSlot(index){
@@ -1109,7 +1131,7 @@ function bagReturnCraftSlot(index){
 }
 function bagCraftResult(){
   const recipe=bagCraftRecipe();if(!recipe)return;
-  inv[recipe.id]=(inv[recipe.id]||0)+1;bagCraftGrid.fill(null);renderInv();renderStorage();persistQuietly();showToast('Izgatavots: '+recipe.name+'! '+recipe.icon);
+  inv[recipe.id]=(inv[recipe.id]||0)+1;bagCraftGrid.fill(null);renderInv();renderStorage();persistQuietly();showToast(t('crafted')+recipe.name+'! '+recipe.icon);
 }
 function returnBagCraftItems(){
   let changed=false;for(const id of bagCraftGrid){if(id){inv[id]=(inv[id]||0)+1;changed=true;}}
@@ -1121,36 +1143,39 @@ function renderStorage(){
   const storageBox=document.querySelector('#storageModal .storage-box');
   storageBox.classList.toggle('mc-bag-screen',storageMode==='bag');
   if(storageMode==='bag'){
-    title.textContent='🎒 Soma';sub.textContent='Izgatavo priekšmetus un apskati, kas tev ir līdzi.';
+    title.textContent=t('bag');sub.textContent=t('craft_items_and_see_what_you');
     grid.innerHTML=renderBagCraftingScreen();
   }else{ 
-    title.textContent='📦 Dārgumu lāde';sub.textContent='Tavas mantas ir drošībā! Pārvieto priekšmetus uz somu vai no tās.';
-    storableItems.forEach(id=>{const [ico,name]=itemInfo[id];const card=document.createElement('div');card.className='storage-card';card.innerHTML=`<div class="storage-card-top"><div class="storage-card-icon">${ico}</div><div><div class="storage-card-name">${name}</div><div class="storage-card-count">🎒 Somā: <b>${inv[id]}</b>　📦 Lādē: <b>${chest[id]}</b></div></div></div><div class="storage-transfer"><button type="button" data-transfer="${id}" data-dir="toChest" ${inv[id]<=0?'disabled':''}>➡ Ielikt 1</button><button type="button" data-transfer="${id}" data-dir="toBag" ${chest[id]<=0?'disabled':''}>⬅ Paņemt 1</button></div>`;grid.appendChild(card)});
-    const put=document.createElement('button');put.type='button';put.textContent='➡ Ielikt visu somu lādē';put.onclick=()=>transferAll('toChest');footer.appendChild(put);
-    const take=document.createElement('button');take.type='button';take.textContent='⬅ Paņemt visu no lādes';take.onclick=()=>transferAll('toBag');footer.appendChild(take);
-    const back=document.createElement('button');back.type='button';back.className='muted-action';back.textContent='🎒 Apskatīt somu';back.onclick=()=>{storageMode='bag';renderStorage()};footer.appendChild(back);
+    title.textContent=t('treasure_chest');sub.textContent=t('your_things_are_safe_move_items');
+    storableItems.forEach(id=>{const [ico,name]=itemInfo[id];const card=document.createElement('div');card.className='storage-card';card.innerHTML=`<div class="storage-card-top"><div class="storage-card-icon">${ico}</div><div><div class="storage-card-name">${name}</div><div class="storage-card-count">${t('in_bag')}<b>${inv[id]}</b>${t('in_chest')}<b>${chest[id]}</b></div></div></div><div class="storage-transfer"><button type="button" data-transfer="${id}" data-dir="toChest" ${inv[id]<=0?'disabled':''}>${t('put_1_in')}</button><button type="button" data-transfer="${id}" data-dir="toBag" ${chest[id]<=0?'disabled':''}>${t('take_1')}</button></div>`;grid.appendChild(card)});
+    const put=document.createElement('button');put.type='button';put.textContent=t('put_whole_bag_in_chest');put.onclick=()=>transferAll('toChest');footer.appendChild(put);
+    const take=document.createElement('button');take.type='button';take.textContent=t('take_everything_from_chest');take.onclick=()=>transferAll('toBag');footer.appendChild(take);
+    const back=document.createElement('button');back.type='button';back.className='muted-action';back.textContent=t('view_bag');back.onclick=()=>{storageMode='bag';renderStorage()};footer.appendChild(back);
   }
 }
 function openStorage(mode='bag'){
   if(document.getElementById('storageModal').classList.contains('open')&&storageMode==='bag'&&mode!=='bag')returnBagCraftItems();
-  if(mode==='chest'&&!isNearChest()){showToast(insideHouse?'Pieej tuvāk lādei! 📦':'Lāde atrodas tavā mājā. 🏠');return}
+  if(mode==='chest'&&!isNearChest()){showToast(insideHouse?t('get_closer_to_the_chest'):t('the_chest_is_in_your_house'));return}
   storageMode=mode;chestOpen=mode==='chest';renderStorage();document.getElementById('storageModal').classList.add('open');stopAllMovement();
 }
 function closeStorage(){if(storageMode==='bag')returnBagCraftItems();bagSelectedSlot=null;document.getElementById('storageModal').classList.remove('open');chestOpen=false}
 function persistQuietly(){try{const data={version:13,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,nodes:[...nodes.entries()],placed:[...placed.entries()],zombies};localStorage.setItem('blokuPasauleSave',JSON.stringify(data))}catch(e){}}
 function transferItem(id,dir){if(!storableItems.includes(id))return;if(dir==='toChest'){if(inv[id]<=0)return;inv[id]--;chest[id]++}else{if(chest[id]<=0)return;chest[id]--;inv[id]++}renderInv();renderStorage();persistQuietly()}
-function transferAll(dir){storableItems.forEach(id=>{if(dir==='toChest'){chest[id]+=inv[id];inv[id]=0}else{inv[id]+=chest[id];chest[id]=0}});renderInv();renderStorage();persistQuietly();showToast(dir==='toChest'?'Visas mantas ieliktas lādē! 📦':'Visas mantas paņemtas no lādes! 🎒')}
+function transferAll(dir){storableItems.forEach(id=>{if(dir==='toChest'){chest[id]+=inv[id];inv[id]=0}else{inv[id]+=chest[id];chest[id]=0}});renderInv();renderStorage();persistQuietly();showToast(dir==='toChest'?t('everything_went_into_the_chest'):t('everything_taken_from_the_chest'))}
 // ZIEMAS PASAULE: visa karte ir sniegā — sniegoti meži, aizsaluši krasti, sniega kāpas un ledains purvs.
 function tileColor(type){return ({grass:'#e1ebf0',floor:'#a87945',water:'#2b6990',sand:'#d3d9da',desert:'#ebe8e0',snow:'#eef5f9',stoneground:'#8f9ca4',swamp:'#b7c8c6',woodblock:'#9a673d',torch:'#e4ae43'})[type]||'#e1ebf0'}
 function noise(x,y,s=0){let n=(x*374761393+y*668265263+s*1442695041)>>>0;n=(n^(n>>>13))*1274126177>>>0;return ((n^(n>>>16))>>>0)/4294967295}
+
+function vn(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=noise(xi,yi,s),b=noise(xi+1,yi,s),c=noise(xi,yi+1,s),d=noise(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+function snowShade(x,y){const k=vn(x/5,y/5,91)*.65+vn(x/2,y/2,92)*.35;return `rgb(${Math.round(212+k*28)},${Math.round(227+k*21)},${Math.round(237+k*14)})`}
+
 function drawTile(x,y,type,sx,sy){
   const variation=noise(x,y,2);
-  ctx.fillStyle=type==='grass'?(variation>.55?'#e5eef3':'#dce7ed'):tileColor(type);
+  ctx.fillStyle=type==='grass'?snowShade(x,y):tileColor(type);
   ctx.fillRect(sx,sy,T,T);
   if(type==='grass'){
     // Sniegota pļava: mīksti sniega vāli un pa kādam zāles kušķim, kas izspraucas cauri.
-    ctx.fillStyle='#f8fcfe';ctx.fillRect(sx+2,sy+2,T-4,2);
-    ctx.fillStyle='#c4d4de';ctx.fillRect(sx,sy+T-3,T,3);
+    
     const drifts=2+Math.floor(noise(x,y,5)*3);
     for(let i=0;i<drifts;i++){const px=sx+3+Math.floor(noise(x,y,i+8)*24),py=sy+4+Math.floor(noise(x,y,i+15)*23);ctx.fillStyle=i%2?'#cbd9e3':'#ffffff';ctx.fillRect(px,py,5,2);if(i%2)ctx.fillRect(px+1,py-1,3,1)}
     if(noise(x,y,22)>.72){const px=sx+6+Math.floor(noise(x,y,24)*18),py=sy+9+Math.floor(noise(x,y,25)*15);ctx.fillStyle='#6a8a60';ctx.fillRect(px,py,1,3);ctx.fillRect(px+2,py-1,1,4);ctx.fillRect(px+4,py,1,3);ctx.fillStyle='#9bb38b';ctx.fillRect(px+2,py-1,1,1)}
@@ -1218,8 +1243,7 @@ function drawTile(x,y,type,sx,sy){
     ctx.fillStyle='#8c5c37';ctx.fillRect(sx+8,sy+17,2,2);ctx.fillRect(sx+25,sy+5,2,2);
     if(type==='woodblock'){ctx.fillStyle='#f5fafc';ctx.fillRect(sx,sy,T,4);ctx.fillRect(sx+4,sy+4,6,2);ctx.fillRect(sx+19,sy+4,8,2);ctx.fillStyle='#cfe0e9';ctx.fillRect(sx+10,sy+4,9,1)}
   }
-  ctx.strokeStyle='rgba(55,85,115,.1)';ctx.strokeRect(sx+.5,sy+.5,T-1,T-1);
-  ctx.fillStyle='rgba(255,255,255,.08)';ctx.fillRect(sx+1,sy+1,T-2,1);
+  if(type!=='grass'&&type!=='snow'&&type!=='sand'&&type!=='desert'){ctx.strokeStyle='rgba(55,85,115,.1)';ctx.strokeRect(sx+.5,sy+.5,T-1,T-1)}
 }
 function drawNode(n,sx,sy){
   if(n.type==='tree'){
@@ -1255,7 +1279,7 @@ function drawNode(n,sx,sy){
 }
 function drawHouse(camX,camY){
   const sx=house.x*T-camX,sy=house.y*T-camY,w=house.w*T,h=house.h*T;
-  ctx.fillStyle='rgba(40,62,92,.26)';ctx.beginPath();ctx.ellipse(sx+w/2+5,sy+h/2+12,w*.61,h*.57,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='rgba(40,62,92,.12)';ctx.beginPath();ctx.ellipse(sx+w/2+5,sy+h/2+12,w*.61,h*.57,0,0,Math.PI*2);ctx.fill();
   // foundation and warm wooden walls
   ctx.fillStyle='#55402d';ctx.fillRect(sx-4,sy-2,w+8,h+9);ctx.fillStyle='#8c6240';ctx.fillRect(sx,sy,w,h);
   ctx.fillStyle='#d39a5a';ctx.fillRect(sx+3,sy+3,w-6,h-6);
@@ -1367,13 +1391,13 @@ function drawHomeHighlight(camX,camY,action){
 function drawChestPrompt(camX,camY){
   if(!insideHouse||!isNearChest())return;
   const x=(house.x+3.92)*T-camX,y=(house.y+.92)*T-camY;
-  const text='E  ATVĒRT LĀDI';ctx.font='bold 12px system-ui';const tw=ctx.measureText(text).width;
+  const text=t('e_open_chest');ctx.font='bold 12px system-ui';const tw=ctx.measureText(text).width;
   ctx.fillStyle='rgba(15,31,23,.92)';ctx.fillRect(x-tw/2-8,y-35,tw+16,23);ctx.strokeStyle='#f1d98c';ctx.lineWidth=1.5;ctx.strokeRect(x-tw/2-8,y-35,tw+16,23);ctx.fillStyle='#fff2c4';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y-23);
 }
 function drawBedPrompt(camX,camY){
   if(!insideHouse||!isNearBed())return;
   const x=bedPosition.x*T-camX,y=(bedPosition.y+.05)*T-camY;
-  const text='E  GULĒT';ctx.font='bold 12px system-ui';const tw=ctx.measureText(text).width;
+  const text=t('e_sleep');ctx.font='bold 12px system-ui';const tw=ctx.measureText(text).width;
   ctx.fillStyle='rgba(15,31,23,.92)';ctx.fillRect(x-tw/2-8,y-35,tw+16,23);ctx.strokeStyle='#e2b9ee';ctx.lineWidth=1.5;ctx.strokeRect(x-tw/2-8,y-35,tw+16,23);ctx.fillStyle='#fff2c4';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,x,y-23);
 }
 function drawPierTile(x,y,sx,sy){
@@ -1411,7 +1435,7 @@ function drawFishingPier(camX,camY){
 }
 function drawCraftingPrompt(camX,camY){
   const target=nearestCraftingTable(2.15);if(!target)return;
-  const x=(target.x+.5)*T-camX,y=(target.y-.15)*T-camY,text='E  CRAFTING';
+  const x=(target.x+.5)*T-camX,y=(target.y-.15)*T-camY,text=t('e_crafting');
   ctx.font='bold 12px system-ui';const tw=ctx.measureText(text).width;
   ctx.fillStyle='#15251de8';ctx.fillRect(x-tw/2-9,y-27,tw+18,20);
   ctx.strokeStyle='#d7bd78';ctx.lineWidth=1;ctx.strokeRect(x-tw/2-9,y-27,tw+18,20);
@@ -1419,7 +1443,7 @@ function drawCraftingPrompt(camX,camY){
 }
 function drawFishingPrompt(camX,camY){
   if(!isOnFishingPier())return;
-  const x=player.x*T-camX,y=player.y*T-camY,text='G  MAKŠĶERĒT';
+  const x=player.x*T-camX,y=player.y*T-camY,text=t('g_fish');
   ctx.font='bold 13px system-ui';const tw=ctx.measureText(text).width;
   ctx.fillStyle='rgba(9,28,38,.92)';ctx.fillRect(x-tw/2-9,y-52,tw+18,24);
   ctx.strokeStyle='#92d8ea';ctx.lineWidth=1.5;ctx.strokeRect(x-tw/2-9,y-52,tw+18,24);
@@ -1511,6 +1535,29 @@ function drawSnowfall(camX,camY){
     ctx.fillStyle=`rgba(255,255,255,${.45+f.depth*.5})`;ctx.fillRect(px-20,py-20,size,size);
   }
 }
+
+function spawnFx(x,y,type,n=6){const c=FXCOL[type]||FXCOL.rock;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=30+Math.random()*90;fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-50,life:.45+Math.random()*.35,c:c[i%c.length],s:2+Math.random()*3})}}
+function floatText(x,y,s){if(s)floats.push({x,y,s,life:1.1})}
+function drawFx(camX,camY){
+  const now=performance.now(),dt=Math.min(.05,(now-fxLast)/1000);fxLast=now;hurtFlash=Math.max(0,hurtFlash-dt);
+  for(let i=fx.length-1;i>=0;i--){const p=fx[i];p.life-=dt;if(p.life<=0){fx.splice(i,1);continue}p.vy+=240*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;ctx.globalAlpha=Math.min(1,p.life*3);ctx.fillStyle=p.c;ctx.fillRect(p.x-camX-p.s/2,p.y-camY-p.s/2,p.s,p.s)}
+  ctx.globalAlpha=1;ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#10201a';
+  for(let i=floats.length-1;i>=0;i--){const f=floats[i];f.life-=dt;if(f.life<=0){floats.splice(i,1);continue}f.y-=28*dt;ctx.globalAlpha=Math.min(1,f.life*2);const sx=f.x-camX,sy=f.y-camY;ctx.strokeText(f.s,sx,sy);ctx.fillStyle='#fff4c4';ctx.fillText(f.s,sx,sy)}
+  ctx.globalAlpha=1;ctx.textAlign='start';
+}
+function drawAtmosphere(camX,camY,phase){
+  const tt=performance.now()/1000;
+  if(!insideHouse){
+    const x0=Math.floor(camX/T),y0=Math.floor(camY/T),x1=Math.ceil((camX+W)/T),y1=Math.ceil((camY+H)/T);
+    ctx.fillStyle='#fff';
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const r=noise(x,y,41);if(r>.94){const a=Math.sin(tt*2.4+r*60);if(a>.55){const sx=x*T-camX+noise(x,y,42)*28,sy=y*T-camY+noise(x,y,43)*28;ctx.globalAlpha=(a-.55)*2.2;ctx.fillRect(sx-1,sy,3,1);ctx.fillRect(sx,sy-1,1,3)}}}
+    ctx.globalAlpha=1;
+    const g=phase>.45&&phase<.75?Math.sin((phase-.45)/.3*Math.PI):0;
+    if(g>0){ctx.globalCompositeOperation='soft-light';ctx.fillStyle=`rgba(255,140,70,${.5*g})`;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over'}
+  }
+  if(hurtFlash>0){const v=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.75);v.addColorStop(0,'rgba(200,30,30,0)');v.addColorStop(1,`rgba(200,30,30,${Math.min(.5,hurtFlash)})`);ctx.fillStyle=v;ctx.fillRect(0,0,W,H)}
+}
+
 function draw(){
   const camX=Math.max(0,Math.min(MAPW*T-W,player.x*T-W/2)),camY=Math.max(0,Math.min(MAPH*T-H,player.y*T-H/2));ctx.clearRect(0,0,W,H);
   const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#d3e5ef');sky.addColorStop(.42,'#b8cfdd');sky.addColorStop(1,'#7f9bb0');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
@@ -1530,12 +1577,14 @@ function draw(){
   }
   drawZombies(camX,camY);drawRemotePlayers(camX,camY);drawPlayer(camX,camY);
   if(!insideHouse)drawSnowfall(camX,camY);
+  drawFx(camX,camY);
   // Gradual sunset/night tint and a soft lantern-like pool around the player.
   const phase=(dayTicks%1000)/1000;let darkness=0;
   if(phase>.62)darkness=Math.min(.48,(phase-.62)/.28*.48);
   else if(phase<.12)darkness=Math.max(0,(.12-phase)/.12*.13);
   if(darkness>0){ctx.fillStyle=`rgba(12,22,49,${darkness})`;ctx.fillRect(0,0,W,H);const px=player.x*T-camX,py=player.y*T-camY;const glow=ctx.createRadialGradient(px,py,22,px,py,210);glow.addColorStop(0,'rgba(255,220,145,.24)');glow.addColorStop(.45,'rgba(255,195,112,.08)');glow.addColorStop(1,'rgba(8,15,34,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H)}
-  const vignette=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.8);vignette.addColorStop(0,'rgba(200,225,245,0)');vignette.addColorStop(.7,'rgba(190,215,240,.06)');vignette.addColorStop(1,'rgba(15,35,60,.26)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+  drawAtmosphere(camX,camY,phase);
+  const vignette=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.8);vignette.addColorStop(0,'rgba(200,225,245,0)');vignette.addColorStop(.7,'rgba(190,215,240,.06)');vignette.addColorStop(1,'rgba(15,35,60,.12)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
 }
 function isBlocked(x,y){
   if(x<1||y<1||x>=MAPW-1||y>=MAPH-1)return true;
@@ -1579,7 +1628,7 @@ function updateHomeMusicButton(){
   const playing=insideHouse&&!homeMusic.paused;
   homeMusicButton.hidden=!insideHouse;
   homeMusicButton.setAttribute('aria-pressed',String(playing));
-  homeMusicButton.title=playing?'Izslēgt mūziku':'Ieslēgt mūziku';
+  homeMusicButton.title=playing?t('turn_music_off'):t('turn_music_on');
 }
 function syncHomeMusic(){
   if(insideHouse&&homeMusicEnabled){
@@ -1595,7 +1644,7 @@ function toggleHouse(){
   insideHouse=!insideHouse;
   syncHomeMusic();
   player.x=houseDoor.x;player.y=houseDoor.y+(insideHouse?-.82:.52);player.faceX=0;player.faceY=insideHouse?-1:1;
-  showToast(insideHouse?'Tu iegāji mājā! Skapis ir istabas labajā pusē.':'Tu izgāji no mājas!');
+  showToast(insideHouse?t('you_entered_the_house_the_wardrobe'):t('you_left_the_house'));
   updateHomeAction();updateHud();return true;
 }
 function setupWardrobe(){
@@ -1612,7 +1661,7 @@ function setupWardrobe(){
       if(!wardrobeDialog.open||!isNearWardrobe())return;
       options.querySelectorAll('[aria-pressed="true"]').forEach(b=>b.setAttribute('aria-pressed','false'));
       equippedOutfit=id;button.setAttribute('aria-pressed','true');
-      persistQuietly();showToast(`Tu uzvilki: ${outfit.label}!`);
+      persistQuietly();showToast(t('you_wear',[outfit.label]));
     });
     options.append(button);
   }
@@ -1650,28 +1699,28 @@ function updateZombies(dt){
     if(d<.95&&z.attackCooldown<=0){
       z.attackCooldown=1.55;
       if(respawnInvulnerability<=0&&playerHitCooldown<=0){
-        player.hp=Math.max(0,player.hp-1);playerHitCooldown=.65;updateHud();showToast('Zombijs tevi aizskāra! -1 ❤️');
-        if(player.hp<=0){player.hp=7;player.food=Math.max(3,player.food);insideHouse=false;syncHomeMusic();updateHomeAction();player.x=house.x+2.5;player.y=house.y+house.h+.7;respawnInvulnerability=4;playerHitCooldown=1;showToast('Tu atgriezies pie mājas un īsu brīdi esi pasargāts! 🏠');updateHud();persistQuietly();}
+        player.hp=Math.max(0,player.hp-1);playerHitCooldown=.65;hurtFlash=.5;updateHud();showToast(t('a_zombie_hit_you_1'));
+        if(player.hp<=0){player.hp=7;player.food=Math.max(3,player.food);insideHouse=false;syncHomeMusic();updateHomeAction();player.x=house.x+2.5;player.y=house.y+house.h+.7;respawnInvulnerability=4;playerHitCooldown=1;showToast(t('you_re_back_at_your_house'));updateHud();persistQuietly();}
       }
     }
   }
   // Naktī reizēm parādās jauns zombijs tuvāk izpētes vietai, bet ne tieši blakus spēlētājam.
-  if(night&&zombies.length<38){zombieSpawnTimer+=dt;if(zombieSpawnTimer>9){zombieSpawnTimer=0;for(let i=0;i<18;i++){const a=rnd()*Math.PI*2,r=8+rnd()*7,x=Math.floor(player.x+Math.cos(a)*r),y=Math.floor(player.y+Math.sin(a)*r),tile=tiles[y]?.[x];if(['grass','sand','desert','snow','swamp','stoneground'].includes(tile)&&!zombieBlocked(x+.5,y+.5)&&!nodes.has(key(x,y))){zombies.push({x:x+.5,y:y+.5,hp:3,maxHp:3,attackCooldown:0,flash:0});showToast('Tumsā parādījās zombijs... 🧟');break}}}}
+  if(night&&zombies.length<38){zombieSpawnTimer+=dt;if(zombieSpawnTimer>9){zombieSpawnTimer=0;for(let i=0;i<18;i++){const a=rnd()*Math.PI*2,r=8+rnd()*7,x=Math.floor(player.x+Math.cos(a)*r),y=Math.floor(player.y+Math.sin(a)*r),tile=tiles[y]?.[x];if(['grass','sand','desert','snow','swamp','stoneground'].includes(tile)&&!zombieBlocked(x+.5,y+.5)&&!nodes.has(key(x,y))){zombies.push({x:x+.5,y:y+.5,hp:3,maxHp:3,attackCooldown:0,flash:0});showToast(t('a_zombie_appeared_in_the_dark'));break}}}}
 }
 function attackZombie(){
-  if(!isSwordTool()){showToast('Lai cīnītos, vispirms izvelc zobenu ar taustiņu 4! ⚔️');return;}
-  if((inv[selected]||0)<1){showToast('Šis zobens nav tavā somā. Pārbaudi inventāru!');return;}
+  if(!isSwordTool()){showToast(t('to_fight_first_draw_a_sword'));return;}
+  if((inv[selected]||0)<1){showToast(t('that_sword_isn_t_in_your_2'));return;}
   let target=null,best=2.15;
   for(const z of zombies){const d=Math.hypot(z.x-player.x,z.y-player.y);if(d<best){best=d;target=z;}}
-  if(!target){showToast('Zobens ir izvilkts. Tuvumā nav zombija — pieej tam klāt! 🧟');return;}
-  const damage={woodSword:1,stoneSword:2,ironSword:3,diamondSword:4}[selected]||1;target.hp-=damage;target.flash=.16;swordSwing=.22;
-  if(target.hp<=0){zombies=zombies.filter(z=>z!==target);inv.apple+=1;showToast('Zombijs uzvarēts! Atradi 1 ābolu. 🍎');renderInv();persistQuietly();}
-  else{showToast('Trāpīji zombijam ar '+itemInfo[selected][1]+'! Zombijam atlikusi dzīvība: '+target.hp+' ❤️');persistQuietly();}
+  if(!target){showToast(t('sword_drawn_no_zombie_nearby_get'));return;}
+  const damage={woodSword:1,stoneSword:2,ironSword:3,diamondSword:4}[selected]||1;target.hp-=damage;target.flash=.16;swordSwing=.22;spawnFx(target.x*T,target.y*T-8,'hit',9);
+  if(target.hp<=0){zombies=zombies.filter(z=>z!==target);inv.apple+=1;showToast(t('zombie_defeated_you_found_1_apple'));renderInv();persistQuietly();}
+  else{showToast(t('zombie_hit',[itemInfo[selected][1],target.hp]));persistQuietly();}
 }
 function equipBestSword(){
   const weapon=swordTools.find(id=>(inv[id]||0)>0);
-  if(!weapon){showToast('Tev somā nav zobena. Atver somu un pārbaudi inventāru! ⚔️');return false;}
-  selected=weapon;updateToolUI();persistQuietly();showToast('Izvilki '+itemInfo[weapon][1]+'! Nospied X, E vai Space, lai uzbruktu. ⚔️');return true;
+  if(!weapon){showToast(t('you_have_no_sword_open_your'));return false;}
+  selected=weapon;updateToolUI();persistQuietly();showToast(t('you_drew')+itemInfo[weapon][1]+t('press_x_e_or_space_to'));return true;
 }
 function equipBestSwordAndAttack(){
   if(!isSwordTool()){equipBestSword();return;}
@@ -1691,63 +1740,63 @@ function interact(tx=null,ty=null){
     if(!target){const d=Math.hypot(tx+.5-player.x,ty+.5-player.y);if(d<3.4&&nodes.has(key(tx,ty)))target={x:tx,y:ty,n:nodes.get(key(tx,ty))}}
   }
   if(!target)target=closestNode();
-  if(!target){showToast('Tuvumā nav koka vai akmens. Pieej resursam tuvāk!');return}
+  if(!target){showToast(t('nothing_to_chop_or_mine_nearby'));return}
   const {x,y,n}=target;
-  if(n.type==='tree'&&selected!=='axe'){showToast('Koka ciršanai izvēlies CIRVI 🪓');return}
-  if((n.type==='rock'||n.type==='coal'||n.type==='ironOre'||n.type==='diamondOre')&&selected!=='pick'){showToast('Akmeņiem un rūdām vajag CIRTNI ⛏️');return}
-  n.hp--;
-  if(n.hp>0){showToast(n.type==='tree'?'🪓 Koks tiek cirsts! Vēl '+n.hp+' sitieni.':'⛏️ Rūda vai akmens tiek lauzts! Vēl '+n.hp+' sitieni.');return}
-  nodes.delete(key(x,y));
-  if(n.type==='tree'){inv.wood+=3;showToast('Nocirti koku! Savāci 3 koksnes 🪵')}
-  else if(n.type==='rock'){inv.stone+=2;showToast('Ieguvi 2 akmeņus! 🪨')}
-  else if(n.type==='coal'){inv.stone+=1;inv.coal+=2;showToast('Atradi 1 akmeni un 2 ogles! ⚫')}
-  else if(n.type==='ironOre'){inv.iron+=2;showToast('Izraki 2 dzelzs rūdas! ⛓️')}
-  else if(n.type==='diamondOre'){inv.diamond+=1;showToast('Atradis dimantu! 💎')}
-  else if(n.type==='berry'){inv.apple+=2;showToast('Savāci 2 ābolus! 🍎')}
+  if(n.type==='tree'&&selected!=='axe'){showToast(t('use_the_axe_to_chop_trees'));return}
+  if((n.type==='rock'||n.type==='coal'||n.type==='ironOre'||n.type==='diamondOre')&&selected!=='pick'){showToast(t('rocks_and_ore_need_the_pickaxe'));return}
+  n.hp--;spawnFx(x*T+T/2,y*T+T/2,n.type,5);
+  if(n.hp>0){showToast(n.type==='tree'?t('chopping_the_tree')+n.hp+t('hits_left'):t('breaking_the_rock_or_ore')+n.hp+t('hits_left'));return}
+  nodes.delete(key(x,y));spawnFx(x*T+T/2,y*T+T/2,n.type,16);floatText(x*T+T/2,y*T-4,({tree:'+3 🪵',rock:'+2 🪨',coal:'+2 ⚫',ironOre:'+2 ⛓️',diamondOre:'+1 💎',berry:'+2 🍎'})[n.type]);
+  if(n.type==='tree'){inv.wood+=3;showToast(t('tree_chopped_you_got_3_wood'))}
+  else if(n.type==='rock'){inv.stone+=2;showToast(t('you_got_2_stone'))}
+  else if(n.type==='coal'){inv.stone+=1;inv.coal+=2;showToast(t('you_found_1_stone_and_2'))}
+  else if(n.type==='ironOre'){inv.iron+=2;showToast(t('you_mined_2_iron_ore'))}
+  else if(n.type==='diamondOre'){inv.diamond+=1;showToast(t('you_found_a_diamond'))}
+  else if(n.type==='berry'){inv.apple+=2;showToast(t('you_picked_2_apples'))}
   renderInv();persistQuietly();
 }
 function placementTarget(){let fx=player.faceX,fy=player.faceY;if(!fx&&!fy)fy=-1;return {x:Math.floor(player.x+fx*1.35),y:Math.floor(player.y+fy*1.35)}}
 function canPlaceAt(x,y){const ground=tiles[y]?.[x];return x>=1&&y>=1&&x<MAPW-1&&y<MAPH-1&&Math.hypot(x+.5-player.x,y+.5-player.y)<=2&&(ground==='grass'||ground==='desert'||ground==='sand')&&!isPierTile(x,y)&&!nodes.has(key(x,y))&&!placed.has(key(x,y))&&!(Math.floor(player.x)===x&&Math.floor(player.y)===y)}
 function placeBlock(){
-  if(inv.block<1){showToast('Tev nav koka bloku. Atver CRAFT un izgatavo to no 2 koksnes! 🧱');return}
-  const {x,y}=placementTarget();if(!canPlaceAt(x,y)){showToast('Šeit nevar novietot bloku. Pagriezies pret brīvu zāles vietu.');return}
-  inv.block--;placed.set(key(x,y),'woodblock');renderInv();persistQuietly();showToast('Novietoji koka bloku! 🧱');
+  if(inv.block<1){showToast(t('you_have_no_wood_blocks_open'));return}
+  const {x,y}=placementTarget();if(!canPlaceAt(x,y)){showToast(t('you_can_t_place_a_block'));return}
+  inv.block--;placed.set(key(x,y),'woodblock');renderInv();persistQuietly();showToast(t('wood_block_placed'));
 }
 function placeCraftingTable(){
-  if(inv.craftingTable<1){showToast('Tev nav darbagalda. Atver CRAFT un izgatavo to no 4 koksnes! 🧰');return}
-  const {x,y}=placementTarget();if(!canPlaceAt(x,y)){showToast('Šeit nevar novietot darbagaldu. Pagriezies pret brīvu zāles vietu.');return}
-  inv.craftingTable--;placed.set(key(x,y),'craftingTable');renderInv();persistQuietly();showToast('Novietoji darbagaldu! Pieej klāt un nospied E. 🧰');
+  if(inv.craftingTable<1){showToast(t('you_have_no_crafting_table_open'));return}
+  const {x,y}=placementTarget();if(!canPlaceAt(x,y)){showToast(t('you_can_t_place_a_crafting'));return}
+  inv.craftingTable--;placed.set(key(x,y),'craftingTable');renderInv();persistQuietly();showToast(t('crafting_table_placed_walk_up_and'));
 }
-function craftTorch(){if(inv.wood<1||inv.coal<1){showToast('Lāpai vajag 1 koksni un 1 ogli. Atrodi ogles alā!');return}inv.wood--;inv.coal--;inv.torch++;renderInv();showToast('Izgatavoji lāpu! 🔥')}
-function eatApple(){if(inv.apple<1){showToast('Tev nav ābolu!');return}if(player.food>=10){showToast('Ēdiens jau ir pilns!');return}inv.apple--;player.food=Math.min(10,player.food+4);renderInv();updateHud();showToast('Apēdi ābolu. Spēki atjaunoti!')}
+function craftTorch(){if(inv.wood<1||inv.coal<1){showToast(t('a_torch_needs_1_wood_and'));return}inv.wood--;inv.coal--;inv.torch++;renderInv();showToast(t('you_crafted_a_torch'))}
+function eatApple(){if(inv.apple<1){showToast(t('you_have_no_apples'));return}if(player.food>=10){showToast(t('your_food_is_already_full'));return}inv.apple--;player.food=Math.min(10,player.food+4);renderInv();updateHud();showToast(t('you_ate_an_apple_strength_restored'))}
 function updateToolUI(){
   renderHotbar();
   const axeBtn=document.getElementById('touchAxe'),pickBtn=document.getElementById('touchPick'),swordBtn=document.getElementById('touchSword'),status=document.getElementById('touchToolStatus');
   if(axeBtn)axeBtn.classList.toggle('active-tool',selected==='axe');
   if(pickBtn)pickBtn.classList.toggle('active-tool',selected==='pick');
   if(swordBtn)swordBtn.classList.toggle('active-tool',isSwordTool());
-  if(status)status.textContent='Aprīkots: '+(selected==='axe'?'cirvis 🪓':selected==='pick'?'cirtne ⛏️':isSwordTool()?itemInfo[selected][1]+' ⚔️':'');
+  if(status)status.textContent=t('equipped_x',[selected==='axe'?t('axe_word'):selected==='pick'?t('pick_word'):isSwordTool()?itemInfo[selected][1]+' ⚔️':'']);
 }
 function chooseTool(tool,doAction=false){
-  if(isSwordTool(tool)&&(inv[tool]||0)<1){showToast('Šis zobens nav tavā somā. Pārbaudi inventāru! ⚔️');return false}
+  if(isSwordTool(tool)&&(inv[tool]||0)<1){showToast(t('that_sword_isn_t_in_your'));return false}
   selected=tool;updateToolUI();persistQuietly();
   if(doAction){if(isSwordTool(tool))attackZombie();else interact()}
-  else showToast('Izvēlēts: '+(tool==='axe'?'koka cirvis 🪓':tool==='pick'?'koka cirtne ⛏️':itemInfo[tool]?.[1]||tool));
+  else showToast(t('selected_x',[tool==='axe'?t('wood_axe'):tool==='pick'?t('wood_pick'):itemInfo[tool]?.[1]||tool]));
   return true;
 }
 function changeTool(){chooseTool(selected==='axe'?'pick':'axe')}
 function sleepInBed(){
-  if(!insideHouse){showToast('Gulēt vari tikai savā mājā. 🏠');return}
-  if(!isNearBed()){showToast('Pieej tuvāk gultai un mēģini vēlreiz. 🛏️');return}
-  if((dayTicks%1000)<=700){showToast('Vēl ir diena! Gultā vari gulēt tikai naktī. 🌞');return}
+  if(!insideHouse){showToast(t('you_can_only_sleep_in_your'));return}
+  if(!isNearBed()){showToast(t('get_closer_to_the_bed_and'));return}
+  if((dayTicks%1000)<=700){showToast(t('it_s_still_daytime_you_can'));return}
   stopAllMovement();day++;dayTicks=45;const healed=Math.min(2,10-player.hp);player.hp=Math.min(10,player.hp+2);updateHud();persistQuietly();
-  showToast('Labrīt! 🌅 Sākusies '+day+'. diena.'+(healed>0?' Atjaunota dzīvība: +'+healed+' ❤️':' Labi izgulējies!'));
+  showToast(t('good_morning',[day])+' '+(healed>0?t('healed_by',[healed]):t('well_rested')));
 }
 function fish(){
-  if(!isOnFishingPier()){showToast('Lai makšķerētu, uzkāp uz koka laipas pie dīķa! 🎣');return}
+  if(!isOnFishingPier()){showToast(t('to_fish_step_onto_the_wooden'));return}
   fishingTimer=1.8;
-  if(Math.random()<.78){const amount=Math.random()<.18?2:1;inv.fish=(inv.fish||0)+amount;renderInv();showToast(amount===1?'Noķēri zivi! 🐟':'Noķēri 2 zivis! 🐟🐟');}
-  else showToast('Zivs šoreiz neiekoda. Pamēģini vēlreiz! 🎣');
+  if(Math.random()<.78){const amount=Math.random()<.18?2:1;inv.fish=(inv.fish||0)+amount;renderInv();showToast(amount===1?t('you_caught_a_fish'):t('you_caught_2_fish'));}
+  else showToast(t('the_fish_didn_t_bite_this'));
   persistQuietly();
 }
 function useSelected(){
@@ -1755,34 +1804,34 @@ function useSelected(){
   if(insideHouse){
     if(isNearChest())openStorage('chest');
     else if(isNearBed())sleepInBed();
-    else showToast('Pieej pie skapja, lādes, gultas vai durvīm.');
+    else showToast(t('go_to_the_wardrobe_chest_bed'));
     return;
   }
   if(isSwordTool()){attackZombie();return}if(isNearCraftingTable()){openCrafting();return}if(isOnFishingPier()){fish();return}
   if(selected==='axe'||selected==='pick')interact();else placeBlock();
 }
-function save(){try{const data={version:13,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,nodes:[...nodes.entries()],placed:[...placed.entries()],zombies};localStorage.setItem('blokuPasauleSave',JSON.stringify(data));showToast('Spēle saglabāta šajā ierīcē! 💾')}catch(e){showToast('Neizdevās saglabāt pārlūka iestatījumu dēļ.')}}
+function save(){try{const data={version:13,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,nodes:[...nodes.entries()],placed:[...placed.entries()],zombies};localStorage.setItem('blokuPasauleSave',JSON.stringify(data));showToast(t('game_saved_on_this_device'))}catch(e){showToast(t('couldn_t_save_because_of_your'))}}
 function load(){try{const raw=localStorage.getItem('blokuPasauleSave');if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.player||!d.inv)return false;const saveVersion=Number(d.version)||1;player={x:22.5,y:25.5,faceX:0,faceY:-1,hp:10,food:10,...d.player};player.x=Math.max(1,Math.min(MAPW-2,Number(player.x)||22.5));player.y=Math.max(1,Math.min(MAPH-2,Number(player.y)||25.5));player.hp=Math.max(0,Math.min(10,Number(player.hp)||10));player.food=Math.max(0,Math.min(10,Number(player.food)||0));respawnInvulnerability=0;playerHitCooldown=0;inv={wood:0,stone:0,iron:0,diamond:0,coal:0,apple:0,torch:0,block:0,craftingTable:0,fish:0,woodSword:0,stoneSword:0,ironSword:0,diamondSword:0,...d.inv};chest={...defaultChest,...(d.chest||{})};if(saveVersion<13){swordTools.forEach(id=>{if((inv[id]||0)+(chest[id]||0)<1)inv[id]=1;});}selected=d.selected||'axe';const allowedSlots=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','axe','pick','fish','woodSword','stoneSword','ironSword','diamondSword'];const oldSlots=Array.isArray(d.bagSlots)?d.bagSlots:[];const validSlots=oldSlots.length>=12&&new Set(oldSlots).size===oldSlots.length&&oldSlots.every(id=>allowedSlots.includes(id));bagSlots=validSlots?[...oldSlots,...defaultBagSlots.filter(id=>!oldSlots.includes(id))]:[...defaultBagSlots];bagSelectedSlot=null;dayTicks=d.dayTicks||0;day=d.day||1;insideHouse=!!d.insideHouse;equippedOutfit=Object.prototype.hasOwnProperty.call(outfits,d.outfit)?d.outfit:'winter';if(!insideHouse&&tiles[Math.floor(player.y)]?.[Math.floor(player.x)]==='floor'){player.x=house.x+2.5;player.y=house.y+house.h+.52;}if(Array.isArray(d.nodes)){if((d.version||1)>=10)nodes.clear();else{for(const k of [...nodes.keys()]){const [nx,ny]=k.split(',').map(Number);if(nx<72&&ny<54)nodes.delete(k)}}d.nodes.forEach(([k,v])=>nodes.set(k,v))}ensureOreDeposits();if(Array.isArray(d.placed)){placed.clear();d.placed.forEach(([k,v])=>placed.set(k,v===true?'woodblock':v))}if(Array.isArray(d.zombies)){zombies=d.zombies.filter(z=>Number.isFinite(z.x)&&Number.isFinite(z.y)&&Number.isFinite(z.hp)).slice(0,50);zombies.forEach(z=>{z.maxHp=z.maxHp||3;z.attackCooldown=z.attackCooldown||0;z.flash=z.flash||0})}else spawnInitialZombies();if((d.version||1)<2&&!nodes.has(key(25,25)))setNode(25,25,'tree',3);if(!['axe','pick',...swordTools].includes(selected)|| (isSwordTool(selected)&&(inv[selected]||0)<1))selected='axe';renderInv();updateHud();updateToolUI();if(saveVersion<13)persistQuietly();return true}catch(e){return false}}
-function reset(){if(!confirm('Sākt spēli no jauna? Pašreizējais saglabājums tiks dzēsts.'))return;localStorage.removeItem('blokuPasauleSave');location.reload()}
+function reset(){if(!confirm(t('start_over_your_current_save_will')))return;localStorage.removeItem('blokuPasauleSave');location.reload()}
 function showModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modal').classList.add('open')}
 
 const tutorialSteps=[
- {icon:'🌍',title:'Laipni lūgts Bloku pasaulē!',text:'Tavs mērķis ir izpētīt pasauli, vākt resursus un uzlabot savu māju. Pie mājas durvīm nospied E vai “Ieiet mājā”. Tev jau ir māja, darbarīki un daži āboli.',tip:'Mājā pieej pie skapja istabas labajā pusē un nospied E vai “Pārģērbties”, lai izvēlētos citu tērpu.'},
- {icon:'🕹️',title:'1. Iemācies kustēties',text:'Datorā pārvietojies ar W, A, S, D vai bultiņu taustiņiem. Turi Shift, lai skrietu. Telefonā izmanto virzienu pogas spēles laukuma augšējā labajā stūrī.',tip:'Dators: W / ↑ uz augšu · A / ← pa kreisi · S / ↓ uz leju · D / → pa labi.\nTelefons: turi bultiņu, nevis tikai pieskaries tai.'},
- {icon:'🌲',title:'2. Pieej resursam',text:'Atrodi kokus, akmeņus vai ogļu gabalus un pieej tiem tuvāk. Kad esi pietiekami tuvu, pieskaries resursam spēles laukā vai izmanto pogu “🪓 CIRST” vai “⛏️ RAKT” spēles augšējā labajā stūrī. Datorā vari arī spiest E.',tip:'Ja parādās ziņa “Pieej tuvāk!”, paiet vēl dažus soļus tuvāk resursam.'},
- {icon:'🪓',title:'3. Izvēlies pareizo darbarīku',text:'Koku ciršanai vajadzīgs cirvis. Akmeņu un ogļu iegūšanai vajadzīga cirtne. Telefonā atsevišķi spied “🪓 CIRST” vai “⛏️ RAKT”; datorspēlē izvēlies cirvi ar 1 un cirtni ar 2 vai pārslēdz ar Q.',tip:'Ja izvēlēts nepareizais darbarīks, spēle parādīs paziņojumu. Koks dod koksni, akmens — akmeņus, ogles — ogles.'},
- {icon:'🏡',title:'4. Būvē un izgatavo priekšmetus',text:'Poga “Novietot koka bloku” novieto bloku tavā priekšā un maksā 2 koksnes. Ar lāpas pogu vari izgatavot lāpu, ja tev ir 1 koksne un 1 ogle. Datorā būvē ar B, bet lāpu gatavo ar F.',tip:'Lai uzbūvētu vairāk, vispirms savāc vēl koksni. Lāpas receptei ogles meklē tumšākās akmeņainajās vietās.'},
- {icon:'🍎',title:'5. Uzraugi ēdienu',text:'HUD augšā rāda dzīvību un ēdienu. Ja ēdiena līmenis ir zemāks par maksimumu, apēd ābolu ar pogu “Apēst ābolu” vai nospied 3. Viens ābols atjauno līdz 4 ēdiena punktiem.',tip:'Ābolus vari iegūt no ogu krūmiem. Neiztērē tos bez vajadzības, ja ēdiena josla jau ir pilna.'},
- {icon:'🎒',title:'6. Soma un lāde',text:'Atver somu ar pogu 🎒 SOMA vai taustiņu R, lai apskatītu visus savus priekšmetus un darbarīkus. Mājā pieej pie lādes un nospied E vai 📦 LĀDE. Lādē vari ielikt priekšmetus vai paņemt tos atpakaļ, arī pārvietot visu uzreiz.',tip:'Padoms: lādes saturs un soma tiek saglabāti kopā ar tavu spēles progresu.'},
- {icon:'🎣',title:'7. Makšķerē uz koka laipas',text:'Dodies uz dīķi netālu no mājas un uzkāp uz koka laipas, kas iestiepjas ūdenī. Kad stāvi uz laipas, nospied G, E vai pogu “🎣 MAKŠĶERĒT”. Noķertās zivis parādīsies somā un inventāra joslā.',tip:'Makšķerēt var tikai tad, kad spēlētājs stāv uz laipas dēļiem. Ja neesi uz laipas, spēle parādīs norādi.'},
- {icon:'💾',title:'8. Saglabā savu piedzīvojumu',text:'Spied “Saglabāt”, lai ierīcē saglabātu savu pozīciju, inventāru un pasaules izmaiņas. Spēle arī automātiski saglabā progresu ik pēc 12 sekundēm. Nākamreiz atverot šo pašu spēles failu tajā pašā pārlūkā, saglabājums tiks ielādēts automātiski.',tip:'Svarīgi: izmanto to pašu pārlūku un nedzēs pārlūka vietnes datus, ja vēlies paturēt saglabājumu.'},
- {icon:'✨',title:'Tu esi gatavs piedzīvojumam!',text:'Tagad zini spēles pamatus. Izpēti mežu, savāc resursus, papildini inventāru un izveido savu bloku pasauli. Pamācību vari atvērt jebkurā brīdī ar pogu “Tutorial”.',tip:'Lai veicas, būvētāj! ⛏️🌳'},
- {icon:'🧟',title:'9. Zombiji un zobeni',text:'Lielajā pasaulē klīst zombiji. Tev jau ir četri zobeni somā: koka, akmens, dzelzs un dimanta. Tie nav jāizgatavo. Nospied 4, lai izvilktu labāko somā esošo zobenu. Ar 5/6/7 izvēlies akmens/dzelzs/dimanta zobenu. Nospied X, E vai Space, lai uzbruktu tuvam zombijam. Vispirms nospied 4, lai izvilktu labāko zobenu. Telefonā izmanto pogu ⚔️ ZOBENS.',tip:'Jo retāks materiāls, jo spēcīgāks zobens: koka nodara 1, akmens 2, dzelzs 3, dimanta 4 bojājumus. Zombiji var atņemt dzīvības punktus, tāpēc turi pa rokai ābolus!'}
+ {icon:'🌍',title:t('welcome_to_block_world'),text:t('your_goal_is_to_explore_the'),tip:t('inside_walk_to_the_wardrobe_on')},
+ {icon:'🕹️',title:t('1_learn_to_move'),text:t('on_a_computer_move_with_w'),tip:t('computer_w_up_a_left_s')},
+ {icon:'🌲',title:t('2_go_to_a_resource'),text:t('find_trees_rocks_or_lumps_of'),tip:t('if_you_see_get_closer_take')},
+ {icon:'🪓',title:t('3_choose_the_right_tool'),text:t('trees_need_the_axe_stone_and'),tip:t('if_you_have_the_wrong_tool')},
+ {icon:'🏡',title:t('4_build_and_craft'),text:t('the_place_wood_block_button_puts'),tip:t('to_build_more_collect_more_wood')},
+ {icon:'🍎',title:t('5_watch_your_food'),text:t('the_hud_at_the_top_shows'),tip:t('you_can_get_apples_from_berry')},
+ {icon:'🎒',title:t('6_bag_and_chest'),text:t('open_your_bag_with_the_bag'),tip:t('tip_chest_contents_and_your_bag')},
+ {icon:'🎣',title:t('7_fish_from_the_wooden_pier'),text:t('head_to_the_pond_near_the'),tip:t('you_can_only_fish_while_standing')},
+ {icon:'💾',title:t('8_save_your_adventure'),text:t('press_save_to_store_your_position'),tip:t('important_use_the_same_browser_and')},
+ {icon:'✨',title:t('you_re_ready_for_adventure'),text:t('now_you_know_the_basics_explore'),tip:t('good_luck_builder')},
+ {icon:'🧟',title:t('9_zombies_and_swords'),text:t('zombies_roam_the_big_world_you'),tip:t('the_rarer_the_material_the_stronger')}
 ];
 let tutorialIndex=0;
-function renderTutorial(){const step=tutorialSteps[tutorialIndex];document.getElementById('tutorialCount').textContent=(tutorialIndex+1)+'. SOLIS NO '+tutorialSteps.length;document.getElementById('tutorialProgress').style.width=((tutorialIndex+1)/tutorialSteps.length*100)+'%';document.getElementById('tutorialIcon').textContent=step.icon;document.getElementById('tutorialTitle').textContent=step.title;document.getElementById('tutorialText').textContent=step.text;document.getElementById('tutorialTip').textContent=step.tip;document.getElementById('tutorialBack').disabled=tutorialIndex===0;document.getElementById('tutorialBack').style.opacity=tutorialIndex===0?'.45':'1';document.getElementById('tutorialNext').textContent=tutorialIndex===tutorialSteps.length-1?'Pabeigt ✓':'Tālāk →'}
+function renderTutorial(){const step=tutorialSteps[tutorialIndex];document.getElementById('tutorialCount').textContent=t('step_of',[tutorialIndex+1,tutorialSteps.length]);document.getElementById('tutorialProgress').style.width=((tutorialIndex+1)/tutorialSteps.length*100)+'%';document.getElementById('tutorialIcon').textContent=step.icon;document.getElementById('tutorialTitle').textContent=step.title;document.getElementById('tutorialText').textContent=step.text;document.getElementById('tutorialTip').textContent=step.tip;document.getElementById('tutorialBack').disabled=tutorialIndex===0;document.getElementById('tutorialBack').style.opacity=tutorialIndex===0?'.45':'1';document.getElementById('tutorialNext').textContent=tutorialIndex===tutorialSteps.length-1?t('finish'):t('next')}
 function startTutorial(){tutorialIndex=0;renderTutorial();document.getElementById('tutorialOverlay').hidden=false;stopAllMovement()}
-function closeTutorial(done=false){document.getElementById('tutorialOverlay').hidden=true;if(done){try{localStorage.setItem('blokuPasauleTutorialSeen','1')}catch(e){}showToast('Pamācība pabeigta! Lai labs piedzīvojums! ✨')}}
+function closeTutorial(done=false){document.getElementById('tutorialOverlay').hidden=true;if(done){try{localStorage.setItem('blokuPasauleTutorialSeen','1')}catch(e){}showToast(t('tutorial_complete_have_a_great_adventure'))}}
 document.getElementById('tutorialBtn').addEventListener('click',startTutorial);
 document.getElementById('tutorialClose').addEventListener('click',()=>closeTutorial(true));
 document.getElementById('tutorialSkip').addEventListener('click',()=>closeTutorial(true));
@@ -1802,7 +1851,7 @@ function loop(ts){
     if(respawnInvulnerability>0)respawnInvulnerability=Math.max(0,respawnInvulnerability-dt);
     if(playerHitCooldown>0)playerHitCooldown=Math.max(0,playerHitCooldown-dt);
     updateZombies(dt);dayTicks+=dt*8;
-    if(dayTicks>=1000){dayTicks-=1000;day++;showToast('Sākusies '+day+'. diena!');persistQuietly();}
+    if(dayTicks>=1000){dayTicks-=1000;day++;showToast(t('new_day',[day]));persistQuietly();}
     autosaveTimer+=dt;if(autosaveTimer>=12){autosaveTimer=0;persistQuietly();}
   }
   if(mapShown){mapRefreshTimer+=dt;if(mapRefreshTimer>.3){mapRefreshTimer=0;renderMiniMap();}}
@@ -1836,7 +1885,7 @@ function canvasWorldPoint(e){
 canvas.addEventListener('click',e=>{
   if(gameIsPaused())return;
   const point=canvasWorldPoint(e);
-  if(isDoorAt(point.x,point.y)&&!toggleHouse())showToast('Pieej tuvāk durvīm.');
+  if(isDoorAt(point.x,point.y)&&!toggleHouse())showToast(t('get_closer_to_the_door'));
 });
 canvas.addEventListener('pointerdown',e=>{
   if(e.button!==0||gameIsPaused())return;
@@ -1846,17 +1895,17 @@ canvas.addEventListener('pointerdown',e=>{
   const tx=Math.floor(worldX),ty=Math.floor(worldY);
   if(insideHouse){
     if(isWardrobeAt(worldX,worldY)){
-      if(!openWardrobe())showToast('Pieej tuvāk skapim, lai pārģērbtos.');
+      if(!openWardrobe())showToast(t('get_closer_to_the_wardrobe_to'));
     }else if(chestTapTile(tx,ty)){
-      if(isNearChest())openStorage('chest');else showToast('Pieej tuvāk lādei, lai to atvērtu. 📦');
+      if(isNearChest())openStorage('chest');else showToast(t('get_closer_to_the_chest_to'));
     }else if(bedTapTile(tx,ty)){
-      if(isNearBed())sleepInBed();else showToast('Pieej pie gultas un nospied E vai GULĒT. 🛏️');
+      if(isNearBed())sleepInBed();else showToast(t('go_to_the_bed_and_press'));
     }
     return;
   }
   if(zombies.some(z=>Math.hypot(z.x-(tx+.5),z.y-(ty+.5))<.8)){attackZombie();return}
-  if(placed.get(key(tx,ty))==='craftingTable'){if(isNearCraftingTable())openCrafting();else showToast('Pieej tuvāk darbagaldam, lai to izmantotu. 🧰');return}
-  if(isPierTile(tx,ty)){if(isOnFishingPier())fish();else showToast('Uzkāp uz laipas, lai makšķerētu! 🎣');return}
+  if(placed.get(key(tx,ty))==='craftingTable'){if(isNearCraftingTable())openCrafting();else showToast(t('get_closer_to_the_crafting_table'));return}
+  if(isPierTile(tx,ty)){if(isOnFishingPier())fish();else showToast(t('step_onto_the_pier_to_fish'));return}
   interact(tx,ty);
 });
 homeActionButton.addEventListener('click',activateHomeAction);
@@ -1870,7 +1919,7 @@ homeMusicButton.addEventListener('click',()=>{
   try{localStorage.setItem('blokuPasauleMusic',homeMusicEnabled?'on':'off')}catch(_){}
   syncHomeMusic();
 });
-document.getElementById('torchBtn').onclick=craftTorch;document.getElementById('buildBtn').onclick=placeBlock;document.getElementById('craftBtn').onclick=openCrafting;document.getElementById('eatBtn').onclick=eatApple;document.getElementById('toolBtn').onclick=changeTool;document.getElementById('swordBtn').onclick=equipBestSwordAndAttack;document.getElementById('touchSword').addEventListener('pointerdown',e=>{e.preventDefault();equipBestSwordAndAttack()});const houseAction=()=>{if(!toggleHouse())showToast('Pieej pie mājas durvīm, lai ieietu! 🏠')};document.getElementById('houseBtn').onclick=houseAction;document.getElementById('touchHouse').addEventListener('click',houseAction);document.getElementById('bagBtn').onclick=()=>openStorage('bag');document.getElementById('hotbarBagBtn').onclick=()=>openStorage('bag');document.getElementById('touchBag').addEventListener('pointerdown',e=>{e.preventDefault();openStorage('bag')});const chestAction=()=>openStorage('chest');document.getElementById('chestBtn').onclick=chestAction;document.getElementById('touchChest').addEventListener('pointerdown',e=>{e.preventDefault();chestAction()});document.getElementById('sleepBtn').onclick=sleepInBed;document.getElementById('touchSleep').addEventListener('pointerdown',e=>{e.preventDefault();sleepInBed()});document.getElementById('fishBtn').onclick=fish;document.getElementById('touchFish').addEventListener('pointerdown',e=>{e.preventDefault();fish()});document.getElementById('touchCraft').addEventListener('pointerdown',e=>{e.preventDefault();openCrafting()});document.getElementById('touchPlace').addEventListener('pointerdown',e=>{e.preventDefault();placeBlock()});document.getElementById('craftingClose').onclick=closeCrafting;document.getElementById('craftingModal').addEventListener('click',e=>{if(e.target.id==='craftingModal')closeCrafting()});document.getElementById('craftingRecipes').addEventListener('click',e=>{const b=e.target.closest('[data-craft]');if(b)craftItem(b.dataset.craft)});document.getElementById('storageClose').onclick=closeStorage;document.getElementById('storageModal').addEventListener('click',e=>{if(e.target.id==='storageModal')closeStorage()});document.getElementById('storageGrid').addEventListener('click',e=>{const add=e.target.closest('[data-bag-add]');if(add){bagAddCraftIngredient(add.dataset.bagAdd);return}const bagSlot=e.target.closest('[data-bag-slot-index]');if(bagSlot){handleBagSlotClick(Number(bagSlot.dataset.bagSlotIndex));return}const slot=e.target.closest('[data-bag-craft-slot]');if(slot){bagReturnCraftSlot(Number(slot.dataset.bagCraftSlot));return}const result=e.target.closest('[data-bag-craft-output]');if(result){bagCraftResult();return}const b=e.target.closest('[data-transfer]');if(b)transferItem(b.dataset.transfer,b.dataset.dir)});
+document.getElementById('torchBtn').onclick=craftTorch;document.getElementById('buildBtn').onclick=placeBlock;document.getElementById('craftBtn').onclick=openCrafting;document.getElementById('eatBtn').onclick=eatApple;document.getElementById('toolBtn').onclick=changeTool;document.getElementById('swordBtn').onclick=equipBestSwordAndAttack;document.getElementById('touchSword').addEventListener('pointerdown',e=>{e.preventDefault();equipBestSwordAndAttack()});const houseAction=()=>{if(!toggleHouse())showToast(t('go_to_the_front_door_to'))};document.getElementById('houseBtn').onclick=houseAction;document.getElementById('touchHouse').addEventListener('click',houseAction);document.getElementById('bagBtn').onclick=()=>openStorage('bag');document.getElementById('hotbarBagBtn').onclick=()=>openStorage('bag');document.getElementById('touchBag').addEventListener('pointerdown',e=>{e.preventDefault();openStorage('bag')});const chestAction=()=>openStorage('chest');document.getElementById('chestBtn').onclick=chestAction;document.getElementById('touchChest').addEventListener('pointerdown',e=>{e.preventDefault();chestAction()});document.getElementById('sleepBtn').onclick=sleepInBed;document.getElementById('touchSleep').addEventListener('pointerdown',e=>{e.preventDefault();sleepInBed()});document.getElementById('fishBtn').onclick=fish;document.getElementById('touchFish').addEventListener('pointerdown',e=>{e.preventDefault();fish()});document.getElementById('touchCraft').addEventListener('pointerdown',e=>{e.preventDefault();openCrafting()});document.getElementById('touchPlace').addEventListener('pointerdown',e=>{e.preventDefault();placeBlock()});document.getElementById('craftingClose').onclick=closeCrafting;document.getElementById('craftingModal').addEventListener('click',e=>{if(e.target.id==='craftingModal')closeCrafting()});document.getElementById('craftingRecipes').addEventListener('click',e=>{const b=e.target.closest('[data-craft]');if(b)craftItem(b.dataset.craft)});document.getElementById('storageClose').onclick=closeStorage;document.getElementById('storageModal').addEventListener('click',e=>{if(e.target.id==='storageModal')closeStorage()});document.getElementById('storageGrid').addEventListener('click',e=>{const add=e.target.closest('[data-bag-add]');if(add){bagAddCraftIngredient(add.dataset.bagAdd);return}const bagSlot=e.target.closest('[data-bag-slot-index]');if(bagSlot){handleBagSlotClick(Number(bagSlot.dataset.bagSlotIndex));return}const slot=e.target.closest('[data-bag-craft-slot]');if(slot){bagReturnCraftSlot(Number(slot.dataset.bagCraftSlot));return}const result=e.target.closest('[data-bag-craft-output]');if(result){bagCraftResult();return}const b=e.target.closest('[data-transfer]');if(b)transferItem(b.dataset.transfer,b.dataset.dir)});
 const storageGridEl=document.getElementById('storageGrid');
 storageGridEl.addEventListener('dragstart',e=>{const slot=e.target.closest('[data-bag-slot-index]');if(!slot)return;e.dataTransfer.setData('text/plain',slot.dataset.bagSlotIndex);e.dataTransfer.effectAllowed='move';slot.classList.add('dragging')});
 storageGridEl.addEventListener('dragend',e=>{const slot=e.target.closest('[data-bag-slot-index]');if(slot)slot.classList.remove('dragging');storageGridEl.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'))});
@@ -1884,9 +1933,9 @@ function isGameFullscreen(){return !!document.fullscreenElement || document.body
 function updateFullscreenButton(){
   const active=isGameFullscreen();
   if(fullscreenBtn){
-    fullscreenBtn.textContent=active?'✕ Iziet pilnekrānā':'⛶ Pilnekrāns';
+    fullscreenBtn.textContent=active?t('exit_fullscreen'):t('fullscreen');
     fullscreenBtn.setAttribute('aria-pressed',String(active));
-    fullscreenBtn.setAttribute('aria-label',active?'Iziet no pilnekrāna režīma':'Ieslēgt pilnekrāna režīmu');
+    fullscreenBtn.setAttribute('aria-label',active?t('exit_fullscreen_mode'):t('enter_fullscreen_mode'));
   }
   if(fullscreenExitBtn)fullscreenExitBtn.hidden=!active;
 }
@@ -1894,7 +1943,7 @@ async function enterGameFullscreen(){
   try{
     if(document.documentElement.requestFullscreen){
       await document.documentElement.requestFullscreen({navigationUI:'hide'});
-    }else{throw new Error('Fullscreen API nav pieejams');}
+    }else{throw new Error(t('fullscreen_api_is_not_available'));}
   }catch(err){
     // Rezerves variants pārlūkiem, kuros īstais Fullscreen API nav atbalstīts vai atļauts.
     document.documentElement.classList.add('app-fullscreen-root');
@@ -1927,7 +1976,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('resize',()=>{if(isGameFullscreen())updateFullscreenButton();});
 
-document.getElementById('saveBtn').onclick=save;document.getElementById('resetBtn').onclick=reset;document.getElementById('helpBtn').onclick=()=>showModal('Kā spēlēt','Pasaule ir liela — 180 × 140 bloki, ar mežu, tuksnešiem, purvu, sniega laukiem un akmeņu augstienēm. Nospied M, lai atvērtu karti un apskatītu savu atrašanās vietu. Pārvietojies ar WASD vai bultiņām; turi Shift, lai skrietu. R — atver somu, kur redzams tavs inventārs un 2×2 Crafting režģis. C — atver izgatavošanas izvēlni: 2 koksnes dod 1 bloku, 4 koksnes dod darbagaldu, 1 koksne + 1 ogle dod lāpu. Izvēlies bloku vai darbagaldu ātrajā joslā, lai to novietotu sev priekšā. Pie novietota darbagalda nospied E, lai atvērtu izgatavošanu. Pieej pie lādes mājā un nospied E vai 📦 LĀDE, lai pārvietotu mantas starp somu un lādi. Pieej pie gultas un nospied E vai 🛏️ GULĒT naktī, lai pārietu uz rītu. Pie mājas durvīm nospied E vai 🏠 MĀJA, lai ieietu vai izietu. Pie dīķa uzkāp uz koka laipas un nospied G, E vai 🎣 MAKŠĶERĒT, lai noķertu zivis. Telefonā pogas ir spēles augšējā labajā stūrī. Kokus cērt ar cirvi, akmeņus un ogles — ar cirtni. Ar 1/2 izvēlies cirvi vai cirtni, ar 4 izvelc labāko somā esošo zobenu; ar 5/6/7 izvēlies akmens/dzelzs/dimanta zobenu (visi četri zobeni jau ir somā, CRAFT tos nevajag), ar X, E vai Space uzbrūc tuvam zombijam, ar B novieto izgatavotu bloku, ar C atver izgatavošanu, ar V novieto darbagaldu, ar F gatavo lāpu un ar 3 apēd ābolu. Spied Saglabāt, lai saglabātu progresu; spēle veic arī automātisku saglabāšanu ik pēc 12 sekundēm.');document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('open');
+document.getElementById('saveBtn').onclick=save;document.getElementById('resetBtn').onclick=reset;document.getElementById('helpBtn').onclick=()=>showModal(t('how_to_play'),t('the_world_is_big_180_140'));document.getElementById('closeModal').onclick=()=>document.getElementById('modal').classList.remove('open');
 document.getElementById('touchAxe').addEventListener('pointerdown',e=>{e.preventDefault();chooseTool('axe',true)});document.getElementById('touchPick').addEventListener('pointerdown',e=>{e.preventDefault();chooseTool('pick',true)});document.querySelectorAll('[data-dir]').forEach(btn=>{const dir=btn.dataset.dir;const val={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[dir];btn.addEventListener('contextmenu',e=>e.preventDefault());btn.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{btn.setPointerCapture(e.pointerId)}catch(_){}activePointers.set(e.pointerId,val);btn.classList.add('pressed');recalcTouch()});const stop=e=>{activePointers.delete(e.pointerId);btn.classList.remove('pressed');recalcTouch()};btn.addEventListener('pointerup',stop);btn.addEventListener('pointercancel',stop);btn.addEventListener('lostpointercapture',stop)});function recalcTouch(){let x=0,y=0;for(const v of activePointers.values()){x+=v[0];y+=v[1]}move={x:Math.sign(x),y:Math.sign(y)}}
 
 // Tiešsaistes režīms: bezservera savienojums (MQTT pār WebSocket) — darbojas arī Netlify un citur, kur nav sava servera.
@@ -1938,8 +1987,8 @@ const mpModal=document.getElementById('serversModal');
 const mpAddressInput=document.getElementById('mpAddress');
 mpAddressInput.value='';
 function mpStatus(s){const el=document.getElementById('mpStatus');if(el)el.textContent=s;}
-function renderMpPlayers(){const el=document.getElementById('mpPlayers');if(!el)return;const peers=Object.values(mpPeers);el.textContent=peers.length?peers.map(p=>`${p.name||'Spēlētājs'} (${Math.round(p.x)}, ${Math.round(p.y)})`).join(' · '):'Pagaidām istabā esi tikai tu.';}
-function drawRemotePlayers(camX,camY){for(const p of Object.values(mpPeers)){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const sx=p.x*T-camX,sy=p.y*T-camY;if(sx<-40||sy<-45||sx>W+40||sy>H+40)continue;ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(sx,sy+11,10,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e7b77e';ctx.fillRect(sx-6,sy-13,12,11);ctx.fillStyle='#593c2b';ctx.fillRect(sx-7,sy-16,14,5);ctx.fillStyle='#4b8fc1';ctx.fillRect(sx-7,sy-2,14,13);ctx.fillStyle='#34495e';ctx.fillRect(sx-6,sy+10,5,7);ctx.fillRect(sx+1,sy+10,5,7);ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#102018';ctx.strokeText((p.name||'Spēlētājs').slice(0,16),sx,sy-20);ctx.fillStyle='#fff4d5';ctx.fillText((p.name||'Spēlētājs').slice(0,16),sx,sy-20);}}
+function renderMpPlayers(){const el=document.getElementById('mpPlayers');if(!el)return;const peers=Object.values(mpPeers);el.textContent=peers.length?peers.map(p=>`${p.name||'Spēlētājs'} (${Math.round(p.x)}, ${Math.round(p.y)})`).join(' · '):t('you_re_the_only_one_in');}
+function drawRemotePlayers(camX,camY){for(const p of Object.values(mpPeers)){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const sx=p.x*T-camX,sy=p.y*T-camY;if(sx<-40||sy<-45||sx>W+40||sy>H+40)continue;ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(sx,sy+11,10,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e7b77e';ctx.fillRect(sx-6,sy-13,12,11);ctx.fillStyle='#593c2b';ctx.fillRect(sx-7,sy-16,14,5);ctx.fillStyle='#4b8fc1';ctx.fillRect(sx-7,sy-2,14,13);ctx.fillStyle='#34495e';ctx.fillRect(sx-6,sy+10,5,7);ctx.fillRect(sx+1,sy+10,5,7);ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#102018';ctx.strokeText((p.name||t('player')).slice(0,16),sx,sy-20);ctx.fillStyle='#fff4d5';ctx.fillText((p.name||t('player')).slice(0,16),sx,sy-20);}}
 function mpLoadLib(){
   if(window.mqtt)return Promise.resolve();
   if(mpLibPromise)return mpLibPromise;
@@ -1957,18 +2006,18 @@ function mpCleanClient(){
 function mpDisconnect(){
   mpWanted=false;if(mpRetryTimer){clearTimeout(mpRetryTimer);mpRetryTimer=null}
   if(mpClient&&mpClient.connected){try{mpClient.publish(mpTopicBase+'/leave',JSON.stringify({id:mpId}))}catch(_){}}
-  mpCleanClient();mpStatus('⚪ Atvienots no istabas');
+  mpCleanClient();mpStatus(t('disconnected_from_the_room'));
 }
 function mpConnect(){
   const room=(document.getElementById('mpRoom').value.trim()||'draugi').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24)||'draugi';
-  const name=(document.getElementById('mpName').value.trim()||'Spēlētājs').slice(0,16);
+  const name=(document.getElementById('mpName').value.trim()||t('player')).slice(0,16);
   if(mpRetryTimer){clearTimeout(mpRetryTimer);mpRetryTimer=null}
   mpCleanClient();mpWanted=true;mpRoomName=room;mpName=name;mpTopicBase='blokupasaule23/'+room;mpTries=0;
-  mpStatus('🟡 Savienojas…');
+  mpStatus(t('connecting'));
   mpStartTransport();
 }
 function mpViaMqtt(){
-  mpLoadLib().then(()=>{if(mpWanted)mpOpen()}).catch(()=>{mpWanted=false;mpStatus('🔴 Neizdevās ielādēt tiešsaistes bibliotēku. Pārbaudi interneta savienojumu un mēģini vēlreiz.')});
+  mpLoadLib().then(()=>{if(mpWanted)mpOpen()}).catch(()=>{mpWanted=false;mpStatus(t('couldn_t_load_the_online_library'))});
 }
 function mpStartTransport(){
   const tok=++mpRoomToken;
@@ -1982,20 +2031,20 @@ function mpStartTransport(){
     mpRoomApi=r;
     mpRoomUnsub=r.onPeers(ch=>{
       const next={};
-      for(const p of ch.peers){if(p.isMe)continue;const q=p.presence&&p.presence.pos;if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))next[p.peer]={name:String(q.name||'Spēlētājs').slice(0,16),x:q.x,y:q.y,seen:Date.now()};}
+      for(const p of ch.peers){if(p.isMe)continue;const q=p.presence&&p.presence.pos;if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))next[p.peer]={name:String(q.name||t('player')).slice(0,16),x:q.x,y:q.y,seen:Date.now()};}
       mpPeers=next;renderMpPlayers();
-    },()=>{mpStatus('🔴 Savienojums pazuda. Spied Pievienoties, lai mēģinātu vēlreiz.')});
-    mpSendTimer=1;mpStatus('🟢 Pievienots · istaba: '+mpRoomName);showToast('Pievienojies online istabai! 🌐');
+    },()=>{mpStatus(t('connection_lost_press_join_to_try'))});
+    mpSendTimer=1;mpStatus(t('connected_room')+mpRoomName);showToast(t('you_joined_the_online_room'));
   }).catch(()=>{if(tok===mpRoomToken&&mpWanted)mpViaMqtt()});
 }
 function mpOpen(){
   const custom=mpAddressInput.value.trim();
   const useCustom=/^wss?:\/\//i.test(custom);
   const url=useCustom?custom:MP_BROKERS[mpBrokerIdx%MP_BROKERS.length];
-  if(location.protocol==='https:'&&/^ws:\/\//i.test(url)){mpWanted=false;mpStatus('🔴 Šī lapa ir HTTPS, tāpēc brokera adresei jābūt wss://.');return}
+  if(location.protocol==='https:'&&/^ws:\/\//i.test(url)){mpWanted=false;mpStatus(t('this_page_uses_https_so_the'));return}
   let client;
   try{client=mqtt.connect(url,{clientId:'bp23_'+mpId,clean:true,reconnectPeriod:0,connectTimeout:8000,keepalive:30,will:{topic:mpTopicBase+'/leave',payload:JSON.stringify({id:mpId}),qos:0,retain:false}})}
-  catch(e){mpWanted=false;mpStatus('🔴 Nederīga brokera adrese.');return}
+  catch(e){mpWanted=false;mpStatus(t('invalid_broker_address'));return}
   mpClient=client;
   const fail=()=>{
     if(mpClient!==client)return;
@@ -2003,8 +2052,8 @@ function mpOpen(){
     mpPeers={};renderMpPlayers();
     if(!mpWanted)return;
     mpTries++;if(!useCustom)mpBrokerIdx++;
-    if(mpTries>=8){mpWanted=false;mpStatus('🔴 Savienojums neizdevās. Spied Pievienoties, lai mēģinātu vēlreiz.');return}
-    mpStatus('🟡 Savienojums pazuda. Mēģina vēlreiz ('+mpTries+'/8)…');
+    if(mpTries>=8){mpWanted=false;mpStatus(t('connection_failed_press_join_to_try'));return}
+    mpStatus(t('connection_lost_retrying')+mpTries+'/8)…');
     mpRetryTimer=setTimeout(()=>{mpRetryTimer=null;if(mpWanted)mpOpen()},Math.min(6000,1200*mpTries));
   };
   client.on('connect',()=>{
@@ -2012,7 +2061,7 @@ function mpOpen(){
     client.subscribe(mpTopicBase+'/#',{qos:0},err=>{
       if(mpClient!==client)return;
       if(err){fail();return}
-      mpTries=0;mpSendTimer=1;mpStatus('🟢 Pievienots · istaba: '+mpRoomName);showToast('Pievienojies online istabai! 🌐');
+      mpTries=0;mpSendTimer=1;mpStatus(t('connected_room')+mpRoomName);showToast(t('you_joined_the_online_room'));
     });
   });
   client.on('message',(topic,payload)=>{
@@ -2020,7 +2069,7 @@ function mpOpen(){
     if(!d||typeof d.id!=='string'||!/^[a-z0-9]{1,12}$/.test(d.id)||d.id===mpId)return;
     if(topic===mpTopicBase+'/state'){
       if(!Number.isFinite(d.x)||!Number.isFinite(d.y))return;
-      mpPeers[d.id]={name:String(d.name||'Spēlētājs').slice(0,16),x:d.x,y:d.y,seen:Date.now()};renderMpPlayers();
+      mpPeers[d.id]={name:String(d.name||t('player')).slice(0,16),x:d.x,y:d.y,seen:Date.now()};renderMpPlayers();
     }else if(topic===mpTopicBase+'/leave'){delete mpPeers[d.id];renderMpPlayers()}
   });
   client.on('error',fail);client.on('close',fail);
@@ -2044,8 +2093,29 @@ document.getElementById('mpJoin').addEventListener('click',()=>mpConnect());
 document.getElementById('mpDisconnect').addEventListener('click',mpDisconnect);
 if(window.claude&&typeof window.claude.use==='function')setTimeout(()=>{if(!mpWanted)mpConnect()},1500);
 
-const hadSave=load();renderInv();updateToolUI();setupWardrobe();updateHomeAction();updateHomeMusicButton();if(hadSave)showToast('Ielādēts tavs saglabātais piedzīvojums!');else showToast('Laipni lūgts! Tava māja jau ir gatava.');try{if(!localStorage.getItem('blokuPasauleTutorialSeen'))setTimeout(startTutorial,650)}catch(e){}requestAnimationFrame(loop);
-})();
+const hadSave=load();renderInv();updateToolUI();setupWardrobe();updateHomeAction();updateHomeMusicButton();if(hadSave)showToast(t('your_saved_adventure_was_loaded'));else showToast(t('welcome_your_house_is_already_ready'));try{if(!localStorage.getItem('blokuPasauleTutorialSeen'))setTimeout(startTutorial,650)}catch(e){}requestAnimationFrame(loop);
+window.__saveGame=()=>{try{save()}catch(e){}};
+};
 </script>
+<script>
+(async function(){
+  const LS='blokuLang';
+  let data;
+  try{const r=await fetch('language.json',{cache:'no-cache'});if(!r.ok)throw new Error(r.status);data=await r.json()}
+  catch(e){document.body.innerHTML='<pre style="color:#f4f1d8;padding:20px;white-space:pre-wrap">Could not load language.json ('+e.message+').\nOpen this page through GitHub Pages or a local server (e.g. "python3 -m http.server"), not directly from a file.</pre>';return}
+  const langs=data._languages;let lang=null;
+  try{lang=localStorage.getItem(LS)}catch(_){}
+  if(!langs[lang])lang=langs[(navigator.language||'').slice(0,2).toLowerCase()]?(navigator.language).slice(0,2).toLowerCase():data._default;
+  window.I18N={lang,langs,data};
+  window.t=(k,a)=>{const e=data.strings[k];let s=e?(e[lang]??e.en??e.lv):k;return a?s.replace(/\{(\d+)\}/g,(m,i)=>a[i]??''):s};
+  document.documentElement.lang=lang;document.title=t('block_world');
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.innerHTML=t(el.dataset.i18n)});
+  for(const at of['title','aria-label','placeholder'])document.querySelectorAll('[data-i18n-'+at+']').forEach(el=>el.setAttribute(at,t(el.getAttribute('data-i18n-'+at))));
+  const sel=document.getElementById('langSelect');
+  for(const[c,n]of Object.entries(langs))sel.add(new Option(n,c,false,c===lang));
+  sel.addEventListener('change',()=>{try{window.__saveGame&&window.__saveGame();localStorage.setItem(LS,sel.value)}catch(_){}location.reload()});
+  window.__startGame();
+})();
 
+</script>
 </body></html>
