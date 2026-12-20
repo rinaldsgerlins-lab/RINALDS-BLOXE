@@ -1,4 +1,4 @@
-<!doctype html><html lang="lv"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Bloku pasaule</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧱%3C/text%3E%3C/svg%3E"><style>select.lang-select{border:1px solid #819da0;background:linear-gradient(180deg,#526b71,#344b50);color:#fff3cb;padding:9px 12px;border-radius:11px;font-weight:750;box-shadow:0 4px 0 #172a21;cursor:pointer;font-size:13px}</style></head><body>
+<!doctype html><html lang="lv"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Bloku pasaule</title><link rel="icon" id="appFavicon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><script>(function(){var i=new Image();i.onerror=function(){var l=document.getElementById("appFavicon");if(l)l.href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E\ud83e\uddf1%3C/text%3E%3C/svg%3E"};i.src="icon.png"})()</script><style>select.lang-select{border:1px solid #819da0;background:linear-gradient(180deg,#526b71,#344b50);color:#fff3cb;padding:9px 12px;border-radius:11px;font-weight:750;box-shadow:0 4px 0 #172a21;cursor:pointer;font-size:13px}</style></head><body>
 
 
 <style>
@@ -582,7 +582,7 @@ html:fullscreen .game-viewport canvas,html:-webkit-full-screen .game-viewport ca
 </style>
 <div class="wrap">
 <header class="top">
-<div class="brand"><div class="logo">⛏️</div><div><h1 data-i18n="block_world">Bloku pasaule</h1><p data-i18n="explore_the_big_world_build_fish">Izpēti lielo pasauli, būvē, makšķerē un cīnies ⚔️ · Online 23.0</p></div></div>
+<div class="brand"><div class="logo"><img class="app-icon" src="icon.png" alt="" draggable="false" onload="this.parentNode.classList.add('has-icon')" onerror="this.replaceWith(document.createTextNode('⛏️'))"></div><div><h1 data-i18n="block_world">Bloku pasaule</h1><p data-i18n="explore_the_big_world_build_fish">Izpēti lielo pasauli, būvē, makšķerē un cīnies ⚔️ · Online 23.0</p></div></div>
 <div class="top-actions"><select aria-label="Language" class="lang-select" id="langSelect"></select><button class="btn gold" data-i18n="online_servers" id="serversBtn">🌐 Online serveri</button><button class="btn secondary" data-i18n="bag_r" id="bagBtn">🎒 Soma (R)</button><button class="btn gold" data-i18n="tutorial" id="tutorialBtn">🎓 Tutorial</button><button class="btn secondary" data-i18n="help" id="helpBtn">❔ Palīdzība</button><button aria-label="Ieslēgt pilnekrāna režīmu" aria-pressed="false" class="btn gold" data-i18n="fullscreen" data-i18n-aria-label="enter_fullscreen_mode" id="fullscreenBtn" type="button">⛶ Pilnekrāns</button><button class="btn secondary" data-i18n="main_menu" id="menuBtn">☰ Izvēlne</button><button class="btn" data-i18n="save" id="saveBtn">💾 Saglabāt</button><button class="btn secondary" data-i18n="restart" id="resetBtn">↻ No jauna</button></div>
 </header>
 <main class="game-shell">
@@ -615,13 +615,14 @@ html:fullscreen .game-viewport canvas,html:-webkit-full-screen .game-viewport ca
 <canvas aria-label="Visas pasaules karte" data-i18n-aria-label="full_world_map" height="280" id="miniMap" width="360"></canvas>
 <div class="mini-map-legend"><span data-i18n="house">🏠 Māja</span><span data-i18n="pier">🎣 Laipa</span><span data-i18n="you">● Tu</span></div>
 </section>
+<div class="chat-panel" id="chatPanel" hidden><div class="chat-log" id="chatLog" aria-live="polite"></div><form class="chat-form" id="chatForm" autocomplete="off"><input id="chatInput" maxlength="120" data-i18n-placeholder="chat_placeholder" placeholder="Enter — čats" aria-label="Čats"/><button class="btn gold" type="submit" data-i18n="chat_send">Sūtīt</button></form></div>
 <div class="toast" id="toast">Tu iegāji mājā! Skapis ir istabas labajā pusē.</div>
-<section aria-label="Skārienvadība" class="mobile-controls" data-i18n-aria-label="touch_controls"><div class="control-group"><div class="control-label" data-i18n="move">KUSTĪBA</div><div class="pad"><button aria-label="Iet uz augšu" data-dir="up" data-i18n-aria-label="move_up" type="button">▲</button><button aria-label="Iet pa kreisi" data-dir="left" data-i18n-aria-label="move_left" type="button">◀</button><button aria-label="Iet uz leju" data-dir="down" data-i18n-aria-label="move_down" type="button">▼</button><button aria-label="Iet pa labi" data-dir="right" data-i18n-aria-label="move_right" type="button">▶</button></div></div><div class="control-group control-actions"><div class="control-label" data-i18n="tools_and_actions">RĪKI UN DARBĪBAS</div><button aria-label="Izvēlēties cirvi un cirst" class="interact" data-i18n="chop" data-i18n-aria-label="select_axe_and_chop" id="touchAxe" type="button">🪓 CIRST</button><button aria-label="Izvēlēties cirtni un rakt" class="interact secondary" data-i18n="mine" data-i18n-aria-label="select_pickaxe_and_mine" id="touchPick" type="button">⛏️ RAKT</button><button aria-label="Izvilkt zobenu vai uzbrukt zombijam" class="interact secondary active-tool" data-i18n="sword" data-i18n-aria-label="draw_sword_or_attack_a_zombie" id="touchSword" type="button">⚔️ ZOBENS</button><button aria-label="Ieiet mājā vai iziet no tās" class="interact secondary" data-i18n="house_2" data-i18n-aria-label="enter_or_leave_the_house" id="touchHouse" type="button">🏠 MĀJA</button><button aria-label="Atvērt somu" class="interact secondary" data-i18n="bag_3" data-i18n-aria-label="open_bag" id="touchBag" type="button">🎒 SOMA</button><button aria-label="Atvērt lādi" class="interact secondary" data-i18n="chest" data-i18n-aria-label="open_chest_3" id="touchChest" type="button">📦 LĀDE</button><button aria-label="Gulēt gultā" class="interact secondary" data-i18n="bed" data-i18n-aria-label="sleep_in_bed_2" id="touchSleep" type="button">🛏️ GULTA</button><button aria-label="Makšķerēt uz laipas" class="interact secondary" data-i18n="rod" data-i18n-aria-label="fish_from_the_pier" id="touchFish" type="button">🎣 MAKŠĶERE</button><button aria-label="Atvērt izgatavošanu" class="interact secondary" data-i18n="craft" data-i18n-aria-label="open_crafting" id="touchCraft" type="button">🧰 CRAFT</button><button aria-label="Novietot bloku" class="interact secondary" data-i18n="block" data-i18n-aria-label="place_block" id="touchPlace" type="button">🧱 BLOKS</button><div class="control-note" id="touchToolStatus">Aprīkots: Dimanta zobens ⚔️</div></div></section>
+<section aria-label="Skārienvadība" class="mobile-controls" data-i18n-aria-label="touch_controls"><div class="control-group"><div class="control-label" data-i18n="move">KUSTĪBA</div><div class="pad"><button aria-label="Iet uz augšu" data-dir="up" data-i18n-aria-label="move_up" type="button">▲</button><button aria-label="Iet pa kreisi" data-dir="left" data-i18n-aria-label="move_left" type="button">◀</button><button aria-label="Iet uz leju" data-dir="down" data-i18n-aria-label="move_down" type="button">▼</button><button aria-label="Iet pa labi" data-dir="right" data-i18n-aria-label="move_right" type="button">▶</button></div></div><div class="control-group control-actions"><div class="control-label" data-i18n="tools_and_actions">RĪKI UN DARBĪBAS</div><button aria-label="Izvēlēties cirvi un cirst" class="interact" data-i18n="chop" data-i18n-aria-label="select_axe_and_chop" id="touchAxe" type="button">🪓 CIRST</button><button aria-label="Izvēlēties cirtni un rakt" class="interact secondary" data-i18n="mine" data-i18n-aria-label="select_pickaxe_and_mine" id="touchPick" type="button">⛏️ RAKT</button><button aria-label="Izvilkt zobenu vai uzbrukt zombijam" class="interact secondary active-tool" data-i18n="sword" data-i18n-aria-label="draw_sword_or_attack_a_zombie" id="touchSword" type="button">⚔️ ZOBENS</button><button aria-label="Ieiet mājā vai iziet no tās" class="interact secondary" data-i18n="house_2" data-i18n-aria-label="enter_or_leave_the_house" id="touchHouse" type="button">🏠 MĀJA</button><button aria-label="Atvērt somu" class="interact secondary" data-i18n="bag_3" data-i18n-aria-label="open_bag" id="touchBag" type="button">🎒 SOMA</button><button aria-label="Atvērt lādi" class="interact secondary" data-i18n="chest" data-i18n-aria-label="open_chest_3" id="touchChest" type="button">📦 LĀDE</button><button aria-label="Gulēt gultā" class="interact secondary" data-i18n="bed" data-i18n-aria-label="sleep_in_bed_2" id="touchSleep" type="button">🛏️ GULTA</button><button aria-label="Makšķerēt uz laipas" class="interact secondary" data-i18n="rod" data-i18n-aria-label="fish_from_the_pier" id="touchFish" type="button">🎣 MAKŠĶERE</button><button aria-label="Nolaist laivu vai piestāt" class="interact secondary" data-i18n="boat_touch" data-i18n-aria-label="launch_or_dock_boat" id="touchBoat" type="button">⛵ LAIVA</button><button aria-label="Atvērt izgatavošanu" class="interact secondary" data-i18n="craft" data-i18n-aria-label="open_crafting" id="touchCraft" type="button">🧰 CRAFT</button><button aria-label="Novietot bloku" class="interact secondary" data-i18n="block" data-i18n-aria-label="place_block" id="touchPlace" type="button">🧱 BLOKS</button><button aria-label="Šaut ar loku" class="interact secondary" data-i18n="bow_touch" data-i18n-aria-label="shoot_bow" id="touchBow" type="button">🏹 LOKS</button><button aria-label="Lauzt novietotu bloku" class="interact secondary" data-i18n="break_touch" data-i18n-aria-label="break_placed_block" id="touchBreak" type="button">💥 LAUZT</button><div class="control-note" id="touchToolStatus">Aprīkots: Dimanta zobens ⚔️</div></div></section>
 </div>
 </div>
 <section class="bottom">
 <div class="panel"><h2 data-i18n="full_inventory">🎒 Pilnais inventārs</h2><div class="inventory" id="inventory"><div class="slot"><div class="ico">🪵</div><div class="qty">0</div><div class="name" data-i18n="wood">Koks</div></div><div class="slot"><div class="ico">🪨</div><div class="qty">0</div><div class="name" data-i18n="stone">Akmeņi</div></div><div class="slot"><div class="ico">⛓️</div><div class="qty">0</div><div class="name" data-i18n="iron_ore">Dzelzs rūda</div></div><div class="slot"><div class="ico">💎</div><div class="qty">0</div><div class="name" data-i18n="diamond">Dimants</div></div><div class="slot"><div class="ico">⚫</div><div class="qty">0</div><div class="name" data-i18n="coal">Ogles</div></div><div class="slot"><div class="ico">🍎</div><div class="qty">6</div><div class="name" data-i18n="apples">Āboli</div></div><div class="slot"><div class="ico">🔥</div><div class="qty">0</div><div class="name" data-i18n="torches">Lāpas</div></div><div class="slot"><div class="ico">🧱</div><div class="qty">1</div><div class="name" data-i18n="blocks">Bloki</div></div><div class="slot"><div class="ico">🧰</div><div class="qty">0</div><div class="name" data-i18n="crafting_table">Darbagalds</div></div><div class="slot"><div class="ico">🐟</div><div class="qty">0</div><div class="name" data-i18n="fish_3">Zivis</div></div><div class="slot"><div class="ico">🗡️</div><div class="qty">1</div><div class="name" data-i18n="wooden_sword">Koka zobens</div></div><div class="slot"><div class="ico">⚔️</div><div class="qty">1</div><div class="name" data-i18n="stone_sword">Akmeņu zobens</div></div><div class="slot"><div class="ico">🗡️</div><div class="qty">1</div><div class="name" data-i18n="iron_sword">Dzelzs zobens</div></div><div class="slot"><div class="ico">💎</div><div class="qty">1</div><div class="name" data-i18n="diamond_sword">Dimanta zobens</div></div></div><div class="hint desktop" data-i18n="press_1_for_the_axe_2">Ar <span class="key">1</span> izvēlies cirvi, ar <span class="key">2</span> cirtni, ar <span class="key">3</span> apēd ābolu. Ar <span class="key">C</span> atver izgatavošanu, bet pie novietota darbagalda nospied <span class="key">E</span>. Ar peli pieskaries resursam spēlētāja tuvumā.</div></div>
-<div class="panel"><h2 data-i18n="actions">🧰 Darbības</h2><div class="actions"><button class="btn gold" data-i18n="craft_torch" id="torchBtn">🔥 Izgatavot lāpu</button><button class="btn" data-i18n="place_block_2" id="buildBtn">🧱 Novietot bloku</button><button class="btn gold" data-i18n="crafting_c" id="craftBtn">🧰 Izgatavošana (C)</button><button class="btn secondary" data-i18n="eat_apple" id="eatBtn">🍎 Apēst ābolu</button><button class="btn secondary" data-i18n="switch_tool" id="toolBtn">🪓 Mainīt darbarīku</button><button class="btn gold" data-i18n="sword_2" id="swordBtn">⚔️ Zobens</button><button class="btn secondary" data-i18n="go_home" id="houseBtn">🏠 Iet mājā</button><button class="btn gold" data-i18n="chest_indoors" id="chestBtn">📦 Lāde (mājā)</button><button class="btn secondary" data-i18n="bed_indoors" id="sleepBtn">🛏️ Gulta (mājā)</button><button class="btn gold" data-i18n="fish_on_the_pier" id="fishBtn">🎣 Makšķerēt (uz laipas)</button></div><div class="hint" data-i18n="controls_wasd_arrows_move_shift_run"><b>Vadība:</b> <span class="key">WASD</span> / bultiņas — kustība, <span class="key">Shift</span> — skriet, <span class="key">R</span> — atvērt somu, <span class="key">E</span> — rakt / izmantot, <span class="key">1</span>/<span class="key">2</span> — darbarīks, <span class="key">B</span> — novietot bloku, <span class="key">C</span> — izgatavošana, <span class="key">V</span> — novietot darbagaldu, <span class="key">F</span> — lāpa, <span class="key">3</span> — ābols, <span class="key">4</span> — izvilkt labāko zobenu, <span class="key">5</span>/<span class="key">6</span>/<span class="key">7</span> — izvēlēties akmens/dzelzs/dimanta zobenu, <span class="key">X</span> — uzbrukt ar izvilktu zobenu, <span class="key">E</span> vai <span class="key">Space</span> — uzbrukt / izmantot, <span class="key">G</span> — makšķerēt (stāvot uz laipas).</div></div>
+<div class="panel"><h2 data-i18n="actions">🧰 Darbības</h2><div class="actions"><button class="btn gold" data-i18n="craft_torch" id="torchBtn">🔥 Izgatavot lāpu</button><button class="btn" data-i18n="place_block_2" id="buildBtn">🧱 Novietot bloku</button><button class="btn gold" data-i18n="bow_btn" id="bowBtn">🏹 Loks (8)</button><button class="btn secondary" data-i18n="break_btn" id="breakBtn">💥 Lauzt bloku (Z)</button><button class="btn gold" data-i18n="crafting_c" id="craftBtn">🧰 Izgatavošana (C)</button><button class="btn secondary" data-i18n="eat_apple" id="eatBtn">🍎 Apēst ābolu</button><button class="btn secondary" data-i18n="switch_tool" id="toolBtn">🪓 Mainīt darbarīku</button><button class="btn gold" data-i18n="sword_2" id="swordBtn">⚔️ Zobens</button><button class="btn secondary" data-i18n="go_home" id="houseBtn">🏠 Iet mājā</button><button class="btn gold" data-i18n="chest_indoors" id="chestBtn">📦 Lāde (mājā)</button><button class="btn secondary" data-i18n="bed_indoors" id="sleepBtn">🛏️ Gulta (mājā)</button><button class="btn gold" data-i18n="fish_on_the_pier" id="fishBtn">🎣 Makšķerēt (uz laipas)</button><button class="btn gold" data-i18n="boat_btn" id="boatBtn">⛵ Laiva (L)</button></div><div class="hint" data-i18n="controls_wasd_arrows_move_shift_run"><b>Vadība:</b> <span class="key">WASD</span> / bultiņas — kustība, <span class="key">Shift</span> — skriet, <span class="key">R</span> — atvērt somu, <span class="key">E</span> — rakt / izmantot, <span class="key">1</span>/<span class="key">2</span> — darbarīks, <span class="key">B</span> — novietot bloku, <span class="key">C</span> — izgatavošana, <span class="key">V</span> — novietot darbagaldu, <span class="key">F</span> — lāpa, <span class="key">3</span> — ābols, <span class="key">4</span> — izvilkt labāko zobenu, <span class="key">5</span>/<span class="key">6</span>/<span class="key">7</span> — izvēlēties akmens/dzelzs/dimanta zobenu, <span class="key">X</span> — uzbrukt ar izvilktu zobenu, <span class="key">E</span> vai <span class="key">Space</span> — uzbrukt / izmantot, <span class="key">G</span> — makšķerēt (stāvot uz laipas).</div></div>
 </section>
 </main>
 <div class="footer" data-i18n="explore_a_huge_180_140_block">Izpēti milzīgu 180 × 140 bloku pasauli · atrodi tuksnesi, purvu, sniega laukus un akmeņu augstienes · aizsargājies pret zombijiem · saglabā progresu.</div>
@@ -629,7 +630,7 @@ html:fullscreen .game-viewport canvas,html:-webkit-full-screen .game-viewport ca
 <div class="title-screen" id="titleScreen" role="dialog" aria-modal="true" aria-labelledby="titleHeading">
 <div class="title-snow"></div>
 <div class="title-card">
-<div class="title-logo">⛏️</div>
+<div class="title-logo"><img class="app-icon" src="icon.png" alt="" draggable="false" onload="this.parentNode.classList.add('has-icon')" onerror="this.replaceWith(document.createTextNode('⛏️'))"></div>
 <h1 data-i18n="block_world" id="titleHeading">Bloku pasaule</h1>
 <p class="title-tag" data-i18n="title_tagline">Izpēti, būvē, makšķerē un cīnies — savā bloku pasaulē.</p>
 <div class="title-panel" id="tpMain">
@@ -643,6 +644,7 @@ html:fullscreen .game-viewport canvas,html:-webkit-full-screen .game-viewport ca
 <div class="title-sub" data-i18n="new_world_heading">Jauna pasaule</div>
 <label><span data-i18n="world_name">Pasaules nosaukums</span><input id="tWorldName" maxlength="24" autocomplete="off"/></label>
 <label><span data-i18n="world_seed">Pasaules sēkla</span><div class="title-row"><input data-i18n-placeholder="seed_placeholder" id="tSeed" maxlength="32" placeholder="" autocomplete="off"/><button class="btn secondary" data-i18n="random_seed" id="tRandom" type="button">🎲</button></div></label>
+<label class="gen-check"><input type="checkbox" id="tGen2" checked/><span data-i18n="new_worldgen_label">Salas un biomi</span></label>
 <button class="btn gold title-btn" data-i18n="create_world" id="tCreate" type="button">🌱 Jauna pasaule</button>
 <p class="title-hint" data-i18n="seed_help"></p>
 <button class="btn secondary" data-i18n="back" id="tBackS" type="button">← Atpakaļ</button>
@@ -775,17 +777,33 @@ body{height:100vh;height:100dvh;padding:0!important}
 .world-card small{display:block;color:#9fb0a8;font-size:11px;margin-top:2px}
 .world-card .btn{padding:7px 10px;font-size:12px}
 .world-empty{font-size:12px;color:#9fb0a8;padding:4px 2px}
-</style><script>
+</style><style id="v4css">
+.chat-panel{position:absolute;z-index:7;left:8px;bottom:62px;width:min(330px,46%);display:flex;flex-direction:column;gap:4px;font:12px/1.3 system-ui,sans-serif;pointer-events:none}
+.chat-panel[hidden]{display:none}
+.chat-log{max-height:150px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+.chat-panel.open .chat-log{overflow-y:auto;pointer-events:auto;max-height:190px;justify-content:flex-start}
+.chat-log .m{background:rgba(10,18,14,.7);color:#f4f1d8;padding:3px 7px;border-radius:5px;word-break:break-word;flex:none}
+.chat-log .m b{color:#ffe18a}.chat-log .m.me b{color:#9fe0b0}.chat-log .m.sys{color:#b9cbd4;font-style:italic}
+.chat-log .m.old{display:none}.chat-panel.open .chat-log .m.old{display:block}
+.chat-form{display:flex;gap:4px;pointer-events:auto}
+.chat-form input{flex:1;min-width:0;padding:6px 8px;border-radius:6px;border:1px solid #587b62;background:rgba(10,18,14,.72);color:#fff;font:12px system-ui}
+.chat-form input:focus{outline:2px solid #ffe18a;background:rgba(10,18,14,.92)}
+.chat-form button{padding:5px 10px;font-size:12px}
+@media(max-width:700px){.chat-panel{width:54%;bottom:46px}}
+.game-area>.mobile-controls #touchBoat{background:linear-gradient(180deg,#3d8fc4,#24618f);border-color:#a9dcf2}.game-area>.mobile-controls #touchBoat.ready{outline:2px solid #ffe18a;filter:brightness(1.2)}
+.title-panel label.gen-check{flex-direction:row;align-items:center;gap:8px;cursor:pointer;font-size:13px}.title-panel label.gen-check input{width:auto;padding:0;margin:0}
+</style><style>.logo.has-icon,.title-logo.has-icon{background:none!important;border:0!important;box-shadow:none!important;padding:0;overflow:hidden}.app-icon{display:block;width:100%;height:100%;object-fit:contain;image-rendering:auto;-webkit-user-drag:none;user-select:none}</style><script>
 window.__startGame=(opts)=>{
 'use strict';
 opts=opts||{};
 const worldSeed=(opts.seed>>>0)||0,seedLabel=String(opts.seedLabel??'0'),gameMode=opts.mode==='mp'?'mp':'sp';
-const SAVE_KEY=gameMode==='mp'?'blokuPasauleSave:mp:'+opts.room+':'+seedLabel:(opts.saveKey||'blokuPasauleSave');
+const worldGen=opts.worldGen===2?2:1; // 1 = klasiskā ziemas pasaule (ver3/ver4), 2 = salas un biomi (ver5)
+const SAVE_KEY=gameMode==='mp'?'blokuPasauleSave:mp:'+opts.room+':'+seedLabel+(worldGen===2?':g2':''):(opts.saveKey||'blokuPasauleSave');
 function touchWorldMeta(){if(gameMode!=='sp'||!opts.worldId)return;try{const l=JSON.parse(localStorage.getItem('blokuWorlds')||'[]'),w=l.find(x=>x.id===opts.worldId);if(w){w.day=day;w.last=Date.now();localStorage.setItem('blokuWorlds',JSON.stringify(l))}}catch(_){}}
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
 let W=canvas.width,H=canvas.height;const T=32,MAPW=180,MAPH=140;
 let hurtFlash=0,fxLast=performance.now();const fx=[],floats=[];
-const FXCOL={tree:['#8f603c','#3f8064','#f4fbff','#2b6650'],rock:['#9aa8b0','#cfd9de','#6f7d86'],coal:['#2a2e33','#59616a','#9aa8b0'],ironOre:['#c9a27a','#e6cfb0','#8e6b4a'],diamondOre:['#6ff0e8','#d8fffb','#23bfc5'],berry:['#d9534f','#f08a7e','#3f8064'],hit:['#8f2f2a','#d85a55','#f0a090']};
+const FXCOL={tree:['#8f603c','#3f8064','#f4fbff','#2b6650'],rock:['#9aa8b0','#cfd9de','#6f7d86'],coal:['#2a2e33','#59616a','#9aa8b0'],ironOre:['#c9a27a','#e6cfb0','#8e6b4a'],diamondOre:['#6ff0e8','#d8fffb','#23bfc5'],berry:['#d9534f','#f08a7e','#3f8064'],hit:['#8f2f2a','#d85a55','#f0a090'],water:['#e9f7fb','#9fd3e8','#ffffff']};
 const gameViewport=document.querySelector('.game-viewport');
 function resizeGameCanvas(){
   const rect=gameViewport.getBoundingClientRect();
@@ -805,13 +823,13 @@ let player={x:22.5,y:25.5,faceX:0,faceY:-1,hp:10,food:10};
 let respawnInvulnerability=0,playerHitCooldown=0;
 let mapShown=false,mapRefreshTimer=0,autosaveTimer=0;
 let zombies=[],zombieSpawnTimer=0,swordSwing=0,pruneTimer=0;
-let inv={wood:2,stone:0,iron:0,diamond:0,coal:0,apple:2,torch:0,block:0,craftingTable:0,fish:0,woodSword:1,stoneSword:1,ironSword:1,diamondSword:1};
+let inv={wood:2,stone:0,iron:0,diamond:0,coal:0,apple:2,torch:0,block:0,craftingTable:0,fish:0,woodSword:1,stoneSword:1,ironSword:1,diamondSword:1,bow:1,arrow:12,boat:0};
 // Sākuma krājumi lādē; tos var pārvietot uz somu un atpakaļ.
-const defaultChest={wood:5,stone:3,iron:0,diamond:0,coal:2,apple:1,torch:0,block:0,craftingTable:0,fish:0,woodSword:0,stoneSword:0,ironSword:0,diamondSword:0};
+const defaultChest={wood:5,stone:3,iron:0,diamond:0,coal:2,apple:1,torch:0,block:0,craftingTable:0,fish:0,woodSword:0,stoneSword:0,ironSword:0,diamondSword:0,bow:0,arrow:0,boat:0};
 let chest={...defaultChest};
 let storageMode='bag',chestOpen=false;
 const bagCraftGrid=[null,null,null,null];
-const defaultBagSlots=['wood','stone','coal','apple','torch','block','woodSword','axe','pick','craftingTable','fish','stoneSword','iron','diamond','ironSword','diamondSword'];
+const defaultBagSlots=['wood','stone','bow','apple','torch','block','woodSword','axe','pick','coal','craftingTable','fish','stoneSword','iron','diamond','ironSword','diamondSword','arrow','boat'];
 let bagSlots=[...defaultBagSlots],bagSelectedSlot=null;
 let selected='axe',dayTicks=0,day=1,toastTimer=0,saveMessage='',insideHouse=false,fishingTimer=0;
 const swordTools=['diamondSword','ironSword','stoneSword','woodSword'];
@@ -836,17 +854,40 @@ const homeMusicButton=document.getElementById('homeMusicButton');
 let homeMusicEnabled=true;
 try{homeMusicEnabled=localStorage.getItem('blokuPasauleMusic')!=='off'}catch(_){}
 // Ziemas melodija tiek ģenerēta pārlūkā (Web Audio), tāpēc tā darbojas arī online bez atsevišķa mūzikas faila.
-const homeMusic=createWinterMusic();
-function createWinterMusic(){
+// Sezonu mūzika (v4): katram gadalaikam sava melodija. Gadalaiks mainās ik pēc 7 dienām: ziema → pavasaris → vasara → rudens.
+const SEASONS=['winter','spring','summer','autumn'],SEASON_DAYS=7;
+const seasonOf=d=>SEASONS[Math.floor(((Number(d)||1)-1)/SEASON_DAYS)%4];
+const SEASON_ICON={winter:'❄️',spring:'🌸',summer:'☀️',autumn:'🍂'};
+let lastSeason=seasonOf(1);
+// Katra tēma: tempo, pamattoņa viļņa forma, akordi [basa nots, pad nots] un takts (3 dalījumi) ar melodiju [nots, ilgums].
+const MUSIC_THEMES={
+  winter:{bpm:92,wave:'sine',
+    chords:{Am:[45,[57,60,64]],F:[41,[53,57,60]],C:[48,[55,60,64]],G:[43,[55,59,62]],E:[40,[56,59,64]],Em:[40,[55,59,64]],Dm:[38,[53,57,62]]},
+    bars:[['Am',[[69,1],[72,1],[76,1]]],['F',[[77,2],[76,1]]],['C',[[76,1],[74,1],[72,1]]],['G',[[74,2],[71,1]]],
+      ['Am',[[69,1],[72,1],[76,1]]],['F',[[81,2],[79,1]]],['E',[[76,1],[74,1],[68,1]]],['Am',[[69,3]]],
+      ['F',[[72,1],[77,1],[81,1]]],['G',[[79,2],[74,1]]],['Em',[[76,1],[79,1],[83,1]]],['Am',[[81,2],[76,1]]],
+      ['Dm',[[77,1],[76,1],[74,1]]],['G',[[74,1],[71,1],[67,1]]],['C',[[72,1],[76,1],[79,1]]],['E',[[71,2],[68,1]]]]},
+  spring:{bpm:104,wave:'triangle',
+    chords:{C:[48,[55,60,64]],G:[43,[55,59,62]],Am:[45,[57,60,64]],F:[41,[53,57,60]],Dm:[38,[53,57,62]]},
+    bars:[['C',[[72,1],[76,1],[79,1]]],['G',[[83,1],[79,1],[74,1]]],['Am',[[76,1],[72,1],[69,1]]],['F',[[77,2],[74,1]]],
+      ['C',[[79,1],[76,1],[72,1]]],['Dm',[[77,1],[74,1],[69,1]]],['G',[[71,1],[74,1],[79,1]]],['C',[[84,2],[79,1]]],
+      ['F',[[77,1],[81,1],[84,1]]],['C',[[83,1],[79,1],[76,1]]],['Dm',[[74,1],[77,1],[81,1]]],['G',[[79,2],[74,1]]]]},
+  summer:{bpm:120,wave:'triangle',
+    chords:{G:[43,[55,59,62]],D:[38,[54,57,62]],Em:[40,[55,59,64]],C:[48,[55,60,64]]},
+    bars:[['G',[[79,1],[83,1],[86,1]]],['D',[[85,2],[81,1]]],['Em',[[83,1],[79,1],[76,1]]],['C',[[79,1],[84,1],[88,1]]],
+      ['G',[[86,1],[83,1],[79,1]]],['D',[[81,1],[85,1],[88,1]]],['Em',[[86,2],[83,1]]],['C',[[84,1],[79,1],[76,1]]],
+      ['G',[[74,1],[79,1],[83,1]]],['D',[[81,2],[78,1]]],['C',[[84,1],[83,1],[79,1]]],['G',[[79,3]]]]},
+  autumn:{bpm:76,wave:'sine',
+    chords:{Dm:[38,[53,57,62]],Bb:[34,[50,53,58]],F:[41,[53,57,60]],C:[48,[55,60,64]],Gm:[43,[55,58,62]],A:[45,[57,61,64]]},
+    bars:[['Dm',[[74,2],[77,1]]],['Bb',[[74,1],[72,1],[70,1]]],['F',[[72,2],[69,1]]],['C',[[67,1],[72,1],[76,1]]],
+      ['Dm',[[77,2],[74,1]]],['Gm',[[70,1],[74,1],[79,1]]],['A',[[76,1],[73,1],[69,1]]],['Dm',[[74,3]]],
+      ['Bb',[[70,1],[74,1],[77,1]]],['F',[[76,2],[72,1]]],['Gm',[[74,1],[70,1],[67,1]]],['A',[[73,2],[69,1]]]]}
+};
+let sharedAC=null;
+function createMusic(theme){
   const AC=window.AudioContext||window.webkitAudioContext;
-  const BEAT=60/92;
-  const chords={Am:[45,[57,60,64]],F:[41,[53,57,60]],C:[48,[55,60,64]],G:[43,[55,59,62]],E:[40,[56,59,64]],Em:[40,[55,59,64]],Dm:[38,[53,57,62]]};
-  const bars=[
-    ['Am',[[69,1],[72,1],[76,1]]],['F',[[77,2],[76,1]]],['C',[[76,1],[74,1],[72,1]]],['G',[[74,2],[71,1]]],
-    ['Am',[[69,1],[72,1],[76,1]]],['F',[[81,2],[79,1]]],['E',[[76,1],[74,1],[68,1]]],['Am',[[69,3]]],
-    ['F',[[72,1],[77,1],[81,1]]],['G',[[79,2],[74,1]]],['Em',[[76,1],[79,1],[83,1]]],['Am',[[81,2],[76,1]]],
-    ['Dm',[[77,1],[76,1],[74,1]]],['G',[[74,1],[71,1],[67,1]]],['C',[[72,1],[76,1],[79,1]]],['E',[[71,2],[68,1]]]
-  ];
+  const BEAT=60/theme.bpm;
+  const chords=theme.chords,bars=theme.bars;
   const events=[];
   bars.forEach(([name,mel],i)=>{
     const bar=i*3,[root,pad]=chords[name];
@@ -860,7 +901,8 @@ function createWinterMusic(){
   const hz=m=>440*2**((m-69)/12);
   const emit=type=>listeners[type].forEach(fn=>{try{fn()}catch(_){}});
   function setup(){
-    ac=new AC();
+    if(!sharedAC)sharedAC=new AC();   // viens AudioContext visām sezonām (pārlūki ierobežo to skaitu)
+    ac=sharedAC;
     master=ac.createGain();master.gain.value=.55;
     const delay=ac.createDelay(1),feedback=ac.createGain(),wet=ac.createGain();
     delay.delayTime.value=BEAT*.75;feedback.gain.value=.28;wet.gain.value=.22;
@@ -876,7 +918,7 @@ function createWinterMusic(){
     const out=session;
     if(ev.kind==='bell'){
       const f=hz(ev.note),end=time+ev.dur*BEAT+1.4;
-      voice('sine',f,time,.2,.008,end,out);voice('sine',f*2,time,.05,.005,time+.9,out);voice('sine',f*3.01,time,.025,.004,time+.4,out);
+      voice(theme.wave,f,time,theme.wave==='sine'?.2:.14,.008,end,out);voice('sine',f*2,time,.05,.005,time+.9,out);voice('sine',f*3.01,time,.025,.004,time+.4,out);
     }else if(ev.kind==='bass'){
       voice('sine',hz(ev.note),time,ev.soft?.06:.13,.02,time+ev.dur*BEAT,out);
     }else{
@@ -902,6 +944,7 @@ function createWinterMusic(){
   }
   return{
     get paused(){return!playing},
+    get wanted(){return wanted},
     addEventListener(type,fn){if(listeners[type])listeners[type].push(fn)},
     play(){
       if(!AC)return Promise.reject(new Error(t('web_audio_is_not_available')));
@@ -918,11 +961,28 @@ function createWinterMusic(){
       playing=false;clearInterval(timer);timer=null;
       const old=session;session=null;
       old.gain.cancelScheduledValues(ac.currentTime);old.gain.setTargetAtTime(0,ac.currentTime,.08);
-      setTimeout(()=>{try{old.disconnect()}catch(_){}if(!wanted&&ac.state==='running')ac.suspend().catch(()=>{});},600);
+      // Kopīgo kontekstu apturam tikai tad, ja neviena sezona vairs nevēlas skanēt.
+      setTimeout(()=>{try{old.disconnect()}catch(_){}if(SEASONS.every(k=>!seasonMusic[k].wanted)&&ac.state==='running')ac.suspend().catch(()=>{});},600);
       emit('pause');
     },
     restart(){idx=0}
   };
+}
+const seasonMusic={};SEASONS.forEach(k=>{seasonMusic[k]=createMusic(MUSIC_THEMES[k])});
+let activeSeason=null;
+// homeMusic izskatās pēc viena atskaņotāja, bet vienmēr atskaņo pašreizējā gadalaika melodiju.
+const homeMusic={
+  get paused(){return SEASONS.every(k=>seasonMusic[k].paused)},
+  addEventListener(type,fn){SEASONS.forEach(k=>seasonMusic[k].addEventListener(type,fn))},
+  play(){const k=seasonOf(day);SEASONS.forEach(o=>{if(o!==k)seasonMusic[o].pause()});activeSeason=k;return seasonMusic[k].play()},
+  pause(){SEASONS.forEach(k=>seasonMusic[k].pause())},
+  restart(){SEASONS.forEach(k=>seasonMusic[k].restart())}
+};
+// Izsauc, kad mainās diena: paziņo par jaunu gadalaiku un, ja mājā skan mūzika, pārslēdz melodiju.
+function checkSeason(){
+  const k=seasonOf(day);if(k===lastSeason)return;
+  lastSeason=k;showToast(t('season_arrived',[SEASON_ICON[k]+' '+t('season_'+k)]));
+  if(insideHouse&&homeMusicEnabled&&!homeMusic.paused)homeMusic.play().catch(()=>{});
 }
 // Koka laipa pie neliela dīķa netālu no sākuma mājas.
 const pier={x1:31,x2:33,y1:13,y2:25,platformX1:30,platformX2:34,platformY1:12,platformY2:14};
@@ -930,7 +990,7 @@ function isPierTile(x,y){return (x>=pier.x1&&x<=pier.x2&&y>=pier.y1&&y<=pier.y2)
 function isOnFishingPier(){const x=Math.floor(player.x),y=Math.floor(player.y);return !insideHouse&&((x>=31&&x<=33&&y>=13&&y<=24)||(x>=30&&x<=34&&y>=12&&y<=14))}
 function isInDesert(){const x=Math.floor(player.x),y=Math.floor(player.y);return !insideHouse&&tileAt(x,y)==='desert'}
 function biomeAtPlayer(){return insideHouse?'house':(tileAt(Math.floor(player.x),Math.floor(player.y))||'grass')}
-const itemInfo={wood:['🪵',t('wood')],stone:['🪨',t('stone')],iron:['⛓️',t('iron_ore')],diamond:['💎',t('diamond')],coal:['⚫',t('coal')],apple:['🍎',t('apples')],torch:['🔥',t('torches')],block:['🧱',t('blocks')],craftingTable:['🧰',t('crafting_table')],axe:['🪓',t('axe_2')],pick:['⛏️',t('pickaxe_2')],fish:['🐟',t('fish_3')],woodSword:['🗡️',t('wooden_sword')],stoneSword:['⚔️',t('stone_sword')],ironSword:['🗡️',t('iron_sword')],diamondSword:['💎',t('diamond_sword')]};
+const itemInfo={wood:['🪵',t('wood')],stone:['🪨',t('stone')],iron:['⛓️',t('iron_ore')],diamond:['💎',t('diamond')],coal:['⚫',t('coal')],apple:['🍎',t('apples')],torch:['🔥',t('torches')],block:['🧱',t('blocks')],craftingTable:['🧰',t('crafting_table')],axe:['🪓',t('axe_2')],pick:['⛏️',t('pickaxe_2')],fish:['🐟',t('fish_3')],bow:['🏹',t('bow')],arrow:['➳',t('arrows')],boat:['⛵',t('boat')],woodSword:['🗡️',t('wooden_sword')],stoneSword:['⚔️',t('stone_sword')],ironSword:['🗡️',t('iron_sword')],diamondSword:['💎',t('diamond_sword')]};
 function randSeed(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 const rnd=randSeed((73421^worldSeed)>>>0);
 // Seed 0 reproduces the original world exactly; other seeds shift the big biomes around.
@@ -941,7 +1001,7 @@ const miniMapCanvas=document.getElementById('miniMap');
 const miniMapCtx=miniMapCanvas.getContext('2d');
 function renderMiniMap(){
   if(!miniMapCtx)return;
-  const colors={grass:'#dfe9ef',water:'#3577a0',sand:'#c3cccf',desert:'#ece5d2',snow:'#f7fbfd',stoneground:'#8e9aa2',swamp:'#a9bdbb',floor:'#a87945',woodblock:'#9a673d'};
+  const colors=worldGen===2?MINI2:{grass:'#dfe9ef',water:'#3577a0',sand:'#c3cccf',desert:'#ece5d2',snow:'#f7fbfd',stoneground:'#8e9aa2',swamp:'#a9bdbb',floor:'#a87945',woodblock:'#9a673d'};
   const ox=Math.floor(player.x)-90,oy=Math.floor(player.y)-70;
   miniMapCtx.clearRect(0,0,miniMapCanvas.width,miniMapCanvas.height);
   for(let y=0;y<140;y++)for(let x=0;x<180;x++){
@@ -954,7 +1014,7 @@ function renderMiniMap(){
   miniMapCtx.fillStyle='#fff';miniMapCtx.beginPath();miniMapCtx.arc((player.x-ox)*2,(player.y-oy)*2,5,0,Math.PI*2);miniMapCtx.fill();
   miniMapCtx.strokeStyle='#14251b';miniMapCtx.lineWidth=2;miniMapCtx.stroke();
   const mx=Math.floor(player.x),my=Math.floor(player.y);
-  const biome=insideHouse?t('in_the_house'):({desert:t('snow_dunes'),snow:t('snowfields'),stoneground:t('frosted_highlands'),swamp:t('frozen_swamp'),water:t('icy_water'),sand:t('frozen_shore')}[tileAt(mx,my)]||t('winter_forest'));
+  const biome=insideHouse?t('in_the_house'):worldGen===2?t('biome_'+(tileAt(mx,my)||'plains')):({desert:t('snow_dunes'),snow:t('snowfields'),stoneground:t('frosted_highlands'),swamp:t('frozen_swamp'),water:t('icy_water'),sand:t('frozen_shore')}[tileAt(mx,my)]||t('winter_forest'));
   document.getElementById('mapCoords').textContent=`X ${mx} · Y ${my} · ${biome}`;
 }
 function toggleMiniMap(force){
@@ -971,7 +1031,7 @@ document.getElementById('mapCloseBtn').addEventListener('click',()=>toggleMiniMa
 const CH=16,chunks=new Map(),depleted=new Set(),damaged=new Map();
 const fixedNodes=new Map([[25,25,'tree'],[28,23,'tree'],[29,23,'tree'],[28,28,'rock'],[31,27,'rock'],[33,28,'coal'],[15,27,'tree'],[13,23,'berry'],[27,31,'tree']].map(([x,y,t])=>[key(x,y),t]));
 const nodeHp={tree:3,rock:3,coal:3,ironOre:4,diamondOre:5,berry:1};
-function genTile(x,y){
+function genTile1(x,y){
   if(x>=house.x&&x<house.x+house.w&&y>=house.y&&y<house.y+house.h)return 'floor';
   const d1=Math.hypot((x-43)*1.1,y-14),d2=Math.hypot(x-9,y-39),d3=Math.hypot((x-32)*1.05,y-18);
   if(d1<5.4||d2<4.2||d3<4.4)return 'water';
@@ -994,7 +1054,7 @@ function genTile(x,y){
   if(b==='grass'&&(d1<7||d2<5.4||d3<5.8))return 'sand';
   return b;
 }
-function genNode(x,y,tile){
+function genNode1(x,y,tile){
   const fk=fixedNodes.get(key(x,y));
   if(fk)return {type:fk,hp:nodeHp[fk],max:nodeHp[fk]};
   if(Math.abs(x-22)<6&&Math.abs(y-22)<6)return null;
@@ -1009,6 +1069,95 @@ function genNode(x,y,tile){
   else if(r<.16&&tile!=='snow')type='berry';
   return type?{type,hp:nodeHp[type],max:nodeHp[type]}:null;
 }
+// ---------- v5: salas un biomi (worldGen 2). worldGen 1 = klasiskā ziemas pasaule, nemainīta. ----------
+const ISLAND_SCALE=40,SEA_LEVEL=.56,FALLOFF_START=26,SPAWN_ISLAND_R=46,DEEP_MARGIN=.14,BEACH_WIDTH=.03;
+const clamp01=v=>v<0?0:v>1?1:v;
+const isWaterTile=tl=>tl==='water'||tl==='deepwater';
+// Viena vieta, kur rediģēt biomus: kokus/akmeņus/rūdu iespējamība (kumulatīvi pēc kārtas), minikartes krāsa un laikapstākļi.
+const BIOMES={
+  plains:    {mini:'#8ec35e',zombies:true,nodes:[['tree',.03],['rock',.03],['coal',.012],['berry',.03]]},
+  forest:    {mini:'#4f9a46',zombies:true,nodes:[['tree',.15],['rock',.025],['coal',.012],['berry',.02]]},
+  taiga:     {mini:'#6c8f78',zombies:true,nodes:[['tree',.11],['rock',.035],['coal',.015],['berry',.01]]},
+  tundra:    {mini:'#c3d2cb',zombies:true,nodes:[['tree',.016],['rock',.05],['coal',.02],['berry',.005]]},
+  snowforest:{mini:'#dcebf0',zombies:true,nodes:[['tree',.14],['rock',.03],['coal',.015]]},
+  desert:    {mini:'#e8d391',zombies:true,nodes:[['tree',.009],['rock',.05],['coal',.015]]},
+  savanna:   {mini:'#c5b45e',zombies:true,nodes:[['tree',.032],['rock',.04],['coal',.015],['berry',.015]]},
+  jungle:    {mini:'#2f7d37',zombies:true,rain:.55,nodes:[['tree',.17],['rock',.03],['coal',.012],['berry',.045]]},
+  swamp:     {mini:'#58724a',zombies:true,rain:.7,nodes:[['tree',.06],['rock',.02],['coal',.01],['berry',.03]]},
+  mountains: {mini:'#8c969c',zombies:true,nodes:[['tree',.02],['rock',.09],['coal',.04],['ironOre',.03],['diamondOre',.004]]},
+  sand:      {mini:'#e7d7a2',zombies:true,nodes:[['tree',.015],['rock',.015]]},
+};
+// Sniega segums: aukstajos biomos vienmēr, mērenajos — tikai ziemā.
+const SNOW_BASE={tundra:.85,taiga:.45,snowforest:1,mountains:.3};
+const SNOW_WINTER={plains:1,forest:1,taiga:1,tundra:1,snowforest:1,mountains:.85,swamp:.55,sand:.25};
+let curSeason='winter';
+function snowLevel(tl){if(worldGen===1)return 1;return curSeason==='winter'?(SNOW_WINTER[tl]||0):(SNOW_BASE[tl]||0)}
+function landValue(x,y,sd){
+  let v=vn(x/ISLAND_SCALE,y/ISLAND_SCALE,501)*.35+vn(x/19,y/19,502)*.35+vn(x/8,y/8,503)*.30;
+  v=.5+(v-.5)*2.3;
+  return v+clamp01(1-(sd-FALLOFF_START)/(SPAWN_ISLAND_R-FALLOFF_START))*.5;
+}
+// Klimats: temperatūra + mitrums (Vitakera tabula) + augstums kalniem. Pie sākuma punkta klimats tiek pastūmts uz mērenu pļavu.
+function biomeAt2(x,y,sd){
+  const k=clamp01((sd-14)/30),j=(noise(x,y,81)-.5)*.05;
+  let Tm=.5+(vn(x/95,y/95,601)*.7+vn(x/33,y/33,604)*.3-.5)*1.5+j;
+  let Hm=.5+(vn(x/80,y/80,602)*.7+vn(x/29,y/29,605)*.3-.5)*1.5+j;
+  let E=vn(x/60,y/60,603)*.75+vn(x/17,y/17,606)*.25;
+  Tm=.5*(1-k)+Tm*k;Hm=.34*(1-k)+Hm*k;E=.25*(1-k)+E*k;
+  if(E>.67)return 'mountains';
+  const cold=Tm<.38,hot=Tm>.62,dry=Hm<.38,wet=Hm>.62;
+  return cold?(dry?'tundra':wet?'snowforest':'taiga'):hot?(dry?'desert':wet?'jungle':'savanna'):(dry?'plains':wet?'swamp':'forest');
+}
+function genTile2(x,y){
+  if(x>=house.x&&x<house.x+house.w&&y>=house.y&&y<house.y+house.h)return 'floor';
+  const d1=Math.hypot((x-43)*1.1,y-14),d2=Math.hypot(x-9,y-39),d3=Math.hypot((x-32)*1.05,y-18);
+  if(d1<5.4||d2<4.2||d3<4.4)return 'water';
+  const sd=Math.hypot(x-22,y-22);
+  // Sākuma sala vienmēr ir sauszeme: māja, laipa un fiksētie koki nekad nenonāk zem ūdens.
+  const forced=sd<FALLOFF_START+(vn(x/9,y/9,71)-.5)*6;
+  const lv=forced?9:landValue(x,y,sd);
+  if(lv<SEA_LEVEL)return lv<SEA_LEVEL-DEEP_MARGIN?'deepwater':'water';
+  if(lv<SEA_LEVEL+BEACH_WIDTH)return 'sand';
+  const b=biomeAt2(x,y,sd);
+  if(sd>24){
+    const L=vn(x/13,y/13,21);
+    if(L>.8&&lv>SEA_LEVEL+.15&&b!=='mountains')return 'water';
+    if(b==='swamp'&&noise(x,y,222)>.93)return 'water';
+    if(b==='desert'){const O=vn(x/9,y/9,23);if(O>.82)return 'water';if(O>.77)return 'sand'}
+  }
+  if(d1<7||d2<5.4||d3<5.8)return 'sand';
+  return b;
+}
+function genNode2(x,y,tile){
+  const fk=fixedNodes.get(key(x,y));
+  if(fk)return {type:fk,hp:nodeHp[fk],max:nodeHp[fk]};
+  if(Math.abs(x-22)<6&&Math.abs(y-22)<6)return null;
+  if(isPierTile(x,y))return null;
+  const B=BIOMES[tile];if(!B)return null;
+  const r=noise(x,y,300);let acc=0;
+  for(const [type,p] of B.nodes){acc+=p;if(r<acc)return {type,hp:nodeHp[type],max:nodeHp[type]}}
+  return null;
+}
+// Zombiji drīkst parādīties tikai uz tās sauszemes, kuru spēlētājs var sasniegt kājām (ierobežota aplūkošana plašumā).
+function landReach(px,py,R){
+  const S=2*R+1,ox=px-R,oy=py-R,seen=new Uint8Array(S*S),q=[];
+  const ok=(x,y)=>{const tl=tileAt(x,y);return isPierTile(x,y)||(tl&&!isWaterTile(tl)&&tl!=='floor')};
+  if(!ok(px,py))return null;
+  seen[R*S+R]=1;q.push(px,py);
+  for(let h=0;h<q.length;h+=2){
+    const x=q[h],y=q[h+1];
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+dx,ny=y+dy,ix=nx-ox,iy=ny-oy;
+      if(ix<0||iy<0||ix>=S||iy>=S||seen[iy*S+ix])continue;
+      seen[iy*S+ix]=1;if(ok(nx,ny))q.push(nx,ny);
+    }
+  }
+  const reached=new Uint8Array(S*S);for(let h=0;h<q.length;h+=2)reached[(q[h+1]-oy)*S+(q[h]-ox)]=1;
+  return (x,y)=>{const ix=x-ox,iy=y-oy;return ix>=0&&iy>=0&&ix<S&&iy<S&&reached[iy*S+ix]===1};
+}
+function genTile(x,y){return worldGen===2?genTile2(x,y):genTile1(x,y)}
+function genNode(x,y,tile){return worldGen===2?genNode2(x,y,tile):genNode1(x,y,tile)}
+
 function genChunk(cx,cy){
   const arr=new Array(CH*CH);
   for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){
@@ -1043,10 +1192,14 @@ function pruneChunks(){
 function ensureOreDeposits(){}
 const LAND_FOR_ZOMBIES=['grass','sand','desert','snow','swamp','stoneground'];
 function trySpawnZombie(minD,maxD){
+  if(player.boating)return false;
+  const reach=worldGen===2?landReach(Math.floor(player.x),Math.floor(player.y),Math.ceil(maxD)+4):null;
+  if(worldGen===2&&!reach)return false;
   for(let i=0;i<20;i++){
     const a=rnd()*Math.PI*2,r=minD+rnd()*(maxD-minD);
     const x=Math.floor(player.x+Math.cos(a)*r),y=Math.floor(player.y+Math.sin(a)*r);
-    if(!LAND_FOR_ZOMBIES.includes(tileAt(x,y)))continue;
+    if(worldGen===2){const tl=tileAt(x,y);if(!(BIOMES[tl]&&BIOMES[tl].zombies)||!reach(x,y))continue}
+    else if(!LAND_FOR_ZOMBIES.includes(tileAt(x,y)))continue;
     if(zombieBlocked(x+.5,y+.5)||nodes.has(key(x,y))||placed.has(key(x,y))||isPierTile(x,y))continue;
     if(Math.hypot(x+.5-(house.x+2.5),y+.5-(house.y+house.h+.5))<22)continue;
     if(zombies.some(z=>Math.hypot(z.x-(x+.5),z.y-(y+.5))<6))continue;
@@ -1057,7 +1210,7 @@ function trySpawnZombie(minD,maxD){
 function spawnInitialZombies(){zombies=[];for(let i=0;i<10;i++)trySpawnZombie(16,45)}
 spawnInitialZombies();
 function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');toastTimer=2.2}
-function updateHud(){renderMinecraftMeters();document.getElementById('healthText').textContent=player.hp+'/10';document.getElementById('foodText').textContent=player.food+'/10';document.getElementById('healthBar').style.width=(player.hp*10)+'%';document.getElementById('foodBar').style.width=(player.food*10)+'%';let night=(dayTicks%1000)>700;document.getElementById('timeText').textContent=t(night?'time_night':'time_day',[day]);let dist=Math.hypot(player.x-21.5,player.y-24.5),biome=biomeAtPlayer();document.getElementById('statusText').textContent=insideHouse?t('in_the_house_2'):isOnFishingPier()?t('on_the_fishing_pier'):biome==='desert'?t('in_the_snow_dunes'):biome==='snow'?t('in_the_snowfields'):biome==='stoneground'?t('in_the_rocky_highlands'):biome==='swamp'?t('in_the_frozen_swamp'):dist<9?t('near_your_house'):dist<22?t('on_the_winter_forest_trails'):t('far_out_in_the_world');const ready=isNearChest(),bedReady=isNearBed(),fishingReady=isOnFishingPier();const tb=document.getElementById('touchChest'),db=document.getElementById('chestBtn'),ts=document.getElementById('touchSleep'),ds=document.getElementById('sleepBtn');if(tb){tb.classList.toggle('ready',ready);tb.textContent=ready?t('open_chest'):t('chest')}if(db)db.textContent=ready?t('open_chest_2'):t('chest_indoors');if(ts){ts.classList.toggle('ready',bedReady);ts.textContent=bedReady?t('sleep'):t('bed')}if(ds)ds.textContent=bedReady?t('sleep_in_bed'):t('bed_indoors');const tf=document.getElementById('touchFish'),df=document.getElementById('fishBtn');if(tf){tf.classList.toggle('ready',fishingReady);tf.textContent=fishingReady?t('fish'):t('rod')}if(df)df.textContent=fishingReady?t('fish_2'):t('fish_on_the_pier')}
+function updateHud(){renderMinecraftMeters();document.getElementById('healthText').textContent=player.hp+'/10';document.getElementById('foodText').textContent=player.food+'/10';document.getElementById('healthBar').style.width=(player.hp*10)+'%';document.getElementById('foodBar').style.width=(player.food*10)+'%';let night=(dayTicks%1000)>700;document.getElementById('timeText').textContent=SEASON_ICON[seasonOf(day)]+' '+t(night?'time_night':'time_day',[day]);let dist=Math.hypot(player.x-21.5,player.y-24.5),biome=biomeAtPlayer();document.getElementById('statusText').textContent=insideHouse?t('in_the_house_2'):isOnFishingPier()?t('on_the_fishing_pier'):biome==='desert'?t('in_the_snow_dunes'):biome==='snow'?t('in_the_snowfields'):biome==='stoneground'?t('in_the_rocky_highlands'):biome==='swamp'?t('in_the_frozen_swamp'):dist<9?t('near_your_house'):dist<22?t('on_the_winter_forest_trails'):t('far_out_in_the_world');if(worldGen===2)document.getElementById('statusText').textContent=statusV2(dist,biome);updateBoatUI();const ready=isNearChest(),bedReady=isNearBed(),fishingReady=isOnFishingPier();const tb=document.getElementById('touchChest'),db=document.getElementById('chestBtn'),ts=document.getElementById('touchSleep'),ds=document.getElementById('sleepBtn');if(tb){tb.classList.toggle('ready',ready);tb.textContent=ready?t('open_chest'):t('chest')}if(db)db.textContent=ready?t('open_chest_2'):t('chest_indoors');if(ts){ts.classList.toggle('ready',bedReady);ts.textContent=bedReady?t('sleep'):t('bed')}if(ds)ds.textContent=bedReady?t('sleep_in_bed'):t('bed_indoors');const tf=document.getElementById('touchFish'),df=document.getElementById('fishBtn');if(tf){tf.classList.toggle('ready',fishingReady);tf.textContent=fishingReady?t('fish'):t('rod')}if(df)df.textContent=fishingReady?t('fish_2'):t('fish_on_the_pier')}
 function renderHotbar(){
   const root=document.getElementById('mcHotbar');if(!root)return;
   root.innerHTML='';
@@ -1078,6 +1231,9 @@ function renderHotbar(){
       else if(id==='torch'){if((inv.torch||0)>0)showToast(t('a_torch_is_in_your_bag'));else craftTorch();}
       else if(id==='block'){if((inv.block||0)>0)placeBlock();else showToast(t('you_have_no_blocks_yet_open'));}
       else if(id==='craftingTable'){if((inv.craftingTable||0)>0)placeCraftingTable();else showToast(t('you_have_no_crafting_table_yet'));}
+      else if(id==='bow'){chooseTool('bow')}
+      else if(id==='arrow'){showToast(t('arrows_left',[count]))}
+      else if(id==='boat'){boatAction()}
       else if(isSwordTool(id)){if(count>0)chooseTool(id);else showToast(t('that_sword_isn_t_in_your'));}
       else if(count>0){showToast(t('selected')+name+' × '+count);}
       else{showToast(t('this_slot_is_empty_for_now'));}
@@ -1085,7 +1241,7 @@ function renderHotbar(){
     root.appendChild(slot);
   });
 }
-function renderInv(){const root=document.getElementById('inventory');const items=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','fish','woodSword','stoneSword','ironSword','diamondSword'];root.innerHTML='';items.forEach((id,i)=>{const [ico,name]=itemInfo[id];const el=document.createElement('div');el.className='slot';el.innerHTML=`<div class="ico">${ico}</div><div class="qty">${inv[id]}</div><div class="name">${name}</div>`;root.appendChild(el)});renderHotbar();}
+function renderInv(){const root=document.getElementById('inventory');const items=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','fish','woodSword','stoneSword','ironSword','diamondSword','bow','arrow','boat'];root.innerHTML='';items.forEach((id,i)=>{const [ico,name]=itemInfo[id];const el=document.createElement('div');el.className='slot';el.innerHTML=`<div class="ico">${ico}</div><div class="qty">${inv[id]}</div><div class="name">${name}</div>`;root.appendChild(el)});renderHotbar();}
 function renderMinecraftMeters(){
   const hearts=document.getElementById('mcHearts'),food=document.getElementById('mcFood');
   if(hearts&&hearts.dataset.value!==String(player.hp)){
@@ -1098,7 +1254,7 @@ function renderMinecraftMeters(){
   }
 }
 
-const storableItems=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','fish','woodSword','stoneSword','ironSword','diamondSword'];
+const storableItems=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','fish','woodSword','stoneSword','ironSword','diamondSword','bow','arrow','boat'];
 function isNearChest(){return insideHouse&&Math.hypot(player.x-(house.x+3.92),player.y-(house.y+.96))<1.75}
 const bedPosition={x:house.x+1.05,y:house.y+.95};
 function isNearBed(){return insideHouse&&Math.hypot(player.x-bedPosition.x,player.y-bedPosition.y)<1.25}
@@ -1114,6 +1270,9 @@ const craftRecipes={
   block:{name:t('wood_block'),icon:'🧱',cost:t('2_wood'),needs:{wood:2},gives:{block:1},desc:t('you_can_place_one_block_in')},
   craftingTable:{name:t('crafting_table'),icon:'🧰',cost:t('4_wood'),needs:{wood:4},gives:{craftingTable:1},desc:t('place_it_in_the_world_and')},
   torch:{name:t('torch'),icon:'🔥',cost:t('1_wood_1_coal'),needs:{wood:1,coal:1},gives:{torch:1},desc:t('useful_when_darkness_falls')},
+  bow:{name:t('bow'),icon:'🏹',cost:'',needs:{wood:3},gives:{bow:1},desc:t('bow_recipe_desc')},
+  arrow:{name:t('arrows'),icon:'➳',cost:'',needs:{wood:1,stone:1},gives:{arrow:4},desc:t('arrow_recipe_desc')},
+  boat:{name:t('boat'),icon:'⛵',cost:'',needs:{wood:6},gives:{boat:1},desc:t('boat_recipe_desc')},
 };
 function craftItem(id){
   const recipe=craftRecipes[id];if(!recipe)return;
@@ -1157,7 +1316,7 @@ function renderBagCraftingScreen(){
     const addButton=(id==='wood'||id==='coal')&&count>0?`<button type="button" class="mc-bag-add" data-bag-add="${id}" aria-label="${t('add_to_grid_named',[itemInfo[id][1]])}" title="${t('add_to_grid')}">＋</button>`:'';
     return `<div class="mc-bag-item-wrap"><button type="button" class="mc-bag-item${bagSelectedSlot===index?' move-selected':''}" data-bag-slot-index="${index}" draggable="true" aria-label="${t('bag_slot_aria',[index+1,itemInfo[id][1],count])}"><span>${icon}</span><span class="mc-count">${count||''}</span><span class="mc-item-name">${itemInfo[id][1]}</span></button>${addButton}</div>`;
   }).join('');
-  const equippedLabel=selected==='axe'?t('axe'):selected==='pick'?t('pickaxe'):isSwordTool()?itemInfo[selected][0]+' '+itemInfo[selected][1]:t('no_tool');
+  const equippedLabel=selected==='axe'?t('axe'):selected==='pick'?t('pickaxe'):isSwordTool()||selected==='bow'?itemInfo[selected][0]+' '+itemInfo[selected][1]:t('no_tool');
   return `<div class="mc-bag-top">
     <div class="mc-player-preview"><div class="mc-player-silhouette">🧍</div><div class="mc-player-caption">${t('player_2')}</div><div class="mc-equipped">${equippedLabel}</div></div>
     <section class="mc-crafting-panel" aria-label="${t('crafting_in_the_bag')}"><div class="mc-section-label">${t('crafting')}</div>
@@ -1224,7 +1383,7 @@ function openStorage(mode='bag'){
   storageMode=mode;chestOpen=mode==='chest';renderStorage();document.getElementById('storageModal').classList.add('open');stopAllMovement();
 }
 function closeStorage(){if(storageMode==='bag')returnBagCraftItems();bagSelectedSlot=null;document.getElementById('storageModal').classList.remove('open');chestOpen=false}
-function persistQuietly(){try{const data={version:13,seed:worldSeed,seedLabel,mode:gameMode,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,endless:1,depleted:[...depleted],damaged:[...damaged],placed:[...placed.entries()],zombies};localStorage.setItem(SAVE_KEY,JSON.stringify(data));touchWorldMeta()}catch(e){}}
+function persistQuietly(){try{const data={version:15,worldGen,seed:worldSeed,seedLabel,mode:gameMode,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,endless:1,depleted:[...depleted],damaged:[...damaged],placed:[...placed.entries()],zombies};localStorage.setItem(SAVE_KEY,JSON.stringify(data));touchWorldMeta()}catch(e){}}
 function transferItem(id,dir){if(!storableItems.includes(id))return;if(dir==='toChest'){if(inv[id]<=0)return;inv[id]--;chest[id]++}else{if(chest[id]<=0)return;chest[id]--;inv[id]++}renderInv();renderStorage();persistQuietly()}
 function transferAll(dir){storableItems.forEach(id=>{if(dir==='toChest'){chest[id]+=inv[id];inv[id]=0}else{inv[id]+=chest[id];chest[id]=0}});renderInv();renderStorage();persistQuietly();showToast(dir==='toChest'?t('everything_went_into_the_chest'):t('everything_taken_from_the_chest'))}
 // ZIEMAS PASAULE: visa karte ir sniegā — sniegoti meži, aizsaluši krasti, sniega kāpas un ledains purvs.
@@ -1235,6 +1394,7 @@ function vn(x,y,s){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*
 function snowShade(x,y){const k=vn(x/5,y/5,91)*.65+vn(x/2,y/2,92)*.35;return `rgb(${Math.round(212+k*28)},${Math.round(227+k*21)},${Math.round(237+k*14)})`}
 
 function drawTile(x,y,type,sx,sy){
+  if(worldGen===2&&type!=='floor'&&type!=='woodblock'){drawTile2(x,y,type,sx,sy);return}
   const variation=noise(x,y,2);
   ctx.fillStyle=type==='grass'?snowShade(x,y):tileColor(type);
   ctx.fillRect(sx,sy,T,T);
@@ -1306,10 +1466,265 @@ function drawTile(x,y,type,sx,sy){
     ctx.fillStyle='#75482d';ctx.fillRect(sx,sy+10,T,2);ctx.fillRect(sx,sy+22,T,2);
     ctx.fillStyle='#d5a36a';ctx.fillRect(sx+2,sy+3,T-4,2);ctx.fillRect(sx+3,sy+13,11,2);ctx.fillRect(sx+17,sy+25,12,2);
     ctx.fillStyle='#8c5c37';ctx.fillRect(sx+8,sy+17,2,2);ctx.fillRect(sx+25,sy+5,2,2);
-    if(type==='woodblock'){ctx.fillStyle='#f5fafc';ctx.fillRect(sx,sy,T,4);ctx.fillRect(sx+4,sy+4,6,2);ctx.fillRect(sx+19,sy+4,8,2);ctx.fillStyle='#cfe0e9';ctx.fillRect(sx+10,sy+4,9,1)}
+    if(type==='woodblock'&&(worldGen===1||curSeason==='winter')){ctx.fillStyle='#f5fafc';ctx.fillRect(sx,sy,T,4);ctx.fillRect(sx+4,sy+4,6,2);ctx.fillRect(sx+19,sy+4,8,2);ctx.fillStyle='#cfe0e9';ctx.fillRect(sx+10,sy+4,9,1)}
   }
   if(type!=='grass'&&type!=='snow'&&type!=='sand'&&type!=='desert'){ctx.strokeStyle='rgba(55,85,115,.1)';ctx.strokeRect(sx+.5,sy+.5,T-1,T-1)}
 }
+// ---------- v5: biomu zīmēšana (worldGen 2) ----------
+const _hexCache=new Map();
+function hexRGB(c){let v=_hexCache.get(c);if(!v){v=[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];_hexCache.set(c,v)}return v}
+function mixc(a,b,k){const A=hexRGB(a),B=hexRGB(b);return `rgb(${Math.round(A[0]+(B[0]-A[0])*k)},${Math.round(A[1]+(B[1]-A[1])*k)},${Math.round(A[2]+(B[2]-A[2])*k)})`}
+const GROUND={
+  plains:{spring:'#92d066',summer:'#78b94b',autumn:'#bba64f',winter:'#8fbf6a'},
+  forest:{spring:'#6fb756',summer:'#57a042',autumn:'#a98c3f',winter:'#6f9f68'},
+  taiga:'#6f8f6c',tundra:'#a8b9a1',snowforest:'#9bb7a6',desert:'#e8d196',savanna:'#c3b35f',jungle:'#3f8c3d',swamp:'#5f7d4c',mountains:'#7f8c93',sand:'#e8d8a2'
+};
+function groundColor(tl){const g=GROUND[tl];return typeof g==='string'?g:(g?g[curSeason]:'#8fbf6a')}
+const LEAF={spring:['#3f8d3a','#5fb34d','#9fdc7a'],summer:['#2b7530','#3f9a3a','#6cc058'],autumn:['#a63f1c','#d8742a','#f0b43c']};
+function tuft(px,py,a,b){ctx.fillStyle=a;ctx.fillRect(px,py,1,3);ctx.fillRect(px+2,py-1,1,4);ctx.fillRect(px+4,py,1,3);if(b){ctx.fillStyle=b;ctx.fillRect(px+2,py-1,1,1)}}
+function snowDrifts(x,y,sx,sy,snow){
+  const n=Math.round(snow*(2+Math.floor(noise(x,y,5)*3)));
+  for(let i=0;i<n;i++){const px=sx+3+Math.floor(noise(x,y,i+8)*24),py=sy+4+Math.floor(noise(x,y,i+15)*23);ctx.fillStyle=i%2?'#cbd9e3':'#ffffff';ctx.fillRect(px,py,5,2);if(i%2)ctx.fillRect(px+1,py-1,3,1)}
+}
+function drawSea(x,y,type,sx,sy){
+  const variation=noise(x,y,2),deep=type==='deepwater';
+  ctx.fillStyle=deep?(variation>.5?'#1d5f8e':'#195787'):(variation>.5?'#3a91bf':'#3486b5');ctx.fillRect(sx,sy,T,T);
+  ctx.fillStyle=deep?'#144a74':'#2a73a0';ctx.fillRect(sx,sy+T-4,T,4);
+  const wave=(dayTicks*.8+x*7+y*3)%38;
+  ctx.fillStyle=deep?'#5aa6d0':'#a8dcee';ctx.globalAlpha=deep?.3:.42;ctx.fillRect(sx+((wave|0)%24)+2,sy+11,7,1);ctx.fillRect(sx+((wave|0)+12)%25,sy+23,5,1);ctx.globalAlpha=1;
+  const isW=(xx,yy)=>isWaterTile(tileAt(xx,yy));
+  const foam=(.55+Math.sin(dayTicks*.9+x+y)*.25);
+  ctx.fillStyle='#e9f7fb';ctx.globalAlpha=foam;
+  if(!isW(x,y-1))ctx.fillRect(sx,sy,T,4);
+  if(!isW(x,y+1))ctx.fillRect(sx,sy+T-4,T,4);
+  if(!isW(x-1,y))ctx.fillRect(sx,sy,4,T);
+  if(!isW(x+1,y))ctx.fillRect(sx+T-4,sy,4,T);
+  ctx.globalAlpha=1;
+}
+function drawTile2(x,y,type,sx,sy){
+  if(isWaterTile(type)){drawSea(x,y,type,sx,sy);return}
+  const snow=snowLevel(type),v=vn(x/5,y/5,91)*.65+vn(x/2,y/2,92)*.35,g=groundColor(type),n1=noise(x,y,5);
+  ctx.fillStyle=snow>=.95?snowShade(x,y):(snow>0?mixc(g,'#eaf2f6',snow*.85):g);ctx.fillRect(sx,sy,T,T);
+  if(snow<.95){ctx.fillStyle=v>.5?`rgba(255,255,255,${(v-.5)*.16})`:`rgba(10,10,50,${(.5-v)*.12})`;ctx.fillRect(sx,sy,T,T)}
+  const px=i=>sx+3+Math.floor(noise(x,y,i+8)*24),py=i=>sy+4+Math.floor(noise(x,y,i+15)*23);
+  if(type==='plains'||type==='forest'){
+    if(snow<.95){
+      const cols=curSeason==='autumn'?['#8d7a34','#d4a640']:curSeason==='spring'?['#4f9a3f','#a8e07e']:['#3f8f35','#8cd467'];
+      for(let i=0;i<2+Math.floor(n1*3);i++)tuft(px(i)+0,py(i)+2,cols[0],cols[1]);
+      if(curSeason==='spring'&&noise(x,y,24)>.72){const fx2=sx+5+Math.floor(noise(x,y,26)*20),fy2=sy+6+Math.floor(noise(x,y,27)*18);ctx.fillStyle=['#ffffff','#ffd84a','#ff8fb3','#b99cff'][Math.floor(noise(x,y,28)*4)];ctx.fillRect(fx2,fy2,3,3);ctx.fillStyle='#ffd84a';ctx.fillRect(fx2+1,fy2+1,1,1)}
+      if(curSeason==='autumn'&&noise(x,y,25)>.6){for(let i=0;i<3;i++){ctx.fillStyle=i%2?'#d8742a':'#b8452a';ctx.fillRect(px(i+30),py(i+30),3,2)}}
+      if(curSeason==='summer'&&noise(x,y,29)>.9){const fx2=sx+8+Math.floor(noise(x,y,26)*16),fy2=sy+8+Math.floor(noise(x,y,27)*14);ctx.fillStyle='#fff3a8';ctx.fillRect(fx2,fy2,2,2)}
+    }else{
+      snowDrifts(x,y,sx,sy,1);
+      if(noise(x,y,22)>.72){const qx=sx+6+Math.floor(noise(x,y,24)*18),qy=sy+9+Math.floor(noise(x,y,25)*15);tuft(qx,qy,'#6a8a60','#9bb38b')}
+    }
+  }else if(type==='taiga'||type==='tundra'||type==='snowforest'){
+    ctx.fillStyle=type==='tundra'?'#8da18a':'#4e6e55';
+    if(snow<.95)for(let i=0;i<4;i++)ctx.fillRect(px(i+40),py(i+40),3,2);
+    snowDrifts(x,y,sx,sy,snow);
+    if(type==='snowforest'&&noise(x,y,23)>.9){ctx.fillStyle='#ffffff';ctx.fillRect(sx+20,sy+9,1,3);ctx.fillRect(sx+19,sy+10,3,1)}
+    if(type==='tundra'&&noise(x,y,34)>.86){ctx.fillStyle='#7d8a8a';ctx.fillRect(sx+9,sy+20,9,5);ctx.fillStyle='#b9c4c4';ctx.fillRect(sx+10,sy+19,6,2)}
+  }else if(type==='savanna'){
+    for(let i=0;i<2+Math.floor(n1*3);i++)tuft(px(i),py(i)+2,'#a29340','#e6d884');
+    if(noise(x,y,34)>.86){ctx.fillStyle='#b99d5d';ctx.fillRect(sx+6,sy+19,20,6);ctx.fillStyle='#caae6c';ctx.fillRect(sx+8,sy+18,15,3)}
+  }else if(type==='jungle'){
+    for(let i=0;i<3;i++){const qx=px(i),qy=py(i);ctx.fillStyle=i%2?'#2b7731':'#58b04d';ctx.fillRect(qx,qy,6,2);ctx.fillRect(qx+1,qy-2,2,2);ctx.fillRect(qx+3,qy+2,2,2)}
+    if(noise(x,y,34)>.9){ctx.fillStyle='#3a7f6a';ctx.fillRect(sx+7,sy+18,17,7);ctx.fillStyle='#6fb3a0';ctx.fillRect(sx+9,sy+19,8,2)}
+    if(noise(x,y,35)>.93){ctx.fillStyle='#e0408a';ctx.fillRect(sx+22,sy+8,4,4);ctx.fillStyle='#ffd84a';ctx.fillRect(sx+23,sy+9,2,2)}
+  }else if(type==='swamp'){
+    if(noise(x,y,359)>.62){ctx.fillStyle='#3d5f4d';ctx.fillRect(sx+5,sy+17,22,9);ctx.fillStyle='#557d68';ctx.fillRect(sx+7,sy+18,14,3);if(noise(x,y,358)>.5){ctx.fillStyle='#78b25e';ctx.fillRect(sx+16,sy+21,6,3)}}
+    for(let i=0;i<2;i++)tuft(px(i),py(i)+1,'#46623a','#7c9a5c');
+    if(noise(x,y,360)>.84){const qx=sx+5+Math.floor(noise(x,y,361)*20);ctx.fillStyle='#6d6040';ctx.fillRect(qx,sy+8,1,10);ctx.fillRect(qx+3,sy+6,1,12);ctx.fillRect(qx+6,sy+9,1,9);ctx.fillStyle='#8d7a4a';ctx.fillRect(qx+3,sy+5,1,3)}
+    snowDrifts(x,y,sx,sy,snow);
+  }else if(type==='mountains'){
+    ctx.fillStyle='#5f6b72';ctx.fillRect(sx,sy+T-4,T,4);
+    for(let i=0;i<4;i++){const qx=px(i+60),qy=py(i+60);ctx.fillStyle=i%2?'#6a767d':'#a9b4ba';ctx.fillRect(qx,qy,5,4);if(snow>.4){ctx.fillStyle='#f2f7fa';ctx.fillRect(qx,qy,4,1)}}
+    if(noise(x,y,333)>.55){ctx.fillStyle='#4f5a61';ctx.fillRect(sx+6+Math.floor(noise(x,y,334)*14),sy+10,1,9)}
+    snowDrifts(x,y,sx,sy,snow);
+  }else if(type==='desert'){
+    const dune=noise(x,y,91);
+    ctx.fillStyle=dune>.5?'#d9c07e':'#f1dfa8';ctx.fillRect(sx+4,sy+8+Math.floor(dune*8),T-9,2);
+    ctx.fillStyle='#c8ab63';for(let i=0;i<3;i++)ctx.fillRect(px(i+95),py(i+105),2,2);
+    const deco=noise(x,y,130);
+    if(deco>.945){
+      ctx.fillStyle='rgba(60,50,20,.2)';ctx.beginPath();ctx.ellipse(sx+17,sy+28,10,3,0,0,Math.PI*2);ctx.fill();
+      ctx.fillStyle='#2f7a45';ctx.fillRect(sx+13,sy+12,7,17);ctx.fillRect(sx+8,sy+17,5,4);ctx.fillRect(sx+8,sy+13,4,8);ctx.fillRect(sx+19,sy+18,5,4);ctx.fillRect(sx+21,sy+14,4,8);
+      ctx.fillStyle='#58a063';ctx.fillRect(sx+14,sy+14,2,10);ctx.fillRect(sx+9,sy+15,2,4);ctx.fillRect(sx+22,sy+16,2,4);
+      if(noise(x,y,131)>.5){ctx.fillStyle='#f06b9a';ctx.fillRect(sx+15,sy+10,3,3)}
+    }else if(deco>.915){ctx.fillStyle='#a39571';ctx.fillRect(sx+8,sy+22,13,7);ctx.fillStyle='#c9bb94';ctx.fillRect(sx+10,sy+21,8,3)}
+  }else if(type==='sand'){
+    for(let i=0;i<6;i++){ctx.fillStyle=i%3===0?'#b5a46f':i%3===1?'#cdbb85':'#f6ecc8';ctx.fillRect(px(i+40),py(i+50),2,2)}
+    if(noise(x,y,70)>.93){ctx.fillStyle='#fbf1e4';ctx.fillRect(sx+10,sy+14,6,4);ctx.fillStyle='#e8b9a8';ctx.fillRect(sx+11,sy+15,4,1)}
+    if(snow>0)snowDrifts(x,y,sx,sy,snow);
+    ctx.fillStyle='#d3c188';ctx.fillRect(sx,sy+T-3,T,3);
+  }
+}
+// Koki pēc biomas: ozols (sezonas lapas), egle, džungļu milzis, akācija, purva koks, nokaltis koks, palma.
+function drawTree2(style,sx,sy,x,y,snow){
+  const shade=(rx,ry,rw)=>{ctx.fillStyle='rgba(20,40,20,.25)';ctx.beginPath();ctx.ellipse(sx+17,sy+29,rw,4,0,0,Math.PI*2);ctx.fill()};
+  if(style==='spruce'){
+    shade(0,0,15);
+    ctx.fillStyle='#563a29';ctx.fillRect(sx+13,sy+22,7,10);ctx.fillStyle='#8f603c';ctx.fillRect(sx+14,sy+23,3,8);
+    ctx.fillStyle='#1b4535';ctx.fillRect(sx+2,sy+17,28,8);ctx.fillRect(sx+5,sy+10,22,9);ctx.fillRect(sx+9,sy+4,14,8);ctx.fillRect(sx+13,sy,6,6);
+    ctx.fillStyle='#2b6650';ctx.fillRect(sx+4,sy+19,24,4);ctx.fillRect(sx+7,sy+12,18,5);ctx.fillRect(sx+11,sy+6,10,4);
+    ctx.fillStyle='#3f8064';ctx.fillRect(sx+6,sy+20,5,2);ctx.fillRect(sx+18,sy+13,5,2);ctx.fillRect(sx+12,sy+7,3,2);
+    if(snow>.3){ctx.fillStyle='#f6fbfd';ctx.fillRect(sx+3,sy+16,26,3);ctx.fillRect(sx+6,sy+9,20,3);ctx.fillRect(sx+10,sy+3,12,3);ctx.fillRect(sx+13,sy,6,2);ctx.fillStyle='#ffffff';ctx.fillRect(sx+2,sy+18,3,2);ctx.fillRect(sx+27,sy+18,3,2);ctx.fillRect(sx+5,sy+11,3,2);ctx.fillRect(sx+24,sy+11,3,2)}
+    ctx.fillStyle='rgba(10,40,30,.3)';ctx.fillRect(sx+5,sy+23,22,2);
+  }else if(style==='oak'){
+    shade(0,0,14);
+    ctx.fillStyle='#5b3d27';ctx.fillRect(sx+13,sy+17,7,15);ctx.fillStyle='#8a5c37';ctx.fillRect(sx+14,sy+18,3,13);
+    if(curSeason==='winter'){
+      ctx.fillStyle='#5b3d27';ctx.fillRect(sx+8,sy+10,3,9);ctx.fillRect(sx+22,sy+9,3,10);ctx.fillRect(sx+10,sy+6,3,6);ctx.fillRect(sx+20,sy+5,3,6);ctx.fillRect(sx+14,sy+3,4,16);
+      ctx.fillStyle='#f6fbfd';ctx.fillRect(sx+7,sy+9,5,2);ctx.fillRect(sx+21,sy+8,5,2);ctx.fillRect(sx+9,sy+5,5,2);ctx.fillRect(sx+19,sy+4,5,2);ctx.fillRect(sx+13,sy+2,6,2);
+    }else{
+      const c=LEAF[curSeason];
+      ctx.fillStyle=c[0];ctx.fillRect(sx+3,sy+9,27,13);ctx.fillRect(sx+6,sy+4,21,18);ctx.fillRect(sx+10,sy+1,13,6);
+      ctx.fillStyle=c[1];ctx.fillRect(sx+6,sy+7,19,10);ctx.fillRect(sx+11,sy+3,11,6);ctx.fillRect(sx+4,sy+13,22,6);
+      ctx.fillStyle=c[2];ctx.fillRect(sx+9,sy+6,5,3);ctx.fillRect(sx+19,sy+10,5,3);ctx.fillRect(sx+13,sy+14,4,2);
+      ctx.fillStyle='rgba(10,40,20,.25)';ctx.fillRect(sx+5,sy+19,22,3);
+      if(curSeason==='spring'){ctx.fillStyle='#ffd6e7';ctx.fillRect(sx+8,sy+10,2,2);ctx.fillRect(sx+20,sy+7,2,2);ctx.fillRect(sx+15,sy+16,2,2)}
+    }
+  }else if(style==='jungle'){
+    shade(0,0,16);
+    ctx.fillStyle='#4a3524';ctx.fillRect(sx+13,sy+12,7,20);ctx.fillStyle='#6d4d33';ctx.fillRect(sx+14,sy+13,3,18);
+    ctx.fillStyle='#1d5a2a';ctx.fillRect(sx+0,sy+6,33,12);ctx.fillRect(sx+3,sy+1,27,10);ctx.fillRect(sx+8,sy-5,17,9);
+    ctx.fillStyle='#2f8a3b';ctx.fillRect(sx+3,sy+8,26,7);ctx.fillRect(sx+8,sy+2,17,6);ctx.fillRect(sx+12,sy-3,9,4);
+    ctx.fillStyle='#5fc457';ctx.fillRect(sx+6,sy+4,6,3);ctx.fillRect(sx+20,sy+9,6,3);ctx.fillRect(sx+14,sy-1,5,2);
+    ctx.fillStyle='#1f6a2c';ctx.fillRect(sx+2,sy+16,2,8);ctx.fillRect(sx+28,sy+15,2,10);ctx.fillRect(sx+9,sy+16,2,5);
+    if(noise(x,y,310)>.7){ctx.fillStyle='#e0408a';ctx.fillRect(sx+22,sy+5,3,3);ctx.fillRect(sx+7,sy+10,3,3)}
+  }else if(style==='acacia'){
+    shade(0,0,14);
+    ctx.fillStyle='#5a4130';ctx.fillRect(sx+15,sy+14,3,18);ctx.fillRect(sx+12,sy+10,3,6);ctx.fillRect(sx+18,sy+9,3,7);
+    ctx.fillStyle='#4f8a3a';ctx.fillRect(sx+0,sy+3,33,7);ctx.fillRect(sx+4,sy+0,25,5);
+    ctx.fillStyle='#78b24f';ctx.fillRect(sx+3,sy+3,27,3);ctx.fillRect(sx+8,sy+0,16,2);
+    ctx.fillStyle='#3a6f2c';ctx.fillRect(sx+2,sy+9,28,2);
+  }else if(style==='swamp'){
+    shade(0,0,15);
+    ctx.fillStyle='#3b2f25';ctx.fillRect(sx+12,sy+14,8,18);ctx.fillRect(sx+8,sy+26,5,6);ctx.fillRect(sx+19,sy+27,5,5);ctx.fillStyle='#55463a';ctx.fillRect(sx+13,sy+15,3,16);
+    ctx.fillStyle='#34502f';ctx.fillRect(sx+3,sy+6,27,12);ctx.fillRect(sx+7,sy+2,19,9);
+    ctx.fillStyle='#4e7442';ctx.fillRect(sx+6,sy+8,20,6);ctx.fillRect(sx+10,sy+4,12,4);
+    ctx.fillStyle='#8aa56a';for(let i=0;i<5;i++)ctx.fillRect(sx+4+i*5,sy+17,2,7+((i*3)%5));
+    if(snow>.3){ctx.fillStyle='#e8f0ef';ctx.fillRect(sx+7,sy+2,19,3)}
+  }else if(style==='dead'){
+    shade(0,0,11);
+    ctx.fillStyle='#6a5336';ctx.fillRect(sx+14,sy+8,4,24);ctx.fillRect(sx+9,sy+10,3,8);ctx.fillRect(sx+10,sy+9,5,3);ctx.fillRect(sx+19,sy+6,3,9);ctx.fillRect(sx+17,sy+7,4,3);ctx.fillRect(sx+12,sy+3,2,6);
+    ctx.fillStyle='#8c7249';ctx.fillRect(sx+15,sy+9,1,21);ctx.fillRect(sx+20,sy+7,1,7);
+  }else if(style==='palm'){
+    shade(0,0,12);
+    ctx.fillStyle='#7a5a37';ctx.fillRect(sx+16,sy+10,3,22);ctx.fillRect(sx+15,sy+18,2,6);ctx.fillRect(sx+17,sy+14,2,5);ctx.fillStyle='#a07a4c';ctx.fillRect(sx+17,sy+11,1,20);
+    ctx.fillStyle='#2f8f3f';ctx.fillRect(sx+3,sy+5,14,3);ctx.fillRect(sx+18,sy+5,13,3);ctx.fillRect(sx+7,sy+1,10,3);ctx.fillRect(sx+18,sy+1,9,3);ctx.fillRect(sx+13,sy-2,9,3);ctx.fillRect(sx+1,sy+8,8,3);ctx.fillRect(sx+26,sy+8,7,3);
+    ctx.fillStyle='#58b95e';ctx.fillRect(sx+8,sy+5,7,1);ctx.fillRect(sx+20,sy+5,7,1);ctx.fillStyle='#5a3a22';ctx.fillRect(sx+15,sy+9,3,3);ctx.fillRect(sx+19,sy+9,3,3);
+  }
+}
+const TREE_STYLE={plains:'oak',forest:'oak',taiga:'spruce',tundra:'spruce',snowforest:'spruce',mountains:'spruce',jungle:'jungle',savanna:'acacia',swamp:'swamp',desert:'dead',sand:'palm'};
+function drawNode2(n,sx,sy,x,y,tl){
+  const snow=snowLevel(tl);
+  if(n.type==='tree'){drawTree2(TREE_STYLE[tl]||'oak',sx,sy,x,y,snow);return}
+  if(n.type==='rock'||n.type==='coal'||n.type==='ironOre'||n.type==='diamondOre'){
+    ctx.fillStyle='rgba(35,50,60,.26)';ctx.beginPath();ctx.ellipse(sx+17,sy+27,14,5,0,0,Math.PI*2);ctx.fill();
+    const base=n.type==='coal'?'#343d42':n.type==='diamondOre'?'#465b61':n.type==='ironOre'?'#686f72':'#6b7a80';
+    ctx.fillStyle=base;ctx.fillRect(sx+5,sy+13,22,14);ctx.fillRect(sx+9,sy+7,15,20);ctx.fillRect(sx+13,sy+5,9,7);
+    ctx.fillStyle=n.type==='coal'?'#59666a':n.type==='diamondOre'?'#81d6dc':n.type==='ironOre'?'#c48b63':'#aab8b8';ctx.fillRect(sx+9,sy+10,12,5);ctx.fillRect(sx+7,sy+16,17,8);
+    ctx.fillStyle=n.type==='coal'?'#252d33':n.type==='diamondOre'?'#b8f5ee':n.type==='ironOre'?'#e5ad7f':'#d0d5ca';ctx.fillRect(sx+11,sy+11,5,3);ctx.fillRect(sx+18,sy+17,4,3);
+    if(n.type==='coal'){ctx.fillStyle='#151d22';ctx.fillRect(sx+18,sy+9,5,4);ctx.fillRect(sx+8,sy+20,4,4);ctx.fillStyle='#a2d0d1';ctx.fillRect(sx+19,sy+10,2,2)}
+    if(n.type==='ironOre'){ctx.fillStyle='#a65f3f';ctx.fillRect(sx+18,sy+9,4,4);ctx.fillRect(sx+9,sy+20,5,3);ctx.fillStyle='#f0bd91';ctx.fillRect(sx+19,sy+10,2,2)}
+    if(n.type==='diamondOre'){ctx.fillStyle='#2aa9b4';ctx.fillRect(sx+17,sy+8,6,6);ctx.fillRect(sx+8,sy+19,5,5);ctx.fillStyle='#d5fff8';ctx.fillRect(sx+18,sy+9,2,2);ctx.fillRect(sx+9,sy+20,2,2)}
+    if(snow>.4){ctx.fillStyle='#f4f9fc';ctx.fillRect(sx+13,sy+3,9,3);ctx.fillRect(sx+9,sy+6,15,2);ctx.fillRect(sx+5,sy+12,5,2);ctx.fillRect(sx+24,sy+12,3,2);ctx.fillStyle='#cddde6';ctx.fillRect(sx+10,sy+8,13,1)}
+    else if(tl==='jungle'||tl==='swamp'||tl==='forest'){ctx.fillStyle='#4f8f45';ctx.fillRect(sx+7,sy+22,6,3);ctx.fillRect(sx+20,sy+12,4,2)}
+  }else if(n.type==='berry'){
+    ctx.fillStyle='rgba(30,50,30,.22)';ctx.beginPath();ctx.ellipse(sx+17,sy+27,14,4,0,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='#22633a';ctx.fillRect(sx+4,sy+13,25,12);ctx.fillRect(sx+7,sy+8,18,16);ctx.fillStyle=curSeason==='autumn'?'#8f8a35':'#3f9a4e';ctx.fillRect(sx+7,sy+11,18,11);
+    if(snow>.4){ctx.fillStyle='#f5fafc';ctx.fillRect(sx+7,sy+7,18,4);ctx.fillRect(sx+4,sy+12,6,2);ctx.fillRect(sx+23,sy+12,6,2)}
+    ctx.fillStyle='#da3f52';ctx.fillRect(sx+9,sy+15,5,5);ctx.fillRect(sx+20,sy+18,5,5);ctx.fillRect(sx+15,sy+20,4,4);ctx.fillStyle='#ff9a8f';ctx.fillRect(sx+10,sy+16,2,2);ctx.fillRect(sx+21,sy+19,2,2);
+  }
+}
+// ---- laikapstākļi: sniegs aukstos biomos un ziemā, lietus džungļos un purvos (mīksti pāriet) ----
+let wxSnow=0,wxRain=0,wxLast=performance.now();
+function rainChance(tl){return (BIOMES[tl]&&BIOMES[tl].rain)||0}
+function isRaining(tl){const p=rainChance(tl);return p>0&&noise(day,Math.floor(dayTicks/200),77)<p}
+const raindrops=Array.from({length:130},(_,i)=>({x:noise(i,11,511),y:noise(i,12,512),d:.5+noise(i,13,513)*.5}));
+function drawWeather(camX,camY){
+  const now=performance.now(),dt=Math.min(.1,(now-wxLast)/1000);wxLast=now;
+  if(worldGen===1){drawSnowfall(camX,camY);return}
+  const tl=tileAt(Math.floor(player.x),Math.floor(player.y)),onLand=tl&&!isWaterTile(tl);
+  const snowT=onLand&&!insideHouse?snowLevel(tl):0,rainT=onLand&&!insideHouse&&isRaining(tl)?1:0;
+  wxSnow+=(snowT-wxSnow)*Math.min(1,dt*1.5);wxRain+=(rainT-wxRain)*Math.min(1,dt*1.5);
+  if(wxSnow>.02){ctx.globalAlpha=Math.min(1,wxSnow);drawSnowfall(camX,camY);ctx.globalAlpha=1}
+  if(wxRain>.02){
+    const t=now/1000;ctx.strokeStyle='rgba(190,215,240,.55)';ctx.lineWidth=1;ctx.globalAlpha=Math.min(1,wxRain);ctx.beginPath();
+    for(const r of raindrops){const px=(r.x*(W+60)-t*40*r.d+(W+60)*4)%(W+60),py=(r.y*(H+40)+t*(380+r.d*220))%(H+40);ctx.moveTo(px-20,py-20);ctx.lineTo(px-23,py-9)}
+    ctx.stroke();ctx.fillStyle='rgba(30,50,80,.12)';ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+  }
+}
+
+// ---- v5: laivas un burāšana ----
+function landFree(x,y){
+  const tl=tileAt(x,y);
+  return !!tl&&!isWaterTile(tl)&&tl!=='floor'&&!placed.has(key(x,y))&&!(nodes.has(key(x,y))&&nodes.get(key(x,y)).type!=='berry');
+}
+// Skatāmies uz priekšu: pirmais lauciņš, kas nav spēlētāja paša lauciņš.
+function boatProbe(fn){
+  let fx=player.faceX,fy=player.faceY;if(!fx&&!fy)fy=-1;
+  const ox=Math.floor(player.x),oy=Math.floor(player.y);
+  for(const d of [.8,1.3,1.8,2.3]){
+    const x=Math.floor(player.x+fx*d),y=Math.floor(player.y+fy*d);
+    if(x===ox&&y===oy)continue;
+    const r=fn(x,y);if(r!==undefined)return r;
+  }
+  return null;
+}
+// Laivu nolaiž uz ūdens lauciņa tieši priekšā (laipas dēļus izlaiž garām).
+const boatLaunchTile=()=>boatProbe((x,y)=>{if(isPierTile(x,y))return undefined;return isWaterTile(tileAt(x,y))&&!placed.has(key(x,y))?{x,y}:null});
+// Piestāj pie pirmās sauszemes (vai laipas), ko ierauga priekšā; ja tā ir aizņemta, piestāt nevar.
+const boatDockTile=()=>boatProbe((x,y)=>{if(isPierTile(x,y))return {x,y};if(isWaterTile(tileAt(x,y)))return undefined;return landFree(x,y)?{x,y}:null});
+function boatAction(silent){
+  if(insideHouse)return false;
+  if(player.boating){
+    const d=boatDockTile();
+    if(!d){if(!silent)showToast(t('boat_no_shore'));return false}
+    player.boating=false;player.x=d.x+.5;player.y=d.y+.5;inv.boat=(inv.boat||0)+1;
+    spawnFx(player.x*T,player.y*T+8,'water',10);renderInv();persistQuietly();showToast(t('boat_docked'));return true;
+  }
+  if((inv.boat||0)<1){if(!silent)showToast(t('no_boat'));return false}
+  const w=boatLaunchTile();
+  if(!w){if(!silent)showToast(t('boat_no_water'));return false}
+  inv.boat--;player.boating=true;player.x=w.x+.5;player.y=w.y+.5;
+  spawnFx(player.x*T,player.y*T+8,'water',12);renderInv();persistQuietly();showToast(t('boat_launched'));return true;
+}
+function drawBoatHull(c,x,y,front){
+  if(!front){
+    c.fillStyle='rgba(10,40,70,.28)';c.beginPath();c.ellipse(x,y+17,23,6,0,0,Math.PI*2);c.fill();
+    c.fillStyle='#6b4223';c.beginPath();c.moveTo(x-23,y+4);c.lineTo(x+23,y+4);c.lineTo(x+16,y+19);c.lineTo(x-16,y+19);c.closePath();c.fill();
+    c.fillStyle='#4a2c16';c.fillRect(x-19,y+5,38,4);
+  }else{
+    c.fillStyle='#9b6335';c.beginPath();c.moveTo(x-21,y+9);c.lineTo(x+21,y+9);c.lineTo(x+15,y+20);c.lineTo(x-15,y+20);c.closePath();c.fill();
+    c.fillStyle='#7a4a24';c.fillRect(x-19,y+13,38,1);c.fillRect(x-17,y+17,34,1);
+    c.strokeStyle='#d9a566';c.lineWidth=2;c.beginPath();c.moveTo(x-21,y+9);c.lineTo(x+21,y+9);c.stroke();
+    c.fillStyle='#e9f6fb';c.globalAlpha=.55;c.fillRect(x-17,y+20,34,2);c.globalAlpha=1;
+  }
+}
+function drawBoatOars(c,x,y,moving){
+  const s=moving?Math.sin(dayTicks*3.4)*5:0;
+  c.strokeStyle='#d9b27a';c.lineWidth=2;c.beginPath();c.moveTo(x-16,y+8);c.lineTo(x-27,y+14+s);c.moveTo(x+16,y+8);c.lineTo(x+27,y+14-s);c.stroke();
+  c.fillStyle='#b98a52';c.fillRect(x-30,y+13+s,6,3);c.fillRect(x+24,y+13-s,6,3);
+}
+const MINI2={water:'#3b86b5',deepwater:'#215d8a',floor:'#a87945',woodblock:'#9a673d'};for(const k in BIOMES)MINI2[k]=BIOMES[k].mini;
+function statusV2(dist,biome){
+  if(insideHouse)return t('in_the_house_2');
+  if(isOnFishingPier())return t('on_the_fishing_pier');
+  if(player.boating)return t('sailing_at_sea');
+  if(isWaterTile(biome))return t('status_water');
+  if(dist<9)return t('near_your_house');
+  return t('status_'+biome)||t('far_out_in_the_world');
+}
+function updateBoatUI(){
+  const tb=document.getElementById('touchBoat'),db=document.getElementById('boatBtn');
+  const key2=player.boating?'dock':'boat';
+  if(tb){if(tb.dataset.s!==key2){tb.dataset.s=key2;tb.textContent=t(player.boating?'dock_touch':'boat_touch')}tb.classList.toggle('ready',!!player.boating)}
+  if(db&&db.dataset.s!==key2){db.dataset.s=key2;db.textContent=t(player.boating?'dock_btn':'boat_btn')}
+}
+
+function sparkleAt(x,y){const tl=tileAt(x,y);return isWaterTile(tl)||snowLevel(tl)>=.45}
 function drawNode(n,sx,sy){
   if(n.type==='tree'){
     // Sniegota egle trīs stāvos.
@@ -1361,12 +1776,14 @@ function drawHouse(camX,camY){
   // chimney with little smoke puffs
   ctx.fillStyle='#6b4537';ctx.fillRect(sx+w-34,sy-18,18,16);ctx.fillStyle='#b96a50';ctx.fillRect(sx+w-32,sy-17,14,11);ctx.fillStyle='#d9a18b';ctx.fillRect(sx+w-30,sy-16,4,4);
   // Ziema: bieza sniega kārta uz jumta, lāstekas un sniegs uz skursteņa.
+  if(snowLevel('plains')>0){
   ctx.fillStyle='#f5fafc';ctx.fillRect(sx-8,sy-13,w+16,7);
   for(let i=0;i<house.w*2;i++){const bx=sx-6+i*16+Math.floor(noise(i,3,401)*6);ctx.fillRect(bx,sy-15,10,3)}
   ctx.fillStyle='#d3e3ec';ctx.fillRect(sx-8,sy-6,w+16,2);
   ctx.fillStyle='#ffffff';ctx.fillRect(sx+w-36,sy-21,22,4);ctx.fillRect(sx-4,sy+h-7,w+8,2);
   ctx.fillStyle='#ffffff';ctx.fillRect(sx+7,sy+T+22,13,3);ctx.fillRect(sx+w-21,sy+T+22,13,3);
   for(let i=0;i<Math.floor((w+10)/7);i++){const ix=sx-4+i*7,len=3+Math.floor(noise(i,9,402)*8);ctx.fillStyle='#cdebf7';ctx.fillRect(ix,sy+9,3,len);ctx.fillStyle='#ffffff';ctx.fillRect(ix,sy+9,1,Math.max(2,len-2))}
+  }
   const tSmoke=performance.now()/1000;
   for(let i=0;i<4;i++){const life=((tSmoke*.45+i/4)%1),px=sx+w-25+Math.sin(tSmoke*1.3+i*2)*4+life*10,py=sy-24-life*38;ctx.fillStyle=`rgba(225,232,238,${.55*(1-life)})`;ctx.beginPath();ctx.arc(px,py,4+life*6,0,Math.PI*2);ctx.fill()}
 }
@@ -1478,11 +1895,13 @@ function drawPierTile(x,y,sx,sy){
   if(x===pier.x1||x===pier.platformX1){ctx.fillStyle='#593b29';ctx.fillRect(sx+1,sy+1,3,T-2);ctx.fillStyle='#c18a52';ctx.fillRect(sx+2,sy+3,2,T-6)}
   if(x===pier.x2||x===pier.platformX2){ctx.fillStyle='#593b29';ctx.fillRect(sx+T-4,sy+1,3,T-2);ctx.fillStyle='#c18a52';ctx.fillRect(sx+T-4,sy+3,2,T-6)}
   // Sniegs uz laipas dēļiem.
+  if(snowLevel('plains')>0){
   ctx.fillStyle='#f3f8fb';
   if(noise(x,y,71)>.35){const px=sx+3+Math.floor(noise(x,y,72)*14);ctx.fillRect(px,sy+3,10+Math.floor(noise(x,y,73)*6),3)}
   if(noise(x,y,74)>.5){const px=sx+3+Math.floor(noise(x,y,75)*16);ctx.fillRect(px,sy+14,8,3)}
   if(x===pier.x1||x===pier.platformX1)ctx.fillRect(sx+1,sy+1,3,T-2);
   if(x===pier.x2||x===pier.platformX2)ctx.fillRect(sx+T-4,sy+1,3,T-2);
+  }
 }
 function drawFishingPier(camX,camY){
   for(let y=pier.platformY1;y<=pier.platformY2;y++)for(let x=pier.platformX1;x<=pier.platformX2;x++){
@@ -1558,9 +1977,12 @@ function drawAvatar(ctx,x,y,bob,outfitId){
   ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(x-6,y-6+bob,3,2);
 }
 function drawPlayer(camX,camY){
-  const x=player.x*T-camX,y=player.y*T-camY,bob=(move.x||move.y)?Math.sin(dayTicks*1.7)*1.5:0;
+  const boat=!!player.boating,sway=boat?Math.sin(dayTicks*1.3)*1.4:0;
+  const x=player.x*T-camX,y0=player.y*T-camY+sway,y=y0+(boat?3:0),bob=!boat&&(move.x||move.y)?Math.sin(dayTicks*1.7)*1.5:0;
   if(respawnInvulnerability>0&&Math.floor(dayTicks*3)%2===0)ctx.globalAlpha=.48;
+  if(boat)drawBoatHull(ctx,x,y0,false);
   drawAvatar(ctx,x,y,bob,equippedOutfit);
+  if(boat){drawBoatHull(ctx,x,y0,true);drawBoatOars(ctx,x,y0,!!(move.x||move.y))}
   // Makšķeres animācija, kad spēlētājs makšķerē no laipas.
   if(fishingTimer>0){ctx.strokeStyle='#6b4629';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+5,y-1+bob);ctx.lineTo(x+23,y-13+bob);ctx.stroke();ctx.strokeStyle='#e2f5ef';ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x+23,y-13+bob);ctx.lineTo(x+31,y+12);ctx.stroke();ctx.fillStyle='#f06b57';ctx.fillRect(x+29,y+10,4,4)}
   // Aprīkotais priekšmets; zobens ir redzams spēlētāja rokā.
@@ -1572,6 +1994,14 @@ function drawPlayer(camX,camY){
       ctx.save();ctx.translate(x+5,y+1+bob);ctx.rotate(Math.atan2(dirY||-1,dirX||.25));
       ctx.fillStyle='#69452d';ctx.fillRect(1,-2,7,4);ctx.fillStyle='#b27a45';ctx.fillRect(2,-1,5,2);
       ctx.fillStyle=blade[0];ctx.fillRect(7,-4,14,8);ctx.fillStyle=blade[1];ctx.fillRect(9,-2,9,4);ctx.fillStyle='#fff';ctx.fillRect(11,-3,4,1);ctx.restore();
+    }else if(selected==='bow'){
+      const fx=player.faceX||0,fy=player.faceY||0,ang=(fx||fy)?Math.atan2(fy,fx):-Math.PI/2;
+      ctx.save();ctx.translate(x+fx*9,y-1+fy*7+bob);ctx.rotate(ang);
+      ctx.strokeStyle='#8a5a33';ctx.lineWidth=3;ctx.beginPath();ctx.arc(-4,0,11,-1.15,1.15);ctx.stroke();
+      const ex=-4+11*Math.cos(1.15),ey=11*Math.sin(1.15),pull=bowDraw>0?-7:ex-1;
+      ctx.strokeStyle='#eee';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(ex,-ey);ctx.lineTo(pull,0);ctx.lineTo(ex,ey);ctx.stroke();
+      if(bowDraw<=0&&(inv.arrow||0)>0){ctx.fillStyle='#8a6a42';ctx.fillRect(-2,-1,15,2);ctx.fillStyle='#e3ecee';ctx.fillRect(13,-2,3,4)}
+      ctx.restore();
     }else{ctx.strokeStyle='#72482d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+5,y+1+bob);ctx.lineTo(tx,ty);ctx.stroke();ctx.fillStyle=selected==='axe'?'#b8c5c1':'#9aaeb0';ctx.fillRect(tx-4,ty-5,9,5);ctx.fillStyle='#edf1dc';ctx.fillRect(tx-3,ty-5,5,2)}
     if(swordSwing>0&&isSwordTool()){ctx.strokeStyle='rgba(255,245,190,.85)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x+dirX*7,y+dirY*4,23,-.8,.8);ctx.stroke()}
   }
@@ -1587,7 +2017,7 @@ function drawCraftingTable(sx,sy){
   ctx.strokeStyle='#e4bd7b';ctx.lineWidth=1;ctx.strokeRect(sx+7.5,sy+12.5,17,11);
   ctx.beginPath();ctx.moveTo(sx+16,sy+13);ctx.lineTo(sx+16,sy+23);ctx.moveTo(sx+8,sy+18);ctx.lineTo(sx+24,sy+18);ctx.stroke();
   ctx.fillStyle='#dca45e';ctx.fillRect(sx+5,sy+25,4,5);ctx.fillRect(sx+23,sy+25,4,5);
-  ctx.fillStyle='#f5fafc';ctx.fillRect(sx+5,sy+1,22,3);ctx.fillRect(sx+8,sy+4,6,1);
+  if(snowLevel('plains')>0){ctx.fillStyle='#f5fafc';ctx.fillRect(sx+5,sy+1,22,3);ctx.fillRect(sx+8,sy+4,6,1)}
 }
 // Krītošas sniegpārslas trīs dziļuma slāņos (tuvākās lielākas un ātrākas).
 const snowflakes=Array.from({length:150},(_,i)=>({x:noise(i,1,501),y:noise(i,2,502),depth:.35+noise(i,3,503)*.65,phase:noise(i,4,504)*Math.PI*2}));
@@ -1615,7 +2045,7 @@ function drawAtmosphere(camX,camY,phase){
   if(!insideHouse){
     const x0=Math.floor(camX/T),y0=Math.floor(camY/T),x1=Math.ceil((camX+W)/T),y1=Math.ceil((camY+H)/T);
     ctx.fillStyle='#fff';
-    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const r=noise(x,y,41);if(r>.94){const a=Math.sin(tt*2.4+r*60);if(a>.55){const sx=x*T-camX+noise(x,y,42)*28,sy=y*T-camY+noise(x,y,43)*28;ctx.globalAlpha=(a-.55)*2.2;ctx.fillRect(sx-1,sy,3,1);ctx.fillRect(sx,sy-1,1,3)}}}
+    for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const r=noise(x,y,41);if(r>.94&&(worldGen===1||sparkleAt(x,y))){const a=Math.sin(tt*2.4+r*60);if(a>.55){const sx=x*T-camX+noise(x,y,42)*28,sy=y*T-camY+noise(x,y,43)*28;ctx.globalAlpha=(a-.55)*2.2;ctx.fillRect(sx-1,sy,3,1);ctx.fillRect(sx,sy-1,1,3)}}}
     ctx.globalAlpha=1;
     const g=phase>.45&&phase<.75?Math.sin((phase-.45)/.3*Math.PI):0;
     if(g>0){ctx.globalCompositeOperation='soft-light';ctx.fillStyle=`rgba(255,140,70,${.5*g})`;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over'}
@@ -1624,13 +2054,14 @@ function drawAtmosphere(camX,camY,phase){
 }
 
 function draw(){
+  curSeason=seasonOf(day);
   const camX=(player.x*T-W/2),camY=(player.y*T-H/2);ctx.clearRect(0,0,W,H);
   const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#d3e5ef');sky.addColorStop(.42,'#b8cfdd');sky.addColorStop(1,'#7f9bb0');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
   const x0=Math.floor(camX/T),y0=Math.floor(camY/T),x1=Math.ceil((camX+W)/T),y1=Math.ceil((camY+H)/T);
   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){
-    const sx=x*T-camX,sy=y*T-camY;drawTile(x,y,tileAt(x,y),sx,sy);
+    const sx=x*T-camX,sy=y*T-camY,tt=tileAt(x,y);drawTile(x,y,tt,sx,sy);
     const b=placed.get(key(x,y));if(b==='craftingTable')drawCraftingTable(sx,sy);else if(b)drawTile(x,y,'woodblock',sx,sy);
-    const n=nodes.get(key(x,y));if(n)drawNode(n,sx,sy);
+    const n=nodes.get(key(x,y));if(n){if(worldGen===2)drawNode2(n,sx,sy,x,y,tt);else drawNode(n,sx,sy)}
   }
   drawFishingPier(camX,camY);
   if(insideHouse)drawHouseInterior(camX,camY);else drawHouse(camX,camY);
@@ -1640,8 +2071,8 @@ function draw(){
     if(insideHouse){if(isNearChest())drawChestPrompt(camX,camY);else drawBedPrompt(camX,camY);}
     else{drawCraftingPrompt(camX,camY);drawFishingPrompt(camX,camY);}
   }
-  drawZombies(camX,camY);drawRemotePlayers(camX,camY);drawPlayer(camX,camY);
-  if(!insideHouse)drawSnowfall(camX,camY);
+  drawZombies(camX,camY);drawArrows(camX,camY);drawRemotePlayers(camX,camY);drawPlayer(camX,camY);drawChatBubble(player.x*T-camX,player.y*T-camY-34,myBubble);
+  if(!insideHouse)drawWeather(camX,camY);
   drawFx(camX,camY);
   // Gradual sunset/night tint and a soft lantern-like pool around the player.
   const phase=(dayTicks%1000)/1000;let darkness=0;
@@ -1649,7 +2080,7 @@ function draw(){
   else if(phase<.12)darkness=Math.max(0,(.12-phase)/.12*.13);
   if(darkness>0){ctx.fillStyle=`rgba(12,22,49,${darkness})`;ctx.fillRect(0,0,W,H);const px=player.x*T-camX,py=player.y*T-camY;const glow=ctx.createRadialGradient(px,py,22,px,py,210);glow.addColorStop(0,'rgba(255,220,145,.24)');glow.addColorStop(.45,'rgba(255,195,112,.08)');glow.addColorStop(1,'rgba(8,15,34,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,W,H)}
   drawAtmosphere(camX,camY,phase);
-  const vignette=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.8);vignette.addColorStop(0,'rgba(200,225,245,0)');vignette.addColorStop(.7,'rgba(190,215,240,.06)');vignette.addColorStop(1,'rgba(15,35,60,.12)');ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
+  const vignette=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.8);if(worldGen===2){vignette.addColorStop(0,'rgba(255,250,235,0)');vignette.addColorStop(.7,'rgba(255,245,220,.03)');vignette.addColorStop(1,'rgba(10,30,20,.14)')}else{vignette.addColorStop(0,'rgba(200,225,245,0)');vignette.addColorStop(.7,'rgba(190,215,240,.06)');vignette.addColorStop(1,'rgba(15,35,60,.12)')}ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
 }
 function isBlocked(x,y){
   if(insideHouse){
@@ -1658,13 +2089,14 @@ function isBlocked(x,y){
     return isWardrobeAt(x,y);
   }
   const gx=Math.floor(x),gy=Math.floor(y);
+  if(player.boating){if(isPierTile(gx,gy)||placed.has(key(gx,gy)))return true;return !isWaterTile(tileAt(gx,gy))}
   if(isPierTile(gx,gy))return false;
   if(placed.has(key(gx,gy)))return true;
   const t=tileAt(gx,gy);
-  if(t==='water'||t==='floor')return true;
+  if(t==='water'||t==='deepwater'||t==='floor')return true;
   const n=nodes.get(key(Math.floor(x),Math.floor(y)));if(n&&n.type!=='berry')return true;return false
 }
-function movePlayer(dx,dy,dt){if(!dx&&!dy)return;const mag=Math.hypot(dx,dy)||1;dx/=mag;dy/=mag;const speed=(keys.shift?4.7:3.1)*dt;const nx=player.x+dx*speed,ny=player.y+dy*speed;player.faceX=Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0;player.faceY=Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0;if(!isBlocked(nx,player.y))player.x=nx;if(!isBlocked(player.x,ny))player.y=ny}
+function movePlayer(dx,dy,dt){if(!dx&&!dy)return;const mag=Math.hypot(dx,dy)||1;dx/=mag;dy/=mag;const speed=(player.boating?3.6:(keys.shift?4.7:3.1))*dt;if(player.boating&&Math.random()<.22)spawnFx(player.x*T-dx*14,player.y*T+14,'water',1);const nx=player.x+dx*speed,ny=player.y+dy*speed;player.faceX=Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0;player.faceY=Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0;if(!isBlocked(nx,player.y))player.x=nx;if(!isBlocked(player.x,ny))player.y=ny}
 function isWardrobeAt(x,y){return Math.abs(x-wardrobe.x)*T<=wardrobe.w/2&&Math.abs(y-wardrobe.y)*T<=wardrobe.h/2}
 function isNearWardrobe(){return insideHouse&&Math.hypot(player.x-wardrobe.x,player.y-wardrobe.y)<=1.25}
 function isDoorAt(x,y){return Math.abs(x-houseDoor.x)*T<=22&&(houseDoor.y-y)*T<=(insideHouse?17:41)&&(y-houseDoor.y)*T<=6}
@@ -1673,6 +2105,7 @@ function isNearDoor(){
   return Math.hypot(player.x-houseDoor.x,player.y-doorSideY)<=(insideHouse?1.45:2.35);
 }
 function nearbyHomeAction(){
+  if(player.boating)return '';
   if(isNearWardrobe())return 'wardrobe';
   return isNearDoor()?(insideHouse?'exit':'enter'):'';
 }
@@ -1704,7 +2137,7 @@ function syncHomeMusic(){
   updateHomeMusicButton();
 }
 function toggleHouse(){
-  if(!isNearDoor())return false;
+  if(player.boating||!isNearDoor())return false;
   insideHouse=!insideHouse;
   syncHomeMusic();
   player.x=houseDoor.x;player.y=houseDoor.y+(insideHouse?-.82:.52);player.faceX=0;player.faceY=insideHouse?-1:1;
@@ -1743,7 +2176,7 @@ function closestNode(tx,ty){let best=null,bd=999;const px=Math.floor(player.x),p
 function zombieBlocked(x,y){
   const gx=Math.floor(x),gy=Math.floor(y),tile=tileAt(gx,gy);
   if(isPierTile(gx,gy))return false;
-  if(!tile||tile==='water'||tile==='floor'||placed.has(key(gx,gy)))return true;
+  if(!tile||tile==='water'||tile==='deepwater'||tile==='floor'||placed.has(key(gx,gy)))return true;
   const node=nodes.get(key(gx,gy));return !!(node&&node.type!=='berry');
 }
 function updateZombies(dt){
@@ -1763,7 +2196,7 @@ function updateZombies(dt){
       z.attackCooldown=1.55;
       if(respawnInvulnerability<=0&&playerHitCooldown<=0){
         player.hp=Math.max(0,player.hp-1);playerHitCooldown=.65;hurtFlash=.5;updateHud();showToast(t('a_zombie_hit_you_1'));
-        if(player.hp<=0){player.hp=7;player.food=Math.max(3,player.food);insideHouse=false;syncHomeMusic();updateHomeAction();player.x=house.x+2.5;player.y=house.y+house.h+.7;respawnInvulnerability=4;playerHitCooldown=1;showToast(t('you_re_back_at_your_house'));updateHud();persistQuietly();}
+        if(player.hp<=0){player.hp=7;player.food=Math.max(3,player.food);if(player.boating){player.boating=false;inv.boat=(inv.boat||0)+1;renderInv()}insideHouse=false;syncHomeMusic();updateHomeAction();player.x=house.x+2.5;player.y=house.y+house.h+.7;respawnInvulnerability=4;playerHitCooldown=1;showToast(t('you_re_back_at_your_house'));updateHud();persistQuietly();}
       }
     }
   }
@@ -1820,12 +2253,83 @@ function interact(tx=null,ty=null){
   else if(n.type==='berry'){inv.apple+=2;showToast(t('you_picked_2_apples'))}
   renderInv();persistQuietly();
 }
+// ---- v4: loks un bultas ----
+const arrows=[];let bowCooldown=0,bowDraw=0;
+function shootArrow(aimX,aimY){
+  if(insideHouse){showToast(t('no_shooting_indoors'));return}
+  if((inv.bow||0)<1){showToast(t('you_have_no_bow'));return}
+  if((inv.arrow||0)<1){showToast(t('out_of_arrows'));return}
+  if(bowCooldown>0)return;
+  let dx,dy;
+  if(aimX!=null&&aimY!=null){dx=aimX-player.x;dy=aimY-player.y}
+  else{
+    // Taustiņš/poga: šauj uz skatienu, bet viegli pieķeras tuvākajam zombijam šajā virzienā.
+    dx=player.faceX||0;dy=player.faceY||0;if(!dx&&!dy)dy=-1;
+    let best=null,bd=10;
+    for(const z of zombies){const zx=z.x-player.x,zy=z.y-player.y,d=Math.hypot(zx,zy);if(d>.5&&d<bd&&(zx*dx+zy*dy)/d>.7){bd=d;best=z}}
+    if(best){dx=best.x-player.x;dy=best.y-player.y}
+  }
+  const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
+  player.faceX=Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0;player.faceY=Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0;
+  inv.arrow--;bowCooldown=.5;bowDraw=.22;
+  arrows.push({x:player.x+dx*.6,y:player.y-.1+dy*.6,vx:dx*13,vy:dy*13,life:0,max:11});
+  renderInv();
+}
+function arrowStopped(x,y){
+  const gx=Math.floor(x),gy=Math.floor(y);
+  if(isPierTile(gx,gy))return false;
+  if(placed.has(key(gx,gy)))return true;
+  if(tileAt(gx,gy)==='floor')return true;
+  const n=nodes.get(key(gx,gy));return !!(n&&n.type!=='berry');
+}
+function updateArrows(dt){
+  for(let i=arrows.length-1;i>=0;i--){
+    const a=arrows[i];let dead=false,landed=false;
+    const steps=Math.max(1,Math.ceil(Math.hypot(a.vx,a.vy)*dt/.25)),sx=a.vx*dt/steps,sy=a.vy*dt/steps;
+    for(let k=0;k<steps&&!dead;k++){
+      a.x+=sx;a.y+=sy;a.life+=Math.hypot(sx,sy);
+      if(a.life>a.max){dead=true;break}
+      const z=zombies.find(q=>Math.hypot(q.x-a.x,q.y-a.y)<.65);
+      if(z){
+        z.hp-=2;z.flash=.16;spawnFx(z.x*T,z.y*T-8,'hit',9);dead=landed=true;
+        if(z.hp<=0){zombies=zombies.filter(q=>q!==z);inv.apple+=1;showToast(t('zombie_defeated_you_found_1_apple'))}
+        else showToast(t('arrow_hit',[z.hp]));
+        persistQuietly();
+      }else if(arrowStopped(a.x,a.y)){spawnFx(a.x*T,a.y*T,'rock',3);dead=landed=true}
+    }
+    if(dead){arrows.splice(i,1);if(landed&&Math.random()<.3){inv.arrow++;floatText(a.x*T,a.y*T-8,'+1 ➳')}renderInv()}
+  }
+}
+function drawArrows(camX,camY){
+  for(const a of arrows){
+    const sx=a.x*T-camX,sy=a.y*T-camY-6;if(sx<-30||sy<-30||sx>W+30||sy>H+30)continue;
+    ctx.save();ctx.translate(sx,sy);ctx.rotate(Math.atan2(a.vy,a.vx));
+    ctx.fillStyle='#8a6a42';ctx.fillRect(-10,-1,16,2);
+    ctx.fillStyle='#e3ecee';ctx.beginPath();ctx.moveTo(6,-3);ctx.lineTo(11,0);ctx.lineTo(6,3);ctx.fill();
+    ctx.fillStyle='#f4f4f0';ctx.fillRect(-11,-3,4,2);ctx.fillRect(-11,1,4,2);
+    ctx.restore();
+  }
+}
+// ---- v4: jebkura novietota bloka nolaušana (Z, labais peles klikšķis, Shift+klikšķis vai 💥 poga) ----
+function breakPlacedBlock(){
+  if(insideHouse||player.boating)return false;
+  const pt=placementTarget(),fx=player.faceX||0,fy=player.faceY||0;
+  let best=null,bs=1e9;
+  for(let oy=-4;oy<=4;oy++)for(let ox=-4;ox<=4;ox++){
+    const x=Math.floor(player.x)+ox,y=Math.floor(player.y)+oy;if(!placed.has(key(x,y)))continue;
+    const vx=x+.5-player.x,vy=y+.5-player.y,d=Math.hypot(vx,vy);if(d>3.3)continue;
+    const score=d-(x===pt.x&&y===pt.y?10:0)-((vx*fx+vy*fy)/(d||1))*.4;
+    if(score<bs){bs=score;best={x,y}}
+  }
+  if(!best){showToast(t('no_block_to_break'));return false}
+  return minePlaced(best.x,best.y,true);
+}
 const placedHp=new Map();
 function minePlaced(x,y,force){
   const k=key(x,y),type=placed.get(k);
-  if(!type||(type==='craftingTable'&&!force))return false;
+  if(!type||player.boating||(type==='craftingTable'&&!force))return false;
   if(Math.hypot(x+.5-player.x,y+.5-player.y)>3.4)return false;
-  if(selected!=='axe'){selected='axe'}
+  if(!force&&selected!=='axe'&&selected!=='pick'){selected='axe'}
   updateToolUI();
   const hp=(placedHp.get(k)??(type==='craftingTable'?3:2))-1;
   spawnFx(x*T+T/2,y*T+T/2,'tree',5);
@@ -1836,7 +2340,7 @@ function minePlaced(x,y,force){
   renderInv();persistQuietly();return true;
 }
 function placementTarget(){let fx=player.faceX,fy=player.faceY;if(!fx&&!fy)fy=-1;return {x:Math.floor(player.x+fx*1.35),y:Math.floor(player.y+fy*1.35)}}
-function canPlaceAt(x,y){const ground=tileAt(x,y);return Math.hypot(x+.5-player.x,y+.5-player.y)<=2&&(ground==='grass'||ground==='desert'||ground==='sand')&&!isPierTile(x,y)&&!nodes.has(key(x,y))&&!placed.has(key(x,y))&&!(Math.floor(player.x)===x&&Math.floor(player.y)===y)}
+function canPlaceAt(x,y){const ground=tileAt(x,y);return !player.boating&&Math.hypot(x+.5-player.x,y+.5-player.y)<=2&&(worldGen===2?(!!ground&&!isWaterTile(ground)&&ground!=='floor'):(ground==='grass'||ground==='desert'||ground==='sand'))&&!isPierTile(x,y)&&!nodes.has(key(x,y))&&!placed.has(key(x,y))&&!(Math.floor(player.x)===x&&Math.floor(player.y)===y)}
 function placeBlock(){
   if(inv.block<1){showToast(t('you_have_no_wood_blocks_open'));return}
   const {x,y}=placementTarget();if(!canPlaceAt(x,y)){showToast(t('you_can_t_place_a_block'));return}
@@ -1851,16 +2355,18 @@ function craftTorch(){if(inv.wood<1||inv.coal<1){showToast(t('a_torch_needs_1_wo
 function eatApple(){if(inv.apple<1){showToast(t('you_have_no_apples'));return}if(player.food>=10){showToast(t('your_food_is_already_full'));return}inv.apple--;player.food=Math.min(10,player.food+4);renderInv();updateHud();showToast(t('you_ate_an_apple_strength_restored'))}
 function updateToolUI(){
   renderHotbar();
+  const bowBtn=document.getElementById('touchBow');if(bowBtn)bowBtn.classList.toggle('active-tool',selected==='bow');
   const axeBtn=document.getElementById('touchAxe'),pickBtn=document.getElementById('touchPick'),swordBtn=document.getElementById('touchSword'),status=document.getElementById('touchToolStatus');
   if(axeBtn)axeBtn.classList.toggle('active-tool',selected==='axe');
   if(pickBtn)pickBtn.classList.toggle('active-tool',selected==='pick');
   if(swordBtn)swordBtn.classList.toggle('active-tool',isSwordTool());
-  if(status)status.textContent=t('equipped_x',[selected==='axe'?t('axe_word'):selected==='pick'?t('pick_word'):isSwordTool()?itemInfo[selected][1]+' ⚔️':'']);
+  if(status)status.textContent=t('equipped_x',[selected==='axe'?t('axe_word'):selected==='pick'?t('pick_word'):isSwordTool()?itemInfo[selected][1]+' ⚔️':selected==='bow'?itemInfo.bow[1]+' 🏹 ×'+(inv.arrow||0):'']);
 }
 function chooseTool(tool,doAction=false){
   if(isSwordTool(tool)&&(inv[tool]||0)<1){showToast(t('that_sword_isn_t_in_your'));return false}
+  if(tool==='bow'&&(inv.bow||0)<1){showToast(t('you_have_no_bow'));return false}
   selected=tool;updateToolUI();persistQuietly();
-  if(doAction){if(isSwordTool(tool))attackZombie();else interact()}
+  if(doAction){if(isSwordTool(tool))attackZombie();else if(tool==='bow')shootArrow();else interact()}
   else showToast(t('selected_x',[tool==='axe'?t('wood_axe'):tool==='pick'?t('wood_pick'):itemInfo[tool]?.[1]||tool]));
   return true;
 }
@@ -1869,11 +2375,11 @@ function sleepInBed(){
   if(!insideHouse){showToast(t('you_can_only_sleep_in_your'));return}
   if(!isNearBed()){showToast(t('get_closer_to_the_bed_and'));return}
   if((dayTicks%1000)<=700){showToast(t('it_s_still_daytime_you_can'));return}
-  stopAllMovement();day++;dayTicks=45;const healed=Math.min(2,10-player.hp);player.hp=Math.min(10,player.hp+2);updateHud();persistQuietly();
+  stopAllMovement();day++;dayTicks=45;checkSeason();const healed=Math.min(2,10-player.hp);player.hp=Math.min(10,player.hp+2);updateHud();persistQuietly();
   showToast(t('good_morning',[day])+' '+(healed>0?t('healed_by',[healed]):t('well_rested')));
 }
 function fish(){
-  if(!isOnFishingPier()){showToast(t('to_fish_step_onto_the_wooden'));return}
+  if(!isOnFishingPier()&&!player.boating){showToast(t('to_fish_step_onto_the_wooden'));return}
   fishingTimer=1.8;
   if(Math.random()<.78){const amount=Math.random()<.18?2:1;inv.fish=(inv.fish||0)+amount;renderInv();showToast(amount===1?t('you_caught_a_fish'):t('you_caught_2_fish'));}
   else showToast(t('the_fish_didn_t_bite_this'));
@@ -1889,10 +2395,13 @@ function useSelected(){
   }
   if(isSwordTool()&&zombieInReach()){attackZombie();return}
   if(isNearCraftingTable()){openCrafting();return}if(isOnFishingPier()){fish();return}
+  if(selected!=='bow'&&boatAction(true))return;
+  if(player.boating&&selected!=='bow'){fish();return}
+  if(selected==='bow'){shootArrow();return}
   interact();
 }
-function save(){try{const data={version:13,seed:worldSeed,seedLabel,mode:gameMode,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,endless:1,depleted:[...depleted],damaged:[...damaged],placed:[...placed.entries()],zombies};localStorage.setItem(SAVE_KEY,JSON.stringify(data));touchWorldMeta();showToast(t('game_saved_on_this_device'))}catch(e){showToast(t('couldn_t_save_because_of_your'))}}
-function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.player||!d.inv)return false;const saveVersion=Number(d.version)||1;player={x:22.5,y:25.5,faceX:0,faceY:-1,hp:10,food:10,...d.player};player.x=Number(player.x)||22.5;player.y=Number(player.y)||25.5;player.hp=Math.max(0,Math.min(10,Number(player.hp)||10));player.food=Math.max(0,Math.min(10,Number(player.food)||0));respawnInvulnerability=0;playerHitCooldown=0;inv={wood:0,stone:0,iron:0,diamond:0,coal:0,apple:0,torch:0,block:0,craftingTable:0,fish:0,woodSword:0,stoneSword:0,ironSword:0,diamondSword:0,...d.inv};chest={...defaultChest,...(d.chest||{})};if(saveVersion<13){swordTools.forEach(id=>{if((inv[id]||0)+(chest[id]||0)<1)inv[id]=1;});}selected=d.selected||'axe';const allowedSlots=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','axe','pick','fish','woodSword','stoneSword','ironSword','diamondSword'];const oldSlots=Array.isArray(d.bagSlots)?d.bagSlots:[];const validSlots=oldSlots.length>=12&&new Set(oldSlots).size===oldSlots.length&&oldSlots.every(id=>allowedSlots.includes(id));bagSlots=validSlots?[...oldSlots,...defaultBagSlots.filter(id=>!oldSlots.includes(id))]:[...defaultBagSlots];bagSelectedSlot=null;dayTicks=d.dayTicks||0;day=d.day||1;insideHouse=!!d.insideHouse;equippedOutfit=Object.prototype.hasOwnProperty.call(outfits,d.outfit)?d.outfit:'winter';if(!insideHouse&&tileAt(Math.floor(player.x),Math.floor(player.y))==='floor'){player.x=house.x+2.5;player.y=house.y+house.h+.52;}nodes.clear();chunks.clear();depleted.clear();damaged.clear();if(d.endless){(d.depleted||[]).forEach(k=>depleted.add(k));(d.damaged||[]).forEach(([k,h])=>damaged.set(k,h))}if(Array.isArray(d.placed)){placed.clear();d.placed.forEach(([k,v])=>placed.set(k,v===true?'woodblock':v))}if(!insideHouse&&isBlocked(player.x,player.y)){player.x=house.x+2.5;player.y=house.y+house.h+.7}if(Array.isArray(d.zombies)){zombies=d.zombies.filter(z=>Number.isFinite(z.x)&&Number.isFinite(z.y)&&Number.isFinite(z.hp)).slice(0,50);zombies.forEach(z=>{z.maxHp=z.maxHp||3;z.attackCooldown=z.attackCooldown||0;z.flash=z.flash||0})}else spawnInitialZombies();if((d.version||1)<2&&!nodes.has(key(25,25)))setNode(25,25,'tree',3);if(!['axe','pick',...swordTools].includes(selected)|| (isSwordTool(selected)&&(inv[selected]||0)<1))selected='axe';renderInv();updateHud();updateToolUI();if(saveVersion<13)persistQuietly();return true}catch(e){return false}}
+function save(){try{const data={version:15,worldGen,seed:worldSeed,seedLabel,mode:gameMode,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,endless:1,depleted:[...depleted],damaged:[...damaged],placed:[...placed.entries()],zombies};localStorage.setItem(SAVE_KEY,JSON.stringify(data));touchWorldMeta();showToast(t('game_saved_on_this_device'))}catch(e){showToast(t('couldn_t_save_because_of_your'))}}
+function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.player||!d.inv)return false;const saveVersion=Number(d.version)||1;player={x:22.5,y:25.5,faceX:0,faceY:-1,hp:10,food:10,...d.player};player.x=Number(player.x)||22.5;player.y=Number(player.y)||25.5;player.hp=Math.max(0,Math.min(10,Number(player.hp)||10));player.food=Math.max(0,Math.min(10,Number(player.food)||0));respawnInvulnerability=0;playerHitCooldown=0;inv={wood:0,stone:0,iron:0,diamond:0,coal:0,apple:0,torch:0,block:0,craftingTable:0,fish:0,woodSword:0,stoneSword:0,ironSword:0,diamondSword:0,bow:0,arrow:0,boat:0,...d.inv};player.boating=!!player.boating;if(player.boating&&!isWaterTile(tileAt(Math.floor(player.x),Math.floor(player.y)))){player.boating=false;inv.boat=(inv.boat||0)+1}chest={...defaultChest,...(d.chest||{})};if(saveVersion<13){swordTools.forEach(id=>{if((inv[id]||0)+(chest[id]||0)<1)inv[id]=1;});}if(saveVersion<14){if((inv.bow||0)+(chest.bow||0)<1)inv.bow=1;if((inv.arrow||0)+(chest.arrow||0)<1)inv.arrow=12;}selected=d.selected||'axe';const allowedSlots=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','axe','pick','fish','woodSword','stoneSword','ironSword','diamondSword','bow','arrow','boat'];const oldSlots=Array.isArray(d.bagSlots)?d.bagSlots:[];const validSlots=oldSlots.length>=12&&new Set(oldSlots).size===oldSlots.length&&oldSlots.every(id=>allowedSlots.includes(id));bagSlots=validSlots?[...oldSlots,...defaultBagSlots.filter(id=>!oldSlots.includes(id))]:[...defaultBagSlots];bagSelectedSlot=null;dayTicks=d.dayTicks||0;day=d.day||1;lastSeason=seasonOf(day);insideHouse=!!d.insideHouse;equippedOutfit=Object.prototype.hasOwnProperty.call(outfits,d.outfit)?d.outfit:'winter';if(!insideHouse&&tileAt(Math.floor(player.x),Math.floor(player.y))==='floor'){player.x=house.x+2.5;player.y=house.y+house.h+.52;}nodes.clear();chunks.clear();depleted.clear();damaged.clear();if(d.endless){(d.depleted||[]).forEach(k=>depleted.add(k));(d.damaged||[]).forEach(([k,h])=>damaged.set(k,h))}if(Array.isArray(d.placed)){placed.clear();d.placed.forEach(([k,v])=>placed.set(k,v===true?'woodblock':v))}if(!insideHouse&&isBlocked(player.x,player.y)){player.x=house.x+2.5;player.y=house.y+house.h+.7;if(player.boating){player.boating=false;inv.boat=(inv.boat||0)+1}}if(Array.isArray(d.zombies)){zombies=d.zombies.filter(z=>Number.isFinite(z.x)&&Number.isFinite(z.y)&&Number.isFinite(z.hp)).slice(0,50);zombies.forEach(z=>{z.maxHp=z.maxHp||3;z.attackCooldown=z.attackCooldown||0;z.flash=z.flash||0})}else spawnInitialZombies();if((d.version||1)<2&&!nodes.has(key(25,25)))setNode(25,25,'tree',3);if(!['axe','pick','bow',...swordTools].includes(selected)|| (isSwordTool(selected)&&(inv[selected]||0)<1))selected='axe';renderInv();updateHud();updateToolUI();if(saveVersion<15)persistQuietly();return true}catch(e){return false}}
 function reset(){if(!confirm(t('start_over_your_current_save_will')))return;localStorage.removeItem(SAVE_KEY);location.reload()}
 function showModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modal').classList.add('open')}
 
@@ -1907,6 +2416,9 @@ const tutorialSteps=[
  {icon:'🎣',title:t('7_fish_from_the_wooden_pier'),text:t('head_to_the_pond_near_the'),tip:t('you_can_only_fish_while_standing')},
  {icon:'💾',title:t('8_save_your_adventure'),text:t('press_save_to_store_your_position'),tip:t('important_use_the_same_browser_and')},
  {icon:'✨',title:t('you_re_ready_for_adventure'),text:t('now_you_know_the_basics_explore'),tip:t('good_luck_builder')},
+ {icon:'🏹',title:t('tut_bow_title'),text:t('tut_bow_text'),tip:t('tut_bow_tip')},
+ {icon:'🎶',title:t('tut_online_title'),text:t('tut_online_text'),tip:t('tut_online_tip')},
+ {icon:'⛵',title:t('tut_boat_title'),text:t('tut_boat_text'),tip:t('tut_boat_tip')},
  {icon:'🧟',title:t('9_zombies_and_swords'),text:t('zombies_roam_the_big_world_you'),tip:t('the_rarer_the_material_the_stronger')}
 ];
 let tutorialIndex=0;
@@ -1929,10 +2441,11 @@ function loop(ts){
     if(move.x||move.y)movePlayer(move.x,move.y,dt);
     if(fishingTimer>0)fishingTimer=Math.max(0,fishingTimer-dt);
     if(swordSwing>0)swordSwing=Math.max(0,swordSwing-dt);
+    if(bowCooldown>0)bowCooldown=Math.max(0,bowCooldown-dt);if(bowDraw>0)bowDraw=Math.max(0,bowDraw-dt);
     if(respawnInvulnerability>0)respawnInvulnerability=Math.max(0,respawnInvulnerability-dt);
     if(playerHitCooldown>0)playerHitCooldown=Math.max(0,playerHitCooldown-dt);
-    ensureChunks();pruneTimer+=dt;if(pruneTimer>8){pruneTimer=0;pruneChunks()}updateZombies(dt);dayTicks+=dt*8;
-    if(dayTicks>=1000){dayTicks-=1000;day++;showToast(t('new_day',[day]));persistQuietly();}
+    ensureChunks();pruneTimer+=dt;if(pruneTimer>8){pruneTimer=0;pruneChunks()}updateZombies(dt);updateArrows(dt);dayTicks+=dt*8;
+    if(dayTicks>=1000){dayTicks-=1000;day++;showToast(t('new_day',[day]));checkSeason();persistQuietly();}
     autosaveTimer+=dt;if(autosaveTimer>=12){autosaveTimer=0;persistQuietly();}
   }
   if(mapShown){mapRefreshTimer+=dt;if(mapRefreshTimer>.3){mapRefreshTimer=0;renderMiniMap();}}
@@ -1963,13 +2476,14 @@ window.addEventListener('keydown',e=>{
   if(document.getElementById('storageModal').classList.contains('open')){if(k==='escape')closeStorage();return}
   if(document.getElementById('craftingModal').classList.contains('open')){if(k==='escape')closeCrafting();return}
   if(document.getElementById('modal').classList.contains('open')){if(k==='escape')document.getElementById('modal').classList.remove('open');return}
+  if(k==='enter'&&gameMode==='mp'){if(!e.repeat){e.preventDefault();stopAllMovement();chatInput.focus()}return}
   keys[k]=true;setMoveFromKeys();if(e.repeat)return;
-  if(k==='m'){toggleMiniMap();return}else if(k==='r'||k==='i'){openStorage('bag')}else if(k==='x'){attackZombie()}else if(k==='e'||k===' '){useSelected()}else if(k==='b'){placeBlock()}else if(k==='c'){openCrafting()}else if(k==='v'){placeCraftingTable()}else if(k==='f'){craftTorch()}else if(k==='q'){changeTool()}else if(k==='1'){chooseTool('axe')}else if(k==='2'){chooseTool('pick')}else if(k==='3'){eatApple()}else if(k==='4'){equipBestSword()}else if(k==='5'){chooseTool('stoneSword')}else if(k==='6'){chooseTool('ironSword')}else if(k==='7'){chooseTool('diamondSword')}else if(k==='g'){fish()}
+  if(k==='m'){toggleMiniMap();return}else if(k==='r'||k==='i'){openStorage('bag')}else if(k==='x'){if(selected==='bow')shootArrow();else attackZombie()}else if(k==='e'||k===' '){useSelected()}else if(k==='b'){placeBlock()}else if(k==='c'){openCrafting()}else if(k==='v'){placeCraftingTable()}else if(k==='f'){craftTorch()}else if(k==='q'){changeTool()}else if(k==='1'){chooseTool('axe')}else if(k==='2'){chooseTool('pick')}else if(k==='3'){eatApple()}else if(k==='4'){equipBestSword()}else if(k==='5'){chooseTool('stoneSword')}else if(k==='6'){chooseTool('ironSword')}else if(k==='7'){chooseTool('diamondSword')}else if(k==='8'){chooseTool('bow')}else if(k==='z'){breakPlacedBlock()}else if(k==='g'){fish()}else if(k==='l'){boatAction()}
 });
 window.addEventListener('keyup',e=>{keys[normKey(e)]=false;keys[(e.key||'').toLowerCase()]=false;setMoveFromKeys()});function stopAllMovement(){keys={};move={x:0,y:0};activePointers.clear()}window.addEventListener('blur',()=>{stopAllMovement();persistQuietly()});
 window.addEventListener('pagehide',()=>{stopAllMovement();persistQuietly()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){stopAllMovement();persistQuietly()}});
-canvas.addEventListener('contextmenu',e=>e.preventDefault());
+canvas.addEventListener('contextmenu',e=>{e.preventDefault();if(gameIsPaused()||insideHouse)return;const p=canvasWorldPoint(e),tx=Math.floor(p.x),ty=Math.floor(p.y);if(placed.has(key(tx,ty))){if(!minePlaced(tx,ty,true))showToast(t('block_too_far'))}else breakPlacedBlock()});
 function canvasWorldPoint(e){
   const bounds=canvas.getBoundingClientRect(),screenX=(e.clientX-bounds.left)*W/bounds.width,screenY=(e.clientY-bounds.top)*H/bounds.height;
   const camX=(player.x*T-W/2),camY=(player.y*T-H/2);
@@ -1996,8 +2510,9 @@ canvas.addEventListener('pointerdown',e=>{
     }
     return;
   }
+  if(e.shiftKey&&placed.has(key(tx,ty))&&minePlaced(tx,ty,true))return;
+  if(selected==='bow'&&placed.get(key(tx,ty))!=='craftingTable'&&!isPierTile(tx,ty)&&!(nodes.has(key(tx,ty))&&Math.hypot(tx+.5-player.x,ty+.5-player.y)<3.4)){shootArrow(worldX,worldY);return}
   if(zombies.some(z=>Math.hypot(z.x-(tx+.5),z.y-(ty+.5))<.8)){attackZombie();return}
-  if(placed.get(key(tx,ty))==='craftingTable'&&e.shiftKey&&minePlaced(tx,ty,true))return;
   if(placed.get(key(tx,ty))==='craftingTable'){if(isNearCraftingTable())openCrafting();else showToast(t('get_closer_to_the_crafting_table'));return}
   if(isPierTile(tx,ty)){if(isOnFishingPier())fish();else showToast(t('step_onto_the_pier_to_fish'));return}
   interact(tx,ty);
@@ -2013,7 +2528,7 @@ homeMusicButton.addEventListener('click',()=>{
   try{localStorage.setItem('blokuPasauleMusic',homeMusicEnabled?'on':'off')}catch(_){}
   syncHomeMusic();
 });
-document.getElementById('torchBtn').onclick=craftTorch;document.getElementById('buildBtn').onclick=placeBlock;document.getElementById('craftBtn').onclick=openCrafting;document.getElementById('eatBtn').onclick=eatApple;document.getElementById('toolBtn').onclick=changeTool;document.getElementById('swordBtn').onclick=equipBestSwordAndAttack;document.getElementById('touchSword').addEventListener('pointerdown',e=>{e.preventDefault();equipBestSwordAndAttack()});const houseAction=()=>{if(!toggleHouse())showToast(t('go_to_the_front_door_to'))};document.getElementById('houseBtn').onclick=houseAction;document.getElementById('touchHouse').addEventListener('click',houseAction);document.getElementById('bagBtn').onclick=()=>openStorage('bag');document.getElementById('hotbarBagBtn').onclick=()=>openStorage('bag');document.getElementById('touchBag').addEventListener('pointerdown',e=>{e.preventDefault();openStorage('bag')});const chestAction=()=>openStorage('chest');document.getElementById('chestBtn').onclick=chestAction;document.getElementById('touchChest').addEventListener('pointerdown',e=>{e.preventDefault();chestAction()});document.getElementById('sleepBtn').onclick=sleepInBed;document.getElementById('touchSleep').addEventListener('pointerdown',e=>{e.preventDefault();sleepInBed()});document.getElementById('fishBtn').onclick=fish;document.getElementById('touchFish').addEventListener('pointerdown',e=>{e.preventDefault();fish()});document.getElementById('touchCraft').addEventListener('pointerdown',e=>{e.preventDefault();openCrafting()});document.getElementById('touchPlace').addEventListener('pointerdown',e=>{e.preventDefault();placeBlock()});document.getElementById('craftingClose').onclick=closeCrafting;document.getElementById('craftingModal').addEventListener('click',e=>{if(e.target.id==='craftingModal')closeCrafting()});document.getElementById('craftingRecipes').addEventListener('click',e=>{const b=e.target.closest('[data-craft]');if(b)craftItem(b.dataset.craft)});document.getElementById('storageClose').onclick=closeStorage;document.getElementById('storageModal').addEventListener('click',e=>{if(e.target.id==='storageModal')closeStorage()});document.getElementById('storageGrid').addEventListener('click',e=>{const add=e.target.closest('[data-bag-add]');if(add){bagAddCraftIngredient(add.dataset.bagAdd);return}const bagSlot=e.target.closest('[data-bag-slot-index]');if(bagSlot){handleBagSlotClick(Number(bagSlot.dataset.bagSlotIndex));return}const slot=e.target.closest('[data-bag-craft-slot]');if(slot){bagReturnCraftSlot(Number(slot.dataset.bagCraftSlot));return}const result=e.target.closest('[data-bag-craft-output]');if(result){bagCraftResult();return}const b=e.target.closest('[data-transfer]');if(b)transferItem(b.dataset.transfer,b.dataset.dir)});
+document.getElementById('torchBtn').onclick=craftTorch;document.getElementById('buildBtn').onclick=placeBlock;document.getElementById('craftBtn').onclick=openCrafting;document.getElementById('eatBtn').onclick=eatApple;document.getElementById('toolBtn').onclick=changeTool;document.getElementById('swordBtn').onclick=equipBestSwordAndAttack;document.getElementById('touchSword').addEventListener('pointerdown',e=>{e.preventDefault();equipBestSwordAndAttack()});const houseAction=()=>{if(!toggleHouse())showToast(t('go_to_the_front_door_to'))};document.getElementById('houseBtn').onclick=houseAction;document.getElementById('touchHouse').addEventListener('click',houseAction);document.getElementById('bagBtn').onclick=()=>openStorage('bag');document.getElementById('hotbarBagBtn').onclick=()=>openStorage('bag');document.getElementById('touchBag').addEventListener('pointerdown',e=>{e.preventDefault();openStorage('bag')});const chestAction=()=>openStorage('chest');document.getElementById('chestBtn').onclick=chestAction;document.getElementById('touchChest').addEventListener('pointerdown',e=>{e.preventDefault();chestAction()});document.getElementById('sleepBtn').onclick=sleepInBed;document.getElementById('touchSleep').addEventListener('pointerdown',e=>{e.preventDefault();sleepInBed()});document.getElementById('fishBtn').onclick=fish;document.getElementById('touchFish').addEventListener('pointerdown',e=>{e.preventDefault();fish()});document.getElementById('touchCraft').addEventListener('pointerdown',e=>{e.preventDefault();openCrafting()});document.getElementById('touchPlace').addEventListener('pointerdown',e=>{e.preventDefault();placeBlock()});document.getElementById('touchBreak').addEventListener('pointerdown',e=>{e.preventDefault();breakPlacedBlock()});document.getElementById('touchBow').addEventListener('pointerdown',e=>{e.preventDefault();chooseTool('bow',true)});document.getElementById('bowBtn').onclick=()=>chooseTool('bow',true);document.getElementById('breakBtn').onclick=breakPlacedBlock;document.getElementById('touchBoat').addEventListener('pointerdown',e=>{e.preventDefault();boatAction()});document.getElementById('boatBtn').onclick=()=>boatAction();document.getElementById('craftingClose').onclick=closeCrafting;document.getElementById('craftingModal').addEventListener('click',e=>{if(e.target.id==='craftingModal')closeCrafting()});document.getElementById('craftingRecipes').addEventListener('click',e=>{const b=e.target.closest('[data-craft]');if(b)craftItem(b.dataset.craft)});document.getElementById('storageClose').onclick=closeStorage;document.getElementById('storageModal').addEventListener('click',e=>{if(e.target.id==='storageModal')closeStorage()});document.getElementById('storageGrid').addEventListener('click',e=>{const add=e.target.closest('[data-bag-add]');if(add){bagAddCraftIngredient(add.dataset.bagAdd);return}const bagSlot=e.target.closest('[data-bag-slot-index]');if(bagSlot){handleBagSlotClick(Number(bagSlot.dataset.bagSlotIndex));return}const slot=e.target.closest('[data-bag-craft-slot]');if(slot){bagReturnCraftSlot(Number(slot.dataset.bagCraftSlot));return}const result=e.target.closest('[data-bag-craft-output]');if(result){bagCraftResult();return}const b=e.target.closest('[data-transfer]');if(b)transferItem(b.dataset.transfer,b.dataset.dir)});
 const storageGridEl=document.getElementById('storageGrid');
 storageGridEl.addEventListener('dragstart',e=>{const slot=e.target.closest('[data-bag-slot-index]');if(!slot)return;e.dataTransfer.setData('text/plain',slot.dataset.bagSlotIndex);e.dataTransfer.effectAllowed='move';slot.classList.add('dragging')});
 storageGridEl.addEventListener('dragend',e=>{const slot=e.target.closest('[data-bag-slot-index]');if(slot)slot.classList.remove('dragging');storageGridEl.querySelectorAll('.drag-over').forEach(el=>el.classList.remove('drag-over'))});
@@ -2077,12 +2592,57 @@ document.getElementById('touchAxe').addEventListener('pointerdown',e=>{e.prevent
 let mpRoomApi=null,mpRoomUnsub=null,mpRoomToken=0;
 let mpClient=null,mpId=Math.random().toString(36).slice(2,10),mpPeers={},mpSendTimer=0,mpRoomName='',mpWanted=false,mpTopicBase='',mpName='',mpBrokerIdx=0,mpTries=0,mpRetryTimer=null,mpLibPromise=null;
 const MP_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+// ---- v4: tiešsaistes čats (MQTT tēma /chat vai Claude room presence) ----
+const chatPanel=document.getElementById('chatPanel'),chatLog=document.getElementById('chatLog'),chatForm=document.getElementById('chatForm'),chatInput=document.getElementById('chatInput');
+chatPanel.hidden=gameMode!=='mp';
+const peerBubbles={},chatLastId={};let myBubble=null,chatOut=null,chatLastSent=0;
+const cleanChat=v=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,120);
+function chatAdd(name,text,self,sys){
+  const el=document.createElement('div');el.className='m'+(self?' me':'')+(sys?' sys':'');el.dataset.ts=Date.now();
+  if(!sys){const b=document.createElement('b');b.textContent=name+': ';el.appendChild(b)}
+  const sp=document.createElement('span');sp.textContent=text;el.appendChild(sp);
+  chatLog.appendChild(el);while(chatLog.children.length>60)chatLog.firstChild.remove();chatLog.scrollTop=chatLog.scrollHeight;
+}
+const chatSystem=text=>chatAdd('',text,false,true);
+setInterval(()=>{const now=Date.now();for(const el of chatLog.children)el.classList.toggle('old',now-Number(el.dataset.ts)>15000)},1000);
+chatInput.addEventListener('focus',()=>{chatPanel.classList.add('open');stopAllMovement()});
+chatInput.addEventListener('blur',()=>chatPanel.classList.remove('open'));
+chatInput.addEventListener('keydown',e=>{if(e.key==='Escape'){chatInput.value='';chatInput.blur()}});
+chatForm.addEventListener('submit',e=>{e.preventDefault();const v=chatInput.value;chatInput.value='';chatInput.blur();chatSend(v)});
+function chatPos(){
+  const pos={x:Math.round(player.x*100)/100,y:Math.round(player.y*100)/100,name:mpName,boat:!!player.boating};
+  if(chatOut&&Date.now()<chatOut.until)pos.chat={id:chatOut.id,text:chatOut.text};
+  return pos;
+}
+function chatSend(text){
+  text=cleanChat(text);if(!text)return;
+  const online=!!mpRoomApi||!!(mpClient&&mpClient.connected);
+  if(!online){chatSystem(t('chat_not_connected'));return}
+  const now=Date.now();if(now-chatLastSent<700){chatSystem(t('chat_slow_down'));return}chatLastSent=now;
+  chatAdd(mpName||opts.name||t('player'),text,true);myBubble={text,until:now+6000};
+  if(mpRoomApi){chatOut={id:mpId+'-'+now,text,until:now+5000};mpRoomApi.presence({pos:chatPos()}).catch(()=>{})}
+  else{try{mpClient.publish(mpTopicBase+'/chat',JSON.stringify({id:mpId,name:mpName,text}),{qos:0})}catch(_){}}
+}
+function chatFromPeer(id,name,c){
+  if(!c||typeof c.id!=='string'||typeof c.text!=='string'||chatLastId[id]===c.id)return;
+  chatLastId[id]=c.id;const text=cleanChat(c.text);if(!text)return;
+  chatAdd(name,text,false);peerBubbles[id]={text,until:Date.now()+6000};
+}
+function drawChatBubble(sx,sy,b){
+  if(!b||Date.now()>b.until)return;
+  const left=(b.until-Date.now())/1000;let txt=b.text;if(txt.length>42)txt=txt.slice(0,41)+'…';
+  ctx.save();ctx.globalAlpha=Math.min(1,left);ctx.font='bold 11px system-ui';ctx.textAlign='center';
+  const w=ctx.measureText(txt).width+14;
+  ctx.fillStyle='rgba(255,252,240,.94)';ctx.fillRect(sx-w/2,sy-17,w,19);
+  ctx.beginPath();ctx.moveTo(sx-4,sy+2);ctx.lineTo(sx+4,sy+2);ctx.lineTo(sx,sy+7);ctx.fill();
+  ctx.fillStyle='#1b2a22';ctx.fillText(txt,sx,sy-4);ctx.restore();
+}
 const mpModal=document.getElementById('serversModal');
 const mpAddressInput=document.getElementById('mpAddress');
 mpAddressInput.value='';
 function mpStatus(s){const el=document.getElementById('mpStatus');if(el)el.textContent=s;}
 function renderMpPlayers(){const el=document.getElementById('mpPlayers');if(!el)return;const peers=Object.values(mpPeers);el.textContent=peers.length?peers.map(p=>`${p.name||'Spēlētājs'} (${Math.round(p.x)}, ${Math.round(p.y)})`).join(' · '):t('you_re_the_only_one_in');}
-function drawRemotePlayers(camX,camY){for(const p of Object.values(mpPeers)){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const sx=p.x*T-camX,sy=p.y*T-camY;if(sx<-40||sy<-45||sx>W+40||sy>H+40)continue;ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(sx,sy+11,10,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e7b77e';ctx.fillRect(sx-6,sy-13,12,11);ctx.fillStyle='#593c2b';ctx.fillRect(sx-7,sy-16,14,5);ctx.fillStyle='#4b8fc1';ctx.fillRect(sx-7,sy-2,14,13);ctx.fillStyle='#34495e';ctx.fillRect(sx-6,sy+10,5,7);ctx.fillRect(sx+1,sy+10,5,7);ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#102018';ctx.strokeText((p.name||t('player')).slice(0,16),sx,sy-20);ctx.fillStyle='#fff4d5';ctx.fillText((p.name||t('player')).slice(0,16),sx,sy-20);}}
+function drawRemotePlayers(camX,camY){for(const [pid,p] of Object.entries(mpPeers)){if(!Number.isFinite(p.x)||!Number.isFinite(p.y))continue;const sx=p.x*T-camX,sy=p.y*T-camY;if(sx<-40||sy<-45||sx>W+40||sy>H+40)continue;if(p.boat)drawBoatHull(ctx,sx,sy-4,false);ctx.fillStyle='#0006';ctx.beginPath();ctx.ellipse(sx,sy+11,10,4,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e7b77e';ctx.fillRect(sx-6,sy-13,12,11);ctx.fillStyle='#593c2b';ctx.fillRect(sx-7,sy-16,14,5);ctx.fillStyle='#4b8fc1';ctx.fillRect(sx-7,sy-2,14,13);ctx.fillStyle='#34495e';ctx.fillRect(sx-6,sy+10,5,7);ctx.fillRect(sx+1,sy+10,5,7);if(p.boat)drawBoatHull(ctx,sx,sy-4,true);ctx.font='bold 10px system-ui';ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='#102018';ctx.strokeText((p.name||t('player')).slice(0,16),sx,sy-20);ctx.fillStyle='#fff4d5';ctx.fillText((p.name||t('player')).slice(0,16),sx,sy-20);drawChatBubble(sx,sy-34,peerBubbles[pid]);}}
 function mpLoadLib(){
   if(window.mqtt)return Promise.resolve();
   if(mpLibPromise)return mpLibPromise;
@@ -2106,7 +2666,7 @@ function mpConnect(){
   const room=(document.getElementById('mpRoom').value.trim()||'draugi').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24)||'draugi';
   const name=(document.getElementById('mpName').value.trim()||t('player')).slice(0,16);
   if(mpRetryTimer){clearTimeout(mpRetryTimer);mpRetryTimer=null}
-  mpCleanClient();mpWanted=true;mpRoomName=room;mpName=name;mpTopicBase='blokupasaule23/'+room+'-'+worldSeed;mpTries=0;
+  mpCleanClient();mpWanted=true;mpRoomName=room;mpName=name;mpTopicBase='blokupasaule23/'+room+'-'+worldSeed+(worldGen===2?'g2':'');mpTries=0;
   mpStatus(t('connecting'));
   mpStartTransport();
 }
@@ -2120,12 +2680,14 @@ function mpStartTransport(){
   window.claude.use('room').then(async room=>{
     if(tok!==mpRoomToken||!mpWanted)return;
     if(!room){mpViaMqtt();return}
-    let r=room;try{r=await room.join(mpRoomName+'-'+worldSeed)}catch(_){}
+    let r=room;try{r=await room.join(mpRoomName+'-'+worldSeed+(worldGen===2?'g2':''))}catch(_){}
     if(tok!==mpRoomToken||!mpWanted){try{if(r!==room)r.leave()}catch(_){}return}
     mpRoomApi=r;
     mpRoomUnsub=r.onPeers(ch=>{
       const next={};
-      for(const p of ch.peers){if(p.isMe)continue;const q=p.presence&&p.presence.pos;if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))next[p.peer]={name:String(q.name||t('player')).slice(0,16),x:q.x,y:q.y,seen:Date.now()};}
+      for(const p of ch.peers){if(p.isMe)continue;const q=p.presence&&p.presence.pos;if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))next[p.peer]={name:String(q.name||t('player')).slice(0,16),x:q.x,y:q.y,boat:!!q.boat,seen:Date.now()};chatFromPeer(p.peer,next[p.peer].name,q.chat);}
+      for(const id in next)if(!mpPeers[id])chatSystem(t('chat_joined',[next[id].name]));
+      for(const id in mpPeers)if(!next[id])chatSystem(t('chat_left',[mpPeers[id].name]));
       mpPeers=next;renderMpPlayers();
     },()=>{mpStatus(t('connection_lost_press_join_to_try'))});
     mpSendTimer=1;mpStatus(t('connected_room')+mpRoomName);showToast(t('you_joined_the_online_room'));
@@ -2163,18 +2725,22 @@ function mpOpen(){
     if(!d||typeof d.id!=='string'||!/^[a-z0-9]{1,12}$/.test(d.id)||d.id===mpId)return;
     if(topic===mpTopicBase+'/state'){
       if(!Number.isFinite(d.x)||!Number.isFinite(d.y))return;
-      mpPeers[d.id]={name:String(d.name||t('player')).slice(0,16),x:d.x,y:d.y,seen:Date.now()};renderMpPlayers();
-    }else if(topic===mpTopicBase+'/leave'){delete mpPeers[d.id];renderMpPlayers()}
+      const fresh=!mpPeers[d.id];mpPeers[d.id]={name:String(d.name||t('player')).slice(0,16),x:d.x,y:d.y,boat:!!d.boat,seen:Date.now()};if(fresh)chatSystem(t('chat_joined',[mpPeers[d.id].name]));renderMpPlayers();
+    }else if(topic===mpTopicBase+'/leave'){if(mpPeers[d.id])chatSystem(t('chat_left',[mpPeers[d.id].name]));delete mpPeers[d.id];renderMpPlayers()}
+    else if(topic===mpTopicBase+'/chat'){
+      if(typeof d.text!=='string')return;const text=cleanChat(d.text);if(!text)return;
+      chatAdd(String(d.name||t('player')).slice(0,16),text,false);peerBubbles[d.id]={text,until:Date.now()+6000};
+    }
   });
   client.on('error',fail);client.on('close',fail);
 }
 function mpTick(dt){
-  if(mpRoomApi){mpSendTimer+=dt;if(mpSendTimer>.1){mpSendTimer=0;mpRoomApi.presence({pos:{x:Math.round(player.x*100)/100,y:Math.round(player.y*100)/100,name:mpName}}).catch(()=>{})}return}
+  if(mpRoomApi){mpSendTimer+=dt;if(mpSendTimer>.1){mpSendTimer=0;mpRoomApi.presence({pos:chatPos()}).catch(()=>{})}return}
   if(!mpClient||!mpClient.connected)return;
   mpSendTimer+=dt;
   if(mpSendTimer>.2){
     mpSendTimer=0;
-    try{mpClient.publish(mpTopicBase+'/state',JSON.stringify({id:mpId,name:mpName,x:Math.round(player.x*100)/100,y:Math.round(player.y*100)/100}),{qos:0})}catch(_){}
+    try{mpClient.publish(mpTopicBase+'/state',JSON.stringify({id:mpId,name:mpName,x:Math.round(player.x*100)/100,y:Math.round(player.y*100)/100,boat:!!player.boating}),{qos:0})}catch(_){}
     const now=Date.now();let changed=false;
     for(const k of Object.keys(mpPeers)){if(now-mpPeers[k].seen>8000){delete mpPeers[k];changed=true}}
     if(changed)renderMpPlayers();
@@ -2237,10 +2803,10 @@ window.__saveGame=()=>{try{save()}catch(e){}};
       const card=document.createElement('div');card.className='world-card';
       const info=document.createElement('div');info.className='wc-info';
       const nm=document.createElement('strong');nm.textContent=w.name;
-      const meta=document.createElement('small');meta.textContent=t('world_meta',[w.seedLabel,w.day||1])+(w.last?' · '+new Date(w.last).toLocaleDateString():'');
+      const meta=document.createElement('small');meta.textContent=t('world_meta',[w.seedLabel,w.day||1])+(w.last?' · '+new Date(w.last).toLocaleDateString():'')+' · '+t(w.worldGen===2?'gen_islands_tag':'gen_classic_tag');
       info.append(nm,meta);
       const play=document.createElement('button');play.type='button';play.className='btn gold';play.textContent=t('play');
-      play.onclick=()=>begin({mode:'sp',worldId:w.id,saveKey:w.key,seed:(w.seed>>>0)||0,seedLabel:String(w.seedLabel)});
+      play.onclick=()=>begin({mode:'sp',worldId:w.id,saveKey:w.key,seed:(w.seed>>>0)||0,seedLabel:String(w.seedLabel),worldGen:w.worldGen===2?2:1});
       const del=document.createElement('button');del.type='button';del.className='btn secondary';del.textContent='🗑';del.title=t('delete_world');del.setAttribute('aria-label',t('delete_world')+': '+w.name);
       del.onclick=()=>{
         if(!confirm(t('delete_world_confirm',[w.name])))return;
@@ -2263,9 +2829,9 @@ window.__saveGame=()=>{try{save()}catch(e){}};
     const label=$('tSeed').value.trim()||randomSeedLabel();
     const name=($('tWorldName').value.trim()||t('world_default_name',[loadWorlds().length+1])).slice(0,24);
     const id='w'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-    const w={id,name,seed:seedFrom(label),seedLabel:label,key:'blokuWorld:'+id,created:Date.now(),last:Date.now(),day:1};
+    const w={id,name,seed:seedFrom(label),seedLabel:label,key:'blokuWorld:'+id,created:Date.now(),last:Date.now(),day:1,worldGen:$('tGen2').checked?2:1};
     const l=loadWorlds();l.push(w);saveWorlds(l);
-    begin({mode:'sp',worldId:id,saveKey:w.key,seed:w.seed,seedLabel:label});
+    begin({mode:'sp',worldId:id,saveKey:w.key,seed:w.seed,seedLabel:label,worldGen:w.worldGen});
   };
   $('tSeed').addEventListener('keydown',e=>{if(e.key==='Enter')$('tCreate').click()});
   try{$('tName').value=localStorage.getItem('blokuName')||t('player');$('tRoom').value=localStorage.getItem('blokuRoom')||'draugi'}catch(_){$('tName').value=t('player');$('tRoom').value='draugi'}
@@ -2274,7 +2840,7 @@ window.__saveGame=()=>{try{save()}catch(e){}};
     const room=($('tRoom').value.trim()||'draugi').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24)||'draugi';
     const label=$('tSeedMp').value.trim()||room;
     try{localStorage.setItem('blokuName',name);localStorage.setItem('blokuRoom',room)}catch(_){}
-    begin({mode:'mp',seed:seedFrom(label),seedLabel:label,room,name});
+    begin({mode:'mp',seed:seedFrom(label),seedLabel:label,room,name,worldGen:2});
   };
   show('main');
 })();
