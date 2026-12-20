@@ -1801,6 +1801,14 @@
   "status_water": {
    "lv": "Jūras krastā 🌊",
    "en": "At sea 🌊"
+  },
+  "room_password": {
+   "lv": "Parole (nav obligāta)",
+   "en": "Password (optional)"
+  },
+  "host_room": {
+   "lv": "Izveidot savu istabu",
+   "en": "Host your own room"
   }
  }
 }

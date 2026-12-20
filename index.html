@@ -653,7 +653,10 @@ html:fullscreen .game-viewport canvas,html:-webkit-full-screen .game-viewport ca
 <label><span data-i18n="your_name">Tavs vārds</span><input id="tName" maxlength="16" autocomplete="off"/></label>
 <label><span data-i18n="server_room">Serveris (istabas nosaukums)</span><input id="tRoom" maxlength="24" autocomplete="off"/></label>
 <label><span data-i18n="seed_optional_mp">Sēkla (nav obligāta)</span><input id="tSeedMp" maxlength="32" autocomplete="off"/></label>
+<label><span data-i18n="room_password">Parole (nav obligāta)</span><input id="tPass" maxlength="24" autocomplete="off"/></label>
 <button class="btn gold title-btn" data-i18n="join_server" id="tJoin" type="button">Pievienoties serverim</button>
+<button class="btn gold title-btn" data-i18n="host_room" id="tHost" type="button">Izveidot savu istabu</button>
+<div class="title-hint" id="tMyRooms"></div>
 <p class="title-hint" data-i18n="mp_help"></p>
 <button class="btn secondary" data-i18n="back" id="tBackM" type="button">← Atpakaļ</button>
 </div>
@@ -817,8 +820,25 @@ function resizeGameCanvas(){
 if('ResizeObserver' in window){const canvasResizeObserver=new ResizeObserver(resizeGameCanvas);canvasResizeObserver.observe(gameViewport);}
 window.addEventListener('resize',resizeGameCanvas,{passive:true});
 resizeGameCanvas();
-const nodes=new Map(),placed=new Map();
+let mpApplying=false;
+class SyncMap extends Map{constructor(t){super();this.tag=t}set(k,v){const ch=this.get(k)!==v;super.set(k,v);if(ch)mpEmit(this.tag,[k,v]);return this}delete(k){const h=this.has(k),r=super.delete(k);if(h)mpEmit(this.tag,[k,null]);return r}}
+class SyncSet extends Set{constructor(t){super();this.tag=t}add(v){const h=this.has(v);super.add(v);if(!h)mpEmit(this.tag,v);return this}}
+const nodes=new Map(),placed=new SyncMap('pl');
 const key=(x,y)=>x+','+y;
+const VCELL=64,villages=new Map(),claimed=new SyncSet('cl'),npcs=new Map(),vdead={};
+const tr=(en,lv)=>document.documentElement.lang==='lv'?lv:en;
+const VPAL={rgb:{wall:['#26282b','#2e8b3e'],roof:'#c0392b',trim:'#101010',path:'#7a6652'},raid:{wall:['#f2f6ff','#dbe6fa'],roof:'#2f6fd6',trim:'#7d9ad0',path:'#c3cee3'}};
+const SLOTS=[[-8,-8],[4,-8],[-8,3],[4,3]];
+function villageCell(cx,cy){const k=cx+','+cy;if(villages.has(k))return villages.get(k);let v=null;
+ if(noise(cx,cy,501)<.8&&Math.hypot(cx*VCELL+32-21,cy*VCELL+32-24)>55){const vx=cx*VCELL+14+Math.floor(noise(cx,cy,503)*36),vy=cy*VCELL+14+Math.floor(noise(cx,cy,504)*36);const c0=genTileRaw(vx,vy);let land=0;
+  for(let dy=-10;dy<=10;dy+=10)for(let dx=-10;dx<=10;dx+=10){const tl=genTileRaw(vx+dx,vy+dy);if(tl&&!isWaterTile(tl)&&tl!=='floor')land++}
+  if(c0&&!isWaterTile(c0)&&c0!=='floor'&&land>=6)v={x:vx,y:vy,type:noise(cx,cy,502)<.3?'raid':'rgb',id:k,tile:c0}}
+ villages.set(k,v);return v}
+function villageAt(x,y){const v=villageCell(Math.floor(x/VCELL),Math.floor(y/VCELL));return v&&Math.abs(x-v.x)<=10&&Math.abs(y-v.y)<=10?v:null}
+function findVillage(px,py,type,r){let best=null,bd=r;const c=Math.ceil(r/VCELL),cx=Math.floor(px/VCELL),cy=Math.floor(py/VCELL);for(let j=-c;j<=c;j++)for(let i=-c;i<=c;i++){const v=villageCell(cx+i,cy+j);if(!v||(type&&v.type!==type))continue;const d=Math.hypot(v.x-px,v.y-py);if(d<bd){bd=d;best=v}}return best}
+function nearVillages(r){const out=[],c=Math.ceil(r/VCELL),cx=Math.floor(player.x/VCELL),cy=Math.floor(player.y/VCELL);for(let j=-c;j<=c;j++)for(let i=-c;i<=c;i++){const v=villageCell(cx+i,cy+j);if(v&&Math.hypot(v.x-player.x,v.y-player.y)<=r)out.push(v)}return out}
+const slotBuilt=(v,s)=>v.type==='raid'||s<2||claimed.has(v.id+':'+s);
+function villageBlocked(gx,gy){const v=villageAt(gx,gy);if(!v)return false;if(gx>=v.x-1&&gx<=v.x&&gy>=v.y-1&&gy<=v.y)return true;for(let s=0;s<4;s++){if(!slotBuilt(v,s))continue;const hx=v.x+SLOTS[s][0],hy=v.y+SLOTS[s][1];if(gx>=hx&&gx<hx+4&&gy>=hy&&gy<hy+3)return true}return false}
 let player={x:22.5,y:25.5,faceX:0,faceY:-1,hp:10,food:10};
 let respawnInvulnerability=0,playerHitCooldown=0;
 let mapShown=false,mapRefreshTimer=0,autosaveTimer=0;
@@ -1028,7 +1048,7 @@ document.getElementById('mapToggleBtn').addEventListener('click',()=>toggleMiniM
 document.getElementById('mapCloseBtn').addEventListener('click',()=>toggleMiniMap(false));
 
 // ---------- Endless world: chunks generated on demand from the seed ----------
-const CH=16,chunks=new Map(),depleted=new Set(),damaged=new Map();
+const CH=16,chunks=new Map(),depleted=new SyncSet('dp'),damaged=new Map();
 const fixedNodes=new Map([[25,25,'tree'],[28,23,'tree'],[29,23,'tree'],[28,28,'rock'],[31,27,'rock'],[33,28,'coal'],[15,27,'tree'],[13,23,'berry'],[27,31,'tree']].map(([x,y,t])=>[key(x,y),t]));
 const nodeHp={tree:3,rock:3,coal:3,ironOre:4,diamondOre:5,berry:1};
 function genTile1(x,y){
@@ -1155,8 +1175,9 @@ function landReach(px,py,R){
   const reached=new Uint8Array(S*S);for(let h=0;h<q.length;h+=2)reached[(q[h+1]-oy)*S+(q[h]-ox)]=1;
   return (x,y)=>{const ix=x-ox,iy=y-oy;return ix>=0&&iy>=0&&ix<S&&iy<S&&reached[iy*S+ix]===1};
 }
-function genTile(x,y){return worldGen===2?genTile2(x,y):genTile1(x,y)}
-function genNode(x,y,tile){return worldGen===2?genNode2(x,y,tile):genNode1(x,y,tile)}
+function genTileRaw(x,y){return worldGen===2?genTile2(x,y):genTile1(x,y)}
+function genTile(x,y){const r=genTileRaw(x,y),v=villageAt(x,y);return v&&(!r||isWaterTile(r))?v.tile:r}
+function genNode(x,y,tile){if(villageAt(x,y))return null;return worldGen===2?genNode2(x,y,tile):genNode1(x,y,tile)}
 
 function genChunk(cx,cy){
   const arr=new Array(CH*CH);
@@ -1383,7 +1404,8 @@ function openStorage(mode='bag'){
   storageMode=mode;chestOpen=mode==='chest';renderStorage();document.getElementById('storageModal').classList.add('open');stopAllMovement();
 }
 function closeStorage(){if(storageMode==='bag')returnBagCraftItems();bagSelectedSlot=null;document.getElementById('storageModal').classList.remove('open');chestOpen=false}
-function persistQuietly(){try{const data={version:15,worldGen,seed:worldSeed,seedLabel,mode:gameMode,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,endless:1,depleted:[...depleted],damaged:[...damaged],placed:[...placed.entries()],zombies};localStorage.setItem(SAVE_KEY,JSON.stringify(data));touchWorldMeta()}catch(e){}}
+let noSave=false,saveWarned=false;
+function persistQuietly(){if(noSave)return;try{const data={version:15,worldGen,seed:worldSeed,seedLabel,mode:gameMode,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,endless:1,depleted:[...depleted],damaged:[...damaged],placed:[...placed.entries()],zombies,claimed:[...claimed]};localStorage.setItem(SAVE_KEY,JSON.stringify(data));touchWorldMeta()}catch(e){if(!saveWarned){saveWarned=true;showToast(t('couldn_t_save_because_of_your'))}}}
 function transferItem(id,dir){if(!storableItems.includes(id))return;if(dir==='toChest'){if(inv[id]<=0)return;inv[id]--;chest[id]++}else{if(chest[id]<=0)return;chest[id]--;inv[id]++}renderInv();renderStorage();persistQuietly()}
 function transferAll(dir){storableItems.forEach(id=>{if(dir==='toChest'){chest[id]+=inv[id];inv[id]=0}else{inv[id]+=chest[id];chest[id]=0}});renderInv();renderStorage();persistQuietly();showToast(dir==='toChest'?t('everything_went_into_the_chest'):t('everything_taken_from_the_chest'))}
 // ZIEMAS PASAULE: visa karte ir sniegā — sniegoti meži, aizsaluši krasti, sniega kāpas un ledains purvs.
@@ -2063,7 +2085,7 @@ function draw(){
     const b=placed.get(key(x,y));if(b==='craftingTable')drawCraftingTable(sx,sy);else if(b)drawTile(x,y,'woodblock',sx,sy);
     const n=nodes.get(key(x,y));if(n){if(worldGen===2)drawNode2(n,sx,sy,x,y,tt);else drawNode(n,sx,sy)}
   }
-  drawFishingPier(camX,camY);
+  drawFishingPier(camX,camY);if(!insideHouse)drawVillages(camX,camY);
   if(insideHouse)drawHouseInterior(camX,camY);else drawHouse(camX,camY);
   const homeAction=nearbyHomeAction();
   drawHomeHighlight(camX,camY,homeAction);
@@ -2071,7 +2093,7 @@ function draw(){
     if(insideHouse){if(isNearChest())drawChestPrompt(camX,camY);else drawBedPrompt(camX,camY);}
     else{drawCraftingPrompt(camX,camY);drawFishingPrompt(camX,camY);}
   }
-  drawZombies(camX,camY);drawArrows(camX,camY);drawRemotePlayers(camX,camY);drawPlayer(camX,camY);drawChatBubble(player.x*T-camX,player.y*T-camY-34,myBubble);
+  drawZombies(camX,camY);drawNpcs(camX,camY);drawArrows(camX,camY);drawRemotePlayers(camX,camY);drawPlayer(camX,camY);drawChatBubble(player.x*T-camX,player.y*T-camY-34,myBubble);
   if(!insideHouse)drawWeather(camX,camY);
   drawFx(camX,camY);
   // Gradual sunset/night tint and a soft lantern-like pool around the player.
@@ -2082,7 +2104,7 @@ function draw(){
   drawAtmosphere(camX,camY,phase);
   const vignette=ctx.createRadialGradient(W/2,H/2,H*.25,W/2,H/2,H*.8);if(worldGen===2){vignette.addColorStop(0,'rgba(255,250,235,0)');vignette.addColorStop(.7,'rgba(255,245,220,.03)');vignette.addColorStop(1,'rgba(10,30,20,.14)')}else{vignette.addColorStop(0,'rgba(200,225,245,0)');vignette.addColorStop(.7,'rgba(190,215,240,.06)');vignette.addColorStop(1,'rgba(15,35,60,.12)')}ctx.fillStyle=vignette;ctx.fillRect(0,0,W,H);
 }
-function isBlocked(x,y){
+function isBlocked(x,y){if(!insideHouse&&villageBlocked(Math.floor(x),Math.floor(y)))return true;
   if(insideHouse){
     // While indoors, keep the player inside the room until they use the doorway.
     if(x<house.x+.48||x>house.x+house.w-.48||y<house.y+.42||y>house.y+house.h-.48)return true;
@@ -2173,7 +2195,7 @@ function openWardrobe(){
   return true;
 }
 function closestNode(tx,ty){let best=null,bd=999;const px=Math.floor(player.x),py=Math.floor(player.y);for(let oy=-4;oy<=4;oy++)for(let ox=-4;ox<=4;ox++){const x=px+ox,y=py+oy,n=nodes.get(key(x,y));if(!n)continue;const d=Math.hypot(x+.5-player.x,y+.5-player.y);if(d<bd){bd=d;best={x,y,n}}}return best&&bd<3.4?best:null}
-function zombieBlocked(x,y){
+function zombieBlocked(x,y){if(villageBlocked(Math.floor(x),Math.floor(y)))return true;
   const gx=Math.floor(x),gy=Math.floor(y),tile=tileAt(gx,gy);
   if(isPierTile(gx,gy))return false;
   if(!tile||tile==='water'||tile==='deepwater'||tile==='floor'||placed.has(key(gx,gy)))return true;
@@ -2203,7 +2225,7 @@ function updateZombies(dt){
   // Naktī reizēm parādās jauns zombijs tuvāk izpētes vietai, bet ne tieši blakus spēlētājam.
   zombieSpawnTimer+=dt;if(zombieSpawnTimer>(night?3:7)){zombieSpawnTimer=0;zombies=zombies.filter(z=>Math.hypot(z.x-player.x,z.y-player.y)<70);if(zombies.length<(night?22:12)&&trySpawnZombie(20,34)&&night&&Math.random()<.3)showToast(t('a_zombie_appeared_in_the_dark'))}
 }
-function attackZombie(){
+function attackZombie(){if(npcAttack())return;
   if(!isSwordTool()){showToast(t('to_fight_first_draw_a_sword'));return;}
   if((inv[selected]||0)<1){showToast(t('that_sword_isn_t_in_your_2'));return;}
   let target=null,best=2.15;
@@ -2272,7 +2294,7 @@ function shootArrow(aimX,aimY){
   const m=Math.hypot(dx,dy)||1;dx/=m;dy/=m;
   player.faceX=Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0;player.faceY=Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0;
   inv.arrow--;bowCooldown=.5;bowDraw=.22;
-  arrows.push({x:player.x+dx*.6,y:player.y-.1+dy*.6,vx:dx*13,vy:dy*13,life:0,max:11});
+  arrows.push({x:player.x+dx*.6,y:player.y-.1+dy*.6,vx:dx*13,vy:dy*13,life:0,max:11});mpEmit('ar',[Math.round((player.x+dx*.6)*100)/100,Math.round((player.y-.1+dy*.6)*100)/100,Math.round(dx*100)/100,Math.round(dy*100)/100]);
   renderInv();
 }
 function arrowStopped(x,y){
@@ -2289,7 +2311,7 @@ function updateArrows(dt){
     for(let k=0;k<steps&&!dead;k++){
       a.x+=sx;a.y+=sy;a.life+=Math.hypot(sx,sy);
       if(a.life>a.max){dead=true;break}
-      const z=zombies.find(q=>Math.hypot(q.x-a.x,q.y-a.y)<.65);
+      const z=a.fake?null:zombies.find(q=>Math.hypot(q.x-a.x,q.y-a.y)<.65);
       if(z){
         z.hp-=2;z.flash=.16;spawnFx(z.x*T,z.y*T-8,'hit',9);dead=landed=true;
         if(z.hp<=0){zombies=zombies.filter(q=>q!==z);inv.apple+=1;showToast(t('zombie_defeated_you_found_1_apple'))}
@@ -2297,7 +2319,7 @@ function updateArrows(dt){
         persistQuietly();
       }else if(arrowStopped(a.x,a.y)){spawnFx(a.x*T,a.y*T,'rock',3);dead=landed=true}
     }
-    if(dead){arrows.splice(i,1);if(landed&&Math.random()<.3){inv.arrow++;floatText(a.x*T,a.y*T-8,'+1 ➳')}renderInv()}
+    if(dead){arrows.splice(i,1);if(landed&&!a.fake&&Math.random()<.3){inv.arrow++;floatText(a.x*T,a.y*T-8,'+1 ➳')}renderInv()}
   }
 }
 function drawArrows(camX,camY){
@@ -2386,7 +2408,7 @@ function fish(){
   persistQuietly();
 }
 function useSelected(){
-  if(activateHomeAction())return;
+  if(activateHomeAction())return;if(!insideHouse&&!(isSwordTool()&&zombieInReach())&&(npcTalk()||plotClaim()))return;
   if(insideHouse){
     if(isNearChest())openStorage('chest');
     else if(isNearBed())sleepInBed();
@@ -2400,9 +2422,12 @@ function useSelected(){
   if(selected==='bow'){shootArrow();return}
   interact();
 }
-function save(){try{const data={version:15,worldGen,seed:worldSeed,seedLabel,mode:gameMode,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,endless:1,depleted:[...depleted],damaged:[...damaged],placed:[...placed.entries()],zombies};localStorage.setItem(SAVE_KEY,JSON.stringify(data));touchWorldMeta();showToast(t('game_saved_on_this_device'))}catch(e){showToast(t('couldn_t_save_because_of_your'))}}
-function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.player||!d.inv)return false;const saveVersion=Number(d.version)||1;player={x:22.5,y:25.5,faceX:0,faceY:-1,hp:10,food:10,...d.player};player.x=Number(player.x)||22.5;player.y=Number(player.y)||25.5;player.hp=Math.max(0,Math.min(10,Number(player.hp)||10));player.food=Math.max(0,Math.min(10,Number(player.food)||0));respawnInvulnerability=0;playerHitCooldown=0;inv={wood:0,stone:0,iron:0,diamond:0,coal:0,apple:0,torch:0,block:0,craftingTable:0,fish:0,woodSword:0,stoneSword:0,ironSword:0,diamondSword:0,bow:0,arrow:0,boat:0,...d.inv};player.boating=!!player.boating;if(player.boating&&!isWaterTile(tileAt(Math.floor(player.x),Math.floor(player.y)))){player.boating=false;inv.boat=(inv.boat||0)+1}chest={...defaultChest,...(d.chest||{})};if(saveVersion<13){swordTools.forEach(id=>{if((inv[id]||0)+(chest[id]||0)<1)inv[id]=1;});}if(saveVersion<14){if((inv.bow||0)+(chest.bow||0)<1)inv.bow=1;if((inv.arrow||0)+(chest.arrow||0)<1)inv.arrow=12;}selected=d.selected||'axe';const allowedSlots=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','axe','pick','fish','woodSword','stoneSword','ironSword','diamondSword','bow','arrow','boat'];const oldSlots=Array.isArray(d.bagSlots)?d.bagSlots:[];const validSlots=oldSlots.length>=12&&new Set(oldSlots).size===oldSlots.length&&oldSlots.every(id=>allowedSlots.includes(id));bagSlots=validSlots?[...oldSlots,...defaultBagSlots.filter(id=>!oldSlots.includes(id))]:[...defaultBagSlots];bagSelectedSlot=null;dayTicks=d.dayTicks||0;day=d.day||1;lastSeason=seasonOf(day);insideHouse=!!d.insideHouse;equippedOutfit=Object.prototype.hasOwnProperty.call(outfits,d.outfit)?d.outfit:'winter';if(!insideHouse&&tileAt(Math.floor(player.x),Math.floor(player.y))==='floor'){player.x=house.x+2.5;player.y=house.y+house.h+.52;}nodes.clear();chunks.clear();depleted.clear();damaged.clear();if(d.endless){(d.depleted||[]).forEach(k=>depleted.add(k));(d.damaged||[]).forEach(([k,h])=>damaged.set(k,h))}if(Array.isArray(d.placed)){placed.clear();d.placed.forEach(([k,v])=>placed.set(k,v===true?'woodblock':v))}if(!insideHouse&&isBlocked(player.x,player.y)){player.x=house.x+2.5;player.y=house.y+house.h+.7;if(player.boating){player.boating=false;inv.boat=(inv.boat||0)+1}}if(Array.isArray(d.zombies)){zombies=d.zombies.filter(z=>Number.isFinite(z.x)&&Number.isFinite(z.y)&&Number.isFinite(z.hp)).slice(0,50);zombies.forEach(z=>{z.maxHp=z.maxHp||3;z.attackCooldown=z.attackCooldown||0;z.flash=z.flash||0})}else spawnInitialZombies();if((d.version||1)<2&&!nodes.has(key(25,25)))setNode(25,25,'tree',3);if(!['axe','pick','bow',...swordTools].includes(selected)|| (isSwordTool(selected)&&(inv[selected]||0)<1))selected='axe';renderInv();updateHud();updateToolUI();if(saveVersion<15)persistQuietly();return true}catch(e){return false}}
-function reset(){if(!confirm(t('start_over_your_current_save_will')))return;localStorage.removeItem(SAVE_KEY);location.reload()}
+function save(){if(noSave)return;try{const data={version:15,worldGen,seed:worldSeed,seedLabel,mode:gameMode,player,inv,chest,selected,bagSlots,dayTicks,day,insideHouse,outfit:equippedOutfit,endless:1,depleted:[...depleted],damaged:[...damaged],placed:[...placed.entries()],zombies,claimed:[...claimed]};localStorage.setItem(SAVE_KEY,JSON.stringify(data));touchWorldMeta();showToast(t('game_saved_on_this_device'))}catch(e){showToast(t('couldn_t_save_because_of_your'))}}
+function load(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return false;const d=JSON.parse(raw);if(!d||!d.player||!d.inv)return false;const saveVersion=Number(d.version)||1;player={x:22.5,y:25.5,faceX:0,faceY:-1,hp:10,food:10,...d.player};player.x=Number(player.x)||22.5;player.y=Number(player.y)||25.5;player.hp=Math.max(0,Math.min(10,Number(player.hp)||10));player.food=Math.max(0,Math.min(10,Number(player.food)||0));respawnInvulnerability=0;playerHitCooldown=0;inv={wood:0,stone:0,iron:0,diamond:0,coal:0,apple:0,torch:0,block:0,craftingTable:0,fish:0,woodSword:0,stoneSword:0,ironSword:0,diamondSword:0,bow:0,arrow:0,boat:0,...d.inv};player.boating=!!player.boating;if(player.boating&&!isWaterTile(tileAt(Math.floor(player.x),Math.floor(player.y)))){player.boating=false;inv.boat=(inv.boat||0)+1}chest={...defaultChest,...(d.chest||{})};if(saveVersion<13){swordTools.forEach(id=>{if((inv[id]||0)+(chest[id]||0)<1)inv[id]=1;});}if(saveVersion<14){if((inv.bow||0)+(chest.bow||0)<1)inv.bow=1;if((inv.arrow||0)+(chest.arrow||0)<1)inv.arrow=12;}selected=d.selected||'axe';const allowedSlots=['wood','stone','iron','diamond','coal','apple','torch','block','craftingTable','axe','pick','fish','woodSword','stoneSword','ironSword','diamondSword','bow','arrow','boat'];const oldSlots=Array.isArray(d.bagSlots)?d.bagSlots:[];const validSlots=oldSlots.length>=12&&new Set(oldSlots).size===oldSlots.length&&oldSlots.every(id=>allowedSlots.includes(id));bagSlots=validSlots?[...oldSlots,...defaultBagSlots.filter(id=>!oldSlots.includes(id))]:[...defaultBagSlots];bagSelectedSlot=null;dayTicks=d.dayTicks||0;day=d.day||1;lastSeason=seasonOf(day);insideHouse=!!d.insideHouse;equippedOutfit=Object.prototype.hasOwnProperty.call(outfits,d.outfit)?d.outfit:'winter';if(!insideHouse&&tileAt(Math.floor(player.x),Math.floor(player.y))==='floor'){player.x=house.x+2.5;player.y=house.y+house.h+.52;}claimed.clear();(Array.isArray(d.claimed)?d.claimed:[]).forEach(k=>claimed.add(String(k)));nodes.clear();chunks.clear();depleted.clear();damaged.clear();if(d.endless){(d.depleted||[]).forEach(k=>depleted.add(k));(d.damaged||[]).forEach(([k,h])=>damaged.set(k,h))}if(Array.isArray(d.placed)){placed.clear();d.placed.forEach(([k,v])=>placed.set(k,v===true?'woodblock':v))}if(!insideHouse&&isBlocked(player.x,player.y)){player.x=house.x+2.5;player.y=house.y+house.h+.7;if(player.boating){player.boating=false;inv.boat=(inv.boat||0)+1}}if(Array.isArray(d.zombies)){zombies=d.zombies.filter(z=>Number.isFinite(z.x)&&Number.isFinite(z.y)&&Number.isFinite(z.hp)).slice(0,50);zombies.forEach(z=>{z.maxHp=z.maxHp||3;z.attackCooldown=z.attackCooldown||0;z.flash=z.flash||0})}else spawnInitialZombies();if((d.version||1)<2&&!nodes.has(key(25,25)))setNode(25,25,'tree',3);if(!['axe','pick','bow',...swordTools].includes(selected)|| (isSwordTool(selected)&&(inv[selected]||0)<1))selected='axe';renderInv();updateHud();updateToolUI();if(saveVersion<15)persistQuietly();return true}catch(e){return false}}
+function reset(){if(!confirm(t('start_over_your_current_save_will')))return;
+  noSave=true; // stop pagehide / blur / autosave from writing the old world back during the reload
+  try{localStorage.removeItem(SAVE_KEY);if(gameMode==='sp'&&opts.worldId){const l=JSON.parse(localStorage.getItem('blokuWorlds')||'[]'),w=l.find(x=>x.id===opts.worldId);if(w){w.day=1;w.last=Date.now();localStorage.setItem('blokuWorlds',JSON.stringify(l))}}}catch(_){}
+  location.reload()}
 function showModal(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('modal').classList.add('open')}
 
 const tutorialSteps=[
@@ -2433,6 +2458,157 @@ document.getElementById('tutorialNext').addEventListener('click',()=>{if(tutoria
 document.getElementById('tutorialOverlay').addEventListener('click',e=>{if(e.target.id==='tutorialOverlay')closeTutorial(true)});
 
 function gameIsPaused(){return wardrobeDialog.open||!document.getElementById('tutorialOverlay').hidden||document.getElementById('storageModal').classList.contains('open')||document.getElementById('craftingModal').classList.contains('open')||document.getElementById('modal').classList.contains('open')||document.getElementById('serversModal').classList.contains('open')}
+
+
+// ---- ver7: multiplayer sync (blocks, resources, plots, raids, time, arrows) ----
+let evN=0;const evOut=[],evSeen=new Set(),evRate={};
+const PL_OK=new Set(['woodblock','craftingTable']),okKey=k=>typeof k==='string'&&/^-?\d{1,6},-?\d{1,6}$/.test(k);
+const mpOnline=()=>!!mpRoomApi||!!(mpClient&&mpClient.connected);
+function mpMaster(excl){if(gameMode!=='mp')return true;return [mpId,...Object.keys(mpPeers)].filter(x=>x!==excl).sort()[0]===mpId}
+function mpEmit(type,d){if(mpApplying||gameMode!=='mp'||!mpOnline())return;const e={i:mpId+'-'+(++evN),t:type,d};
+ if(mpRoomApi){e.u=Date.now()+5000;evOut.push(e)}else{try{mpClient.publish(mpTopicBase+'/ev',JSON.stringify({id:mpId,e:{i:e.i,t:type,d}}),{qos:0})}catch(_){}}}
+function mpEvent(from,e){if(!e||typeof e.i!=='string'||e.i.length>40||typeof e.t!=='string'||evSeen.has(e.i))return;evSeen.add(e.i);if(evSeen.size>1500)evSeen.delete(evSeen.values().next().value);
+ const now=Date.now(),r=evRate[from]||(evRate[from]={n:0,t:now});if(now-r.t>5000){r.n=0;r.t=now}if(++r.n>200)return;
+ mpApplying=true;try{mpApply(String(from),e.t,e.d)}catch(_){}finally{mpApplying=false}}
+function mpApply(from,t,d){
+ if(t==='pl'){if(Array.isArray(d)&&okKey(d[0])&&(d[1]===null||PL_OK.has(d[1]))){if(d[1]===null)placed.delete(d[0]);else{placed.set(d[0],d[1]);if(Math.floor(player.x)+','+Math.floor(player.y)===d[0])player.y-=1.2}}}
+ else if(t==='dp'){if(okKey(d)){depleted.add(d);nodes.delete(d);damaged.delete(d)}}
+ else if(t==='cl'){if(typeof d==='string'&&/^-?\d{1,4},-?\d{1,4}:[23]$/.test(d))claimed.add(d)}
+ else if(t==='ar'){if(Array.isArray(d)&&d.length===4&&d.every(Number.isFinite)&&arrows.length<40)arrows.push({x:d[0],y:d[1],vx:d[2]*13,vy:d[3]*13,life:0,max:11,fake:true})}
+ else if(t==='raid'){if(d&&Number.isFinite(d.x)&&Number.isFinite(d.y)&&typeof d.v==='string'&&/^-?\d{1,4},-?\d{1,4}$/.test(d.v)&&Array.isArray(d.ids)){const [cx,cy]=d.v.split(',').map(Number),tg=villageCell(cx,cy),ids=d.ids.slice(0,4).map(x=>String(x).slice(0,12));if(tg&&ids.length&&!ids.some(i=>npcs.has(i)))spawnRaid(d.x,d.y,tg,ids)}}
+ else if(t==='nh'){if(d&&typeof d.id==='string'&&Number.isFinite(d.hp)){const n=npcs.get(d.id);if(n){n.hp=Math.min(n.hp,d.hp);n.flash=.2;if(n.hp<=0)npcs.delete(d.id)}if(d.hp<=0)vdead[d.id]=Date.now()+90000}}
+ else if(t==='al'){if(typeof d==='string'&&/^-?\d{1,4},-?\d{1,4}$/.test(d)){const [cx,cy]=d.split(',').map(Number),vv=villageCell(cx,cy);if(vv)vv.alert=Date.now()+6000}}
+ else if(t==='clr'){for(const [id,n] of npcs)if(n.kind==='raider')npcs.delete(id)}
+ else if(t==='time'){if(d&&Number.isFinite(d.day)&&Number.isFinite(d.dayTicks)&&d.day>=1&&d.day<1e6&&(d.f===1||from===[mpId,...Object.keys(mpPeers)].sort()[0])){const nd=day!==d.day;day=d.day;dayTicks=((d.dayTicks%1000)+1000)%1000;if(nd)checkSeason()}}
+ else if(t==='hello'){if(mpMaster(from)){const p=[...placed.entries()].slice(-300),c=[...claimed].slice(-100),dp=[...depleted].slice(-800);mpApplying=false;mpEmit('snap',{p,c,d:dp});mpApplying=true}}
+ else if(t==='snap'){if(!d)return;(Array.isArray(d.p)?d.p:[]).slice(0,300).forEach(a=>{if(Array.isArray(a)&&okKey(a[0])&&PL_OK.has(a[1]))placed.set(a[0],a[1])});
+  (Array.isArray(d.c)?d.c:[]).slice(0,100).forEach(k=>{if(typeof k==='string'&&/^-?\d{1,4},-?\d{1,4}:[23]$/.test(k))claimed.add(k)});
+  (Array.isArray(d.d)?d.d:[]).slice(0,800).forEach(k=>{if(okKey(k)){depleted.add(k);nodes.delete(k);damaged.delete(k)}});persistQuietly();showToast(tr('World synced with the room','Pasaule sinhronizēta ar istabu'))}
+}
+// ---- ver6: villages, NPCs, plots, commands ----
+let timeSync=2,raidTimer=15,lastVillage=null,partyN=0;
+const HOSTONLY=new Set(['tp','give','time','heal','raid','clear','village']);const isHost=gameMode==='sp'||!!opts.host;
+function npcBlocked(x,y){return zombieBlocked(x,y)}
+function drawFlag(x,y,w,h,type){ctx.save();
+ if(type==='rgb'){const cw=w/3;['#111111','#2e8b3e','#c0392b'].forEach((c,i)=>{ctx.fillStyle=c;ctx.fillRect(x+i*cw,y,cw+.5,h)})}
+ else{ctx.fillStyle='#1f4fb8';ctx.fillRect(x,y,w,h);ctx.fillStyle='#fff';const m=Math.max(1.5,h*.1),sh=Math.max(1.5,h*.1);ctx.fillRect(x+m,y+m,w-2*m,sh);ctx.fillRect(x+m,y+h-m-sh,w-2*m,sh);
+  const cx=x+w/2,cy=y+h/2,r=h*.27;ctx.strokeStyle='#fff';ctx.lineWidth=Math.max(1,h*.055);ctx.lineJoin='miter';ctx.beginPath();for(let k=0;k<5;k++){const a=-Math.PI/2+k*4*Math.PI/5,px=cx+Math.cos(a)*r,py=cy+Math.sin(a)*r;k?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.closePath();ctx.stroke()}
+ ctx.strokeStyle='rgba(0,0,0,.5)';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,w-1,h-1);ctx.restore()}
+function drawVillages(cx,cy){const X=x=>x*T-cx,Y=y=>y*T-cy;ctx.save();
+ for(const v of nearVillages(26)){const P=VPAL[v.type];
+  ctx.globalAlpha=.85;ctx.fillStyle=P.path;ctx.fillRect(X(v.x-10),Y(v.y-1),21*T,2*T);ctx.fillRect(X(v.x-1),Y(v.y-10),2*T,21*T);ctx.globalAlpha=1;
+  ctx.fillStyle='#5b6168';ctx.fillRect(X(v.x-1),Y(v.y-1),2*T,2*T);ctx.fillStyle='#2b6990';ctx.fillRect(X(v.x-1)+9,Y(v.y-1)+9,2*T-18,2*T-18);
+  const fx=X(v.x+2)+14,fy=Y(v.y-2);ctx.fillStyle='#2a2a2a';ctx.fillRect(fx,fy-76,4,84);ctx.fillStyle='#d9b24a';ctx.fillRect(fx-1,fy-79,6,4);drawFlag(fx+4,fy-76,60,40,v.type);
+  for(let s=0;s<4;s++){const hx=X(v.x+SLOTS[s][0]),hy=Y(v.y+SLOTS[s][1]);
+   if(slotBuilt(v,s)){ctx.fillStyle=P.wall[s%2];ctx.fillRect(hx,hy+T*.8,4*T,2.2*T);ctx.fillStyle=P.roof;ctx.beginPath();ctx.moveTo(hx-6,hy+T*.9);ctx.lineTo(hx+2*T,hy-5);ctx.lineTo(hx+4*T+6,hy+T*.9);ctx.fill();ctx.fillStyle='#2a2a2a';ctx.fillRect(hx+2*T,hy-27,2,24);drawFlag(hx+2*T+2,hy-27,22,15,v.type);
+    ctx.fillStyle=P.trim;ctx.fillRect(hx+1.6*T,hy+1.7*T,.8*T,1.3*T);ctx.fillStyle='#ffe7a3';ctx.fillRect(hx+.4*T,hy+1.2*T,.7*T,.6*T);ctx.fillRect(hx+2.9*T,hy+1.2*T,.7*T,.6*T)}
+   else{ctx.fillStyle='rgba(46,139,62,.2)';ctx.fillRect(hx,hy+T*.2,4*T,2.8*T);ctx.setLineDash([6,5]);ctx.strokeStyle='#2e8b3e';ctx.lineWidth=2;ctx.strokeRect(hx,hy+T*.2,4*T,2.8*T);ctx.setLineDash([]);
+    ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillStyle='#124a1e';ctx.fillText(tr('Building plot','Zemes gabals'),hx+2*T,hy+1.4*T);ctx.fillText('10🪵 6🪨',hx+2*T,hy+1.4*T+14)}}
+  ctx.font='bold 12px system-ui';ctx.textAlign='center';ctx.fillStyle=v.type==='rgb'?'#7a1d12':'#1f4fa8';ctx.fillText(v.type==='rgb'?tr('Red-Green-Black village','Sarkanzaļmelnais ciems'):tr('Raider camp','Reideru nometne'),X(v.x),Y(v.y-3)-4)}
+ ctx.restore()}
+function drawNpcs(cx,cy){for(const n of npcs.values()){if(n.hidden)continue;const sx=n.x*T-cx,sy=n.y*T-cy;if(n.say)drawChatBubble(sx,sy-8,n.say);if(sx<-30||sy<-40||sx>W+30||sy>H+40)continue;
+ const C={villager:['#c0392b','#2e8b3e'],guard:['#1b1b1d','#c0392b'],raider:['#2f6fd6','#f4f8ff']}[n.kind];
+ ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(sx-9,sy+8,18,5);ctx.fillStyle=n.flash>0?'#fff':C[0];ctx.fillRect(sx-8,sy-8,16,18);
+ ctx.fillStyle='#f0c9a0';ctx.fillRect(sx-6,sy-18,12,10);ctx.fillStyle=C[1];ctx.fillRect(sx-7,sy-21,14,5);
+ if(n.kind==='raider'){ctx.fillStyle='#f4f8ff';ctx.fillRect(sx-8,sy,16,3)}else if(n.kind==='guard'){ctx.fillStyle='#c0392b';ctx.fillRect(sx-8,sy,16,3)}
+ if(n.hp<n.max){ctx.fillStyle='#300';ctx.fillRect(sx-9,sy-27,18,3);ctx.fillStyle='#4c4';ctx.fillRect(sx-9,sy-27,18*n.hp/n.max,3)}}}
+function nearestNpc(n,kinds,r){let b=null,bd=r;for(const o of npcs.values()){if(o===n||!kinds.includes(o.kind))continue;const d=Math.hypot(o.x-n.x,o.y-n.y);if(d<bd){bd=d;b=o}}return b&&{x:b.x,y:b.y,npc:b}}
+function npcHit(n,dmg){n.hp-=dmg;n.flash=.2;spawnFx(n.x*T,n.y*T-8,'hit',6);mpEmit('nh',{id:n.id,hp:n.hp});if(n.hp<=0){npcs.delete(n.id);vdead[n.id]=Date.now()+90000;return true}return false}
+function hurtPlayerByNpc(){if(playerHitCooldown>0||respawnInvulnerability>0)return;player.hp=Math.max(0,player.hp-1);playerHitCooldown=.8;hurtFlash=.5;showToast(tr('A raider hit you!','Reiders tevi trieca!'));
+ if(player.hp<=0){player.hp=7;player.food=Math.max(3,player.food);if(player.boating){player.boating=false;inv.boat=(inv.boat||0)+1;renderInv()}insideHouse=false;syncHomeMusic();updateHomeAction();player.x=house.x+2.5;player.y=house.y+house.h+.7;respawnInvulnerability=4;playerHitCooldown=1;showToast(t('you_re_back_at_your_house'));persistQuietly()}updateHud()}
+function spawnRaid(x,y,target,ids){const mine=!ids;if(mine){const k=2+Math.floor(Math.random()*2);ids=[];for(let i=0;i<k;i++)ids.push('p'+Math.random().toString(36).slice(2,7))}
+ ids.forEach((id,i)=>npcs.set(id,{id,kind:'raider',v:target,tv:target,x:x+i*.7,y:y,hp:4,max:4,ph:i,cd:1,ttl:100,home:{x,y}}));if(mine)mpEmit('raid',{x,y,v:target.id,ids});showToast(tr('Raiders are marching on a village!','Reideri iet uzbrukumā ciemam!'))}
+function updateVillages(dt){
+ const vv=villageAt(Math.floor(player.x),Math.floor(player.y));if(vv&&vv.id!==lastVillage)showToast(vv.type==='rgb'?tr('Red-Green-Black village — press E near villagers and plots','Sarkanzaļmelnais ciems — spied E pie ciema iedzīvotājiem un zemes gabaliem'):tr('Danger! Raider camp','Briesmas! Reideru nometne'));lastVillage=vv?vv.id:null;
+ const nv=nearVillages(44),tm=performance.now()/1000;
+ for(const v of nv){if(v.type==='rgb'){for(let i=0;i<3;i++){const id=v.id+'v'+i;if(!npcs.has(id)&&!(vdead[id]>Date.now())){const g=i===2;npcs.set(id,{id,kind:g?'guard':'villager',v,x:v.x+2,y:v.y+4,hp:g?8:4,max:g?8:4,ph:i*2.1,cd:0})}}}
+  else for(let i=0;i<2;i++){const id=v.id+'r'+i;if(!npcs.has(id)&&!(vdead[id]>Date.now()))npcs.set(id,{id,kind:'raider',v,x:v.x+(i?3:-3),y:v.y+4,hp:4,max:4,ph:i*3,cd:0})}}
+ raidTimer-=dt;if(raidTimer<=0){raidTimer=50+Math.random()*30;const rv=nv.find(v=>v.type==='raid'),tg=rv&&findVillage(rv.x,rv.y,'rgb',110);if(tg&&mpMaster())spawnRaid(rv.x+3,rv.y+4,tg)}
+ timeSync-=dt;if(timeSync<=0){timeSync=5;if(mpMaster())mpEmit('time',{day,dayTicks:Math.round(dayTicks)})}
+ pathBudget=3;for(const n of [...npcs.values()])npcThink(n,dt,tm)}
+
+// ---- ver8: smart NPCs (pathfinding, routines, alarms, tactics, memory) ----
+let pathBudget=3;const D8=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+function findPath(sx,sy,tx,ty){sx=Math.floor(sx);sy=Math.floor(sy);tx=Math.floor(tx);ty=Math.floor(ty);const fr=(x,y)=>!npcBlocked(x+.5,y+.5);
+ if(!fr(tx,ty)){let f=0;for(let r=1;r<=2&&!f;r++)for(let dy=-r;dy<=r&&!f;dy++)for(let dx=-r;dx<=r;dx++)if(fr(tx+dx,ty+dy)){tx+=dx;ty+=dy;f=1;break}if(!f)return null}
+ const K=(x,y)=>x+','+y,k0=K(sx,sy),g=new Map([[k0,0]]),from=new Map(),open=[[0,sx,sy]],done=new Set();let n=0;
+ while(open.length&&n++<350){let bi=0;for(let i=1;i<open.length;i++)if(open[i][0]<open[bi][0])bi=i;const [,x,y]=open.splice(bi,1)[0],k=K(x,y);if(done.has(k))continue;done.add(k);
+  if(x===tx&&y===ty){const out=[];let c=k;while(c!==k0){const [a,b]=c.split(',').map(Number);out.push({x:a+.5,y:b+.5});c=from.get(c)}return out.reverse()}
+  for(const [dx,dy] of D8){const nx=x+dx,ny=y+dy;if(!fr(nx,ny)||(dx&&dy&&(!fr(x+dx,y)||!fr(x,y+dy))))continue;const nk=K(nx,ny),ng=g.get(k)+(dx&&dy?1.4:1);if(g.has(nk)&&g.get(nk)<=ng)continue;g.set(nk,ng);from.set(nk,k);open.push([ng+Math.hypot(tx-nx,ty-ny),nx,ny])}}
+ return null}
+function goTo(n,tx,ty,sp,dt){const d=Math.hypot(tx-n.x,ty-n.y);if(d<.45){n.path=null;return d}
+ n.pt=(n.pt||0)-dt;const moved=!n.gt||Math.hypot(n.gt.x-tx,n.gt.y-ty)>1.5;
+ if((!n.path||moved||n.pt<=0)&&pathBudget>0&&d>1.2){pathBudget--;n.pt=.7+Math.random()*.4;n.gt={x:tx,y:ty};n.path=findPath(n.x,n.y,tx,ty)}
+ let wx=tx,wy=ty;if(n.path&&n.path.length){while(n.path.length&&Math.hypot(n.path[0].x-n.x,n.path[0].y-n.y)<.35)n.path.shift();if(n.path.length){wx=n.path[0].x;wy=n.path[0].y}}
+ const dx=wx-n.x,dy=wy-n.y,m=Math.hypot(dx,dy)||1,st=Math.min(m,sp*dt),nx=n.x+dx/m*st,ny=n.y+dy/m*st;if(!npcBlocked(nx,n.y))n.x=nx;if(!npcBlocked(n.x,ny))n.y=ny;return d}
+function say(n,en,lv){const now=Date.now();if(n.sayT>now)return;n.sayT=now+6000;n.say={text:tr(en,lv),until:now+2600}}
+function doorOf(n){const v=n.v,bl=[0,1,2,3].filter(q=>slotBuilt(v,q)),q=bl[(n.id.charCodeAt(n.id.length-1)||0)%bl.length]||0;return {x:v.x+SLOTS[q][0]+2,y:v.y+SLOTS[q][1]+3.5}}
+function npcThink(n,dt,tm){n.cd=Math.max(0,n.cd-dt);n.flash=Math.max(0,(n.flash||0)-dt);
+ const dP=Math.hypot(n.x-player.x,n.y-player.y);if(dP>62||(n.ttl!==undefined&&(n.ttl-=dt)<=0)){npcs.delete(n.id);return}
+ const v=n.v,now=Date.now(),night=(dayTicks%1000)>700,all=[...npcs.values()],raiders=all.filter(o=>o.kind==='raider'),dist=(o,x,y)=>Math.hypot(o.x-x,o.y-y);
+ if(n.kind!=='raider'){
+  if(raiders.some(o=>dist(o,v.x,v.y)<16)){if(!(v.alert>now)){mpEmit('al',v.id);say(n,'Raiders!','Reideri!')}v.alert=now+6000}
+  const alert=v.alert>now;
+  if(n.kind==='villager'){const door=doorOf(n);
+   if(alert||night){if(n.hidden)return;if(goTo(n,door.x,door.y,alert?2.6:1.3,dt)<.9){n.hidden=true;n.path=null}return}
+   if(n.hidden){n.hidden=false;n.x=door.x;n.y=door.y-.2}
+   n.jt=(n.jt||0)-dt;if(!n.job||n.jt<=0){n.jt=8+Math.random()*10;const P=[[v.x,v.y+2.5],[v.x+3,v.y-1.5],[v.x-3,v.y+1.5],[v.x,v.y-3],[door.x,door.y-.5]];n.job=P[Math.floor(Math.random()*P.length)]}
+   goTo(n,n.job[0],n.job[1],1.1,dt);if(dP<2.4&&Math.random()<.01)say(n,(player.rep|0)>=3?'Welcome, friend!':'Hello!',(player.rep|0)>=3?'Sveiks, draugs!':'Sveiki!');return}
+  // guard
+  const nearVil=o=>all.some(q=>q.kind==='villager'&&!q.hidden&&dist(q,o.x,o.y)<2.5);
+  if(n.hp<=n.max*.3&&raiders.some(o=>dist(o,n.x,n.y)<5)){say(n,'Fall back!','Atkāpjamies!');goTo(n,v.x+1.2,v.y+2.5,2.8,dt);return}
+  if(n.hp<n.max&&!raiders.some(o=>dist(o,n.x,n.y)<9))n.hp=Math.min(n.max,n.hp+dt*.25);
+  let best=null,bs=1e9;for(const o of raiders){const dv=dist(o,v.x,v.y);if(dv>16&&!(dP<14&&dist(o,player.x,player.y)<5))continue;const sc=dist(o,n.x,n.y)+o.hp*.8-(nearVil(o)?4:0);if(sc<bs){bs=sc;best=o}}
+  if(best){const d=goTo(n,best.x,best.y,2.5,dt);say(n,'For the village!','Par ciemu!');if(d<1.3&&n.cd<=0){n.cd=1;npcHit(best,2)}return}
+  goTo(n,v.x+Math.cos(tm*.3+n.ph)*4.4,v.y+Math.sin(tm*.3+n.ph)*4.4,1.4,dt);return}
+ // raider
+ const allies=raiders.filter(o=>o!==n&&dist(o,n.x,n.y)<7).length,gNear=all.filter(o=>o.kind==='guard'&&dist(o,n.x,n.y)<6).length;
+ if(n.fleeT>0)n.fleeT-=dt;else if(n.hp<=1||(gNear>=2&&allies<1)){n.fleeT=7;say(n,'Retreat!','Atkāpjamies!')}
+ if(n.fleeT>0){const h=n.home||{x:v.x+3,y:v.y+4};goTo(n,h.x,h.y,2.4,dt);if(n.tv&&(dist(n,h.x,h.y)<2||dP>45))n.ttl=Math.min(n.ttl,2);return}
+ const exposed=all.filter(o=>((o.kind==='villager'&&!o.hidden)||o.kind==='guard')&&dist(o,n.x,n.y)<12);let tg=null;
+ if(dP<8&&!insideHouse&&(player.hp<=5||!exposed.length||dP<4))tg={x:player.x,y:player.y,pl:1};
+ else{let bs=1e9;for(const o of exposed){const sc=dist(o,n.x,n.y)+o.hp*2+(o.kind==='guard'?6:0);if(sc<bs){bs=sc;tg={x:o.x,y:o.y,npc:o}}}}
+ if(tg){const a=n.ph*2.1;tg={...tg,x:tg.x+Math.cos(a)*.8,y:tg.y+Math.sin(a)*.8}}
+ else if(n.tv)tg={x:n.tv.x+Math.cos(n.ph*2)*2.5,y:n.tv.y+3};
+ else tg={x:n.v.x+Math.cos(tm*.4+n.ph)*3,y:n.v.y+4};
+ goTo(n,tg.x,tg.y,1.9+(night?.3:0),dt);
+ if(n.cd<=0){if(tg.pl&&dP<1.4){n.cd=1.1;hurtPlayerByNpc()}else if(tg.npc&&dist(tg.npc,n.x,n.y)<1.4){n.cd=1.1;npcHit(tg.npc,1)}}}
+function raiderNear(){for(const n of npcs.values())if(n.kind==='raider'&&Math.hypot(n.x-player.x,n.y-player.y)<2.15)return true;return false}
+function npcAttack(){let b=null,bd=2.15;for(const n of npcs.values()){if(n.kind!=='raider')continue;const d=Math.hypot(n.x-player.x,n.y-player.y);if(d<bd){bd=d;b=n}}if(!b)return false;
+ const dmg={woodSword:1,stoneSword:2,ironSword:3,diamondSword:4}[selected]||1;swordSwing=.22;if(npcHit(b,dmg)){if(findVillage(player.x,player.y,'rgb',30)){player.rep=(player.rep|0)+1;showToast(tr('Village trust: ','Ciema uzticība: ')+player.rep)}inv.apple++;inv.iron++;floatText(b.x*T,b.y*T-20,'+1 🍎 +1 ⛓️');renderInv();persistQuietly()}return true}
+function npcTalk(){let b=null,bd=1.9;for(const n of npcs.values()){if(n.kind==='raider'||n.hidden)continue;const d=Math.hypot(n.x-player.x,n.y-player.y);if(d<bd){bd=d;b=n}}if(!b)return false;
+ const rep=player.rep|0,al=b.v.alert>Date.now();
+ if(al){showToast(b.kind==='guard'?tr('Guard: Stay behind me!','Sargs: Stājies man aiz muguras!'):tr('Villager: Raiders! Run!','Iedzīvotājs: Reideri! Bēdz!'));return true}
+ if(b.kind==='guard'){if(rep>=6&&player.gift!==day){player.gift=day;inv.arrow+=4;renderInv();persistQuietly();showToast(tr('Guard: Hero of the village! Take 4 arrows.','Sargs: Ciema varoni! Ņem 4 bultas.'))}
+  else showToast(rep>=3?tr('Guard: You fight well. The village trusts you.','Sargs: Tu cīnies labi. Ciems tev uzticas.'):tr('Guard: Blue-and-white raiders strike at night.','Sargs: Zili baltie reideri uzbrūk naktī.'));return true}
+ const need=rep>=3?1:2;
+ if(inv.wood>=need){inv.wood-=need;inv.apple++;renderInv();showToast(tr('Villager: Thanks! '+need+' wood → 1 apple.','Iedzīvotājs: Paldies! '+need+' koki → 1 ābols.'));persistQuietly()}
+ else showToast(claimed.size?tr('Villager: Nice house, neighbour! Bring '+need+' wood for an apple.','Iedzīvotājs: Skaista māja, kaimiņ! Atnes '+need+' kokus ābolam.'):tr('Villager: Bring '+need+' wood and I will trade an apple.','Iedzīvotājs: Atnes '+need+' kokus un iemainīšu ābolu.'));return true}
+function plotNear(){for(const v of nearVillages(14)){if(v.type!=='rgb')continue;for(let s=2;s<4;s++){if(slotBuilt(v,s))continue;if(Math.hypot(v.x+SLOTS[s][0]+2-player.x,v.y+SLOTS[s][1]+1.6-player.y)<3.3)return {v,s}}}return null}
+function plotClaim(){const p=plotNear();if(!p)return false;if(inv.wood<10||inv.stone<6){showToast(tr('A house needs 10 wood and 6 stone.','Mājai vajag 10 kokus un 6 akmeņus.'));return true}
+ inv.wood-=10;inv.stone-=6;claimed.add(p.v.id+':'+p.s);renderInv();showToast(tr('You built a house in the village!','Tu uzcēli māju ciemā!'));persistQuietly();return true}
+// ---- commands ----
+function runCommand(line){const [c0,...a]=line.slice(1).trim().split(/\s+/),c=(c0||'').toLowerCase();
+ if(HOSTONLY.has(c)&&!isHost){chatSystem(tr('Only the room host can use /'+c,'/'+c+' drīkst lietot tikai istabas saimnieks'));return}
+ const leave=()=>{if(player.boating){player.boating=false;inv.boat=(inv.boat||0)+1}insideHouse=false};
+ const go=(x,y)=>{leave();player.x=x;player.y=y;ensureChunks();if(isBlocked(x,y)){for(let r=1;r<6&&isBlocked(player.x,player.y);r++)player.x=x+r}persistQuietly()};
+ const CMD={
+  help:()=>tr('/where /home /room /plots /players'+(isHost?' /tp x y /village [raid] /give item n /time day|night /heal /raid /clear':''),'/where /home /room /plots /players'+(isHost?' /tp x y /village [raid] /give priekšmets n /time day|night /heal /raid /clear':'')),
+  where:()=>{const v=villageAt(Math.floor(player.x),Math.floor(player.y));return Math.round(player.x)+', '+Math.round(player.y)+(v?(v.type==='rgb'?' · '+tr('village','ciems'):' · '+tr('raider camp','reideru nometne')):'')},
+  home:()=>{leave();player.x=house.x+2.5;player.y=house.y+house.h+.7;persistQuietly();return tr('Home.','Mājās.')},
+  room:()=>gameMode==='mp'?tr('Room code: ','Istabas kods: ')+opts.room+'#'+seedLabel+(opts.pass?tr(' (password needed)',' (vajadzīga parole)'):''):tr('Single-player world','Vienspēlētāja pasaule'),
+  plots:()=>tr('Houses you built: ','Tevis uzceltās mājas: ')+claimed.size,
+  tp:()=>{const x=Number(a[0]),y=Number(a[1]);if(!Number.isFinite(x)||!Number.isFinite(y))return '/tp x y';go(x+.5,y+.5);return 'OK'},
+  village:()=>{const ty=a[0]==='raid'?'raid':'rgb',v=findVillage(player.x,player.y,ty,400);if(!v)return tr('No village found.','Ciemu neatrada.');go(v.x+.5,v.y+5.5);return tr('Teleported to the nearest ','Pārvietots uz tuvāko ')+(ty==='raid'?tr('raider camp','reideru nometni'):tr('village','ciemu'))},
+  give:()=>{const id=a[0],n=Math.max(1,Math.min(999,parseInt(a[1])||1));if(!(id in inv))return tr('Items: ','Priekšmeti: ')+Object.keys(inv).join(', ');inv[id]+=n;renderInv();persistQuietly();return '+'+n+' '+id},
+  time:()=>{if(a[0]==='night')dayTicks=750;else if(a[0]==='day')dayTicks=0;else return '/time day|night';mpEmit('time',{day,dayTicks,f:1});return 'OK'},
+  heal:()=>{player.hp=10;player.food=10;updateHud();return 'OK'},
+  raid:()=>{const tg=findVillage(player.x,player.y,'rgb',120);if(!tg)return tr('No village nearby.','Tuvumā nav ciema.');spawnRaid(tg.x+13,tg.y+1,tg);return ''},
+  clear:()=>{for(const [id,n] of npcs)if(n.kind==='raider')npcs.delete(id);mpEmit('clr',1);return 'OK'},
+  players:()=>Object.values(mpPeers).map(p=>p.name).join(', ')||tr('Nobody else is here','Neviena cita nav')
+ };
+ if(!CMD[c]){chatSystem(tr('Unknown command. Try /help','Nezināma komanda. Mēģini /help'));return}
+ const r=CMD[c]();if(r)chatSystem(r)}
 function loop(ts){
   const dt=Math.min(.04,(ts-lastTime)/1000||0);lastTime=ts;
   const paused=gameIsPaused();
@@ -2444,9 +2620,9 @@ function loop(ts){
     if(bowCooldown>0)bowCooldown=Math.max(0,bowCooldown-dt);if(bowDraw>0)bowDraw=Math.max(0,bowDraw-dt);
     if(respawnInvulnerability>0)respawnInvulnerability=Math.max(0,respawnInvulnerability-dt);
     if(playerHitCooldown>0)playerHitCooldown=Math.max(0,playerHitCooldown-dt);
-    ensureChunks();pruneTimer+=dt;if(pruneTimer>8){pruneTimer=0;pruneChunks()}updateZombies(dt);updateArrows(dt);dayTicks+=dt*8;
+    ensureChunks();pruneTimer+=dt;if(pruneTimer>8){pruneTimer=0;pruneChunks()}updateZombies(dt);updateArrows(dt);updateVillages(dt);dayTicks+=dt*8;
     if(dayTicks>=1000){dayTicks-=1000;day++;showToast(t('new_day',[day]));checkSeason();persistQuietly();}
-    autosaveTimer+=dt;if(autosaveTimer>=12){autosaveTimer=0;persistQuietly();}
+    autosaveTimer+=dt;if(autosaveTimer>=6){autosaveTimer=0;persistQuietly();}
   }
   if(mapShown){mapRefreshTimer+=dt;if(mapRefreshTimer>.3){mapRefreshTimer=0;renderMiniMap();}}
   updateHomeAction();
@@ -2464,7 +2640,7 @@ function normKey(e){
   if(/^Arrow/.test(c))return c.toLowerCase();
   return (e.key||'').toLowerCase();
 }
-function zombieInReach(){return zombies.some(z=>Math.hypot(z.x-player.x,z.y-player.y)<2.15)}
+function zombieInReach(){return raiderNear()||zombies.some(z=>Math.hypot(z.x-player.x,z.y-player.y)<2.15)}
 window.addEventListener('keydown',e=>{
   if(e.ctrlKey||e.metaKey||e.altKey)return;
   const target=e.target,k=normKey(e);
@@ -2476,7 +2652,7 @@ window.addEventListener('keydown',e=>{
   if(document.getElementById('storageModal').classList.contains('open')){if(k==='escape')closeStorage();return}
   if(document.getElementById('craftingModal').classList.contains('open')){if(k==='escape')closeCrafting();return}
   if(document.getElementById('modal').classList.contains('open')){if(k==='escape')document.getElementById('modal').classList.remove('open');return}
-  if(k==='enter'&&gameMode==='mp'){if(!e.repeat){e.preventDefault();stopAllMovement();chatInput.focus()}return}
+  if(k==='enter'||k==='/'){if(!e.repeat){e.preventDefault();stopAllMovement();chatInput.focus();if(k==='/')chatInput.value='/'}return}
   keys[k]=true;setMoveFromKeys();if(e.repeat)return;
   if(k==='m'){toggleMiniMap();return}else if(k==='r'||k==='i'){openStorage('bag')}else if(k==='x'){if(selected==='bow')shootArrow();else attackZombie()}else if(k==='e'||k===' '){useSelected()}else if(k==='b'){placeBlock()}else if(k==='c'){openCrafting()}else if(k==='v'){placeCraftingTable()}else if(k==='f'){craftTorch()}else if(k==='q'){changeTool()}else if(k==='1'){chooseTool('axe')}else if(k==='2'){chooseTool('pick')}else if(k==='3'){eatApple()}else if(k==='4'){equipBestSword()}else if(k==='5'){chooseTool('stoneSword')}else if(k==='6'){chooseTool('ironSword')}else if(k==='7'){chooseTool('diamondSword')}else if(k==='8'){chooseTool('bow')}else if(k==='z'){breakPlacedBlock()}else if(k==='g'){fish()}else if(k==='l'){boatAction()}
 });
@@ -2594,7 +2770,7 @@ let mpClient=null,mpId=Math.random().toString(36).slice(2,10),mpPeers={},mpSendT
 const MP_BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt'];
 // ---- v4: tiešsaistes čats (MQTT tēma /chat vai Claude room presence) ----
 const chatPanel=document.getElementById('chatPanel'),chatLog=document.getElementById('chatLog'),chatForm=document.getElementById('chatForm'),chatInput=document.getElementById('chatInput');
-chatPanel.hidden=gameMode!=='mp';
+chatPanel.hidden=false;
 const peerBubbles={},chatLastId={};let myBubble=null,chatOut=null,chatLastSent=0;
 const cleanChat=v=>String(v??'').replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim().slice(0,120);
 function chatAdd(name,text,self,sys){
@@ -2611,11 +2787,12 @@ chatInput.addEventListener('keydown',e=>{if(e.key==='Escape'){chatInput.value=''
 chatForm.addEventListener('submit',e=>{e.preventDefault();const v=chatInput.value;chatInput.value='';chatInput.blur();chatSend(v)});
 function chatPos(){
   const pos={x:Math.round(player.x*100)/100,y:Math.round(player.y*100)/100,name:mpName,boat:!!player.boating};
+  {const now=Date.now();while(evOut.length&&evOut[0].u<now)evOut.shift();if(evOut.length)pos.ev=evOut.map(({i,t,d})=>({i,t,d}))}
   if(chatOut&&Date.now()<chatOut.until)pos.chat={id:chatOut.id,text:chatOut.text};
   return pos;
 }
 function chatSend(text){
-  text=cleanChat(text);if(!text)return;
+  text=cleanChat(text);if(!text)return;if(text[0]==='/'){runCommand(text);return}
   const online=!!mpRoomApi||!!(mpClient&&mpClient.connected);
   if(!online){chatSystem(t('chat_not_connected'));return}
   const now=Date.now();if(now-chatLastSent<700){chatSystem(t('chat_slow_down'));return}chatLastSent=now;
@@ -2666,7 +2843,7 @@ function mpConnect(){
   const room=(document.getElementById('mpRoom').value.trim()||'draugi').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24)||'draugi';
   const name=(document.getElementById('mpName').value.trim()||t('player')).slice(0,16);
   if(mpRetryTimer){clearTimeout(mpRetryTimer);mpRetryTimer=null}
-  mpCleanClient();mpWanted=true;mpRoomName=room;mpName=name;mpTopicBase='blokupasaule23/'+room+'-'+worldSeed+(worldGen===2?'g2':'');mpTries=0;
+  mpCleanClient();mpWanted=true;mpRoomName=room;mpName=name;mpTopicBase='blokupasaule23/'+room+'-'+worldSeed+(worldGen===2?'g2':'')+(opts.pass||'');mpTries=0;
   mpStatus(t('connecting'));
   mpStartTransport();
 }
@@ -2680,17 +2857,17 @@ function mpStartTransport(){
   window.claude.use('room').then(async room=>{
     if(tok!==mpRoomToken||!mpWanted)return;
     if(!room){mpViaMqtt();return}
-    let r=room;try{r=await room.join(mpRoomName+'-'+worldSeed+(worldGen===2?'g2':''))}catch(_){}
+    let r=room;try{r=await room.join(mpRoomName+'-'+worldSeed+(worldGen===2?'g2':'')+(opts.pass||''))}catch(_){}
     if(tok!==mpRoomToken||!mpWanted){try{if(r!==room)r.leave()}catch(_){}return}
     mpRoomApi=r;
     mpRoomUnsub=r.onPeers(ch=>{
       const next={};
-      for(const p of ch.peers){if(p.isMe)continue;const q=p.presence&&p.presence.pos;if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))next[p.peer]={name:String(q.name||t('player')).slice(0,16),x:q.x,y:q.y,boat:!!q.boat,seen:Date.now()};chatFromPeer(p.peer,next[p.peer].name,q.chat);}
+      for(const p of ch.peers){if(p.isMe)continue;const q=p.presence&&p.presence.pos;if(q&&Number.isFinite(q.x)&&Number.isFinite(q.y))next[p.peer]={name:String(q.name||t('player')).slice(0,16),x:q.x,y:q.y,boat:!!q.boat,seen:Date.now()};chatFromPeer(p.peer,next[p.peer].name,q.chat);if(q&&Array.isArray(q.ev))q.ev.slice(0,40).forEach(e=>mpEvent(p.peer,e));}
       for(const id in next)if(!mpPeers[id])chatSystem(t('chat_joined',[next[id].name]));
       for(const id in mpPeers)if(!next[id])chatSystem(t('chat_left',[mpPeers[id].name]));
       mpPeers=next;renderMpPlayers();
     },()=>{mpStatus(t('connection_lost_press_join_to_try'))});
-    mpSendTimer=1;mpStatus(t('connected_room')+mpRoomName);showToast(t('you_joined_the_online_room'));
+    mpSendTimer=1;mpStatus(t('connected_room')+mpRoomName);showToast(t('you_joined_the_online_room'));mpEmit('hello',1);
   }).catch(()=>{if(tok===mpRoomToken&&mpWanted)mpViaMqtt()});
 }
 function mpOpen(){
@@ -2717,7 +2894,7 @@ function mpOpen(){
     client.subscribe(mpTopicBase+'/#',{qos:0},err=>{
       if(mpClient!==client)return;
       if(err){fail();return}
-      mpTries=0;mpSendTimer=1;mpStatus(t('connected_room')+mpRoomName);showToast(t('you_joined_the_online_room'));
+      mpTries=0;mpSendTimer=1;setTimeout(()=>mpEmit('hello',1),300);mpStatus(t('connected_room')+mpRoomName);showToast(t('you_joined_the_online_room'));
     });
   });
   client.on('message',(topic,payload)=>{
@@ -2727,6 +2904,7 @@ function mpOpen(){
       if(!Number.isFinite(d.x)||!Number.isFinite(d.y))return;
       const fresh=!mpPeers[d.id];mpPeers[d.id]={name:String(d.name||t('player')).slice(0,16),x:d.x,y:d.y,boat:!!d.boat,seen:Date.now()};if(fresh)chatSystem(t('chat_joined',[mpPeers[d.id].name]));renderMpPlayers();
     }else if(topic===mpTopicBase+'/leave'){if(mpPeers[d.id])chatSystem(t('chat_left',[mpPeers[d.id].name]));delete mpPeers[d.id];renderMpPlayers()}
+    else if(topic===mpTopicBase+'/ev'){mpEvent(d.id,d.e)}
     else if(topic===mpTopicBase+'/chat'){
       if(typeof d.text!=='string')return;const text=cleanChat(d.text);if(!text)return;
       chatAdd(String(d.name||t('player')).slice(0,16),text,false);peerBubbles[d.id]={text,until:Date.now()+6000};
@@ -2835,13 +3013,18 @@ window.__saveGame=()=>{try{save()}catch(e){}};
   };
   $('tSeed').addEventListener('keydown',e=>{if(e.key==='Enter')$('tCreate').click()});
   try{$('tName').value=localStorage.getItem('blokuName')||t('player');$('tRoom').value=localStorage.getItem('blokuRoom')||'draugi'}catch(_){$('tName').value=t('player');$('tRoom').value='draugi'}
-  $('tJoin').onclick=()=>{
+  const goMp=host=>{
     const name=($('tName').value.trim()||t('player')).slice(0,16);
-    const room=($('tRoom').value.trim()||'draugi').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24)||'draugi';
-    const label=$('tSeedMp').value.trim()||room;
-    try{localStorage.setItem('blokuName',name);localStorage.setItem('blokuRoom',room)}catch(_){}
-    begin({mode:'mp',seed:seedFrom(label),seedLabel:label,room,name,worldGen:2});
+    let room=$('tRoom').value.trim(),lab=$('tSeedMp').value.trim();
+    if(room.includes('#'))[room,lab]=room.split('#');
+    if(host&&!room)room='room-'+Math.random().toString(36).slice(2,6);
+    room=(room||'draugi').replace(/[^a-zA-Z0-9_-]/g,'').slice(0,24)||'draugi';
+    const label=lab||room,pw=$('tPass').value.trim(),pass=pw?'p'+seedFrom(pw).toString(36):'';
+    try{localStorage.setItem('blokuName',name);localStorage.setItem('blokuRoom',room);if(host){const l=JSON.parse(localStorage.getItem('blokuHosted')||'[]').filter(r=>r.room!==room);l.unshift({room,label:lab||''});localStorage.setItem('blokuHosted',JSON.stringify(l.slice(0,6)))}}catch(_){}
+    begin({mode:'mp',seed:seedFrom(label),seedLabel:label,room,name,worldGen:2,host,pass});
   };
+  $('tJoin').onclick=()=>goMp(false);$('tHost').onclick=()=>goMp(true);
+  try{const l=JSON.parse(localStorage.getItem('blokuHosted')||'[]'),box=$('tMyRooms');l.forEach(r=>{const b=document.createElement('button');b.type='button';b.className='btn secondary';b.style.margin='3px';b.textContent='🏠 '+r.room;b.onclick=()=>{$('tRoom').value=r.room;$('tSeedMp').value=r.label||''};box.appendChild(b)})}catch(_){}
   show('main');
 })();
 
